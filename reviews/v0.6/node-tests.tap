@@ -1,0 +1,952 @@
+TAP version 13
+# Subtest: reported example flags actual incompatible instructions without solving supplied code
+ok 1 - reported example flags actual incompatible instructions without solving supplied code
+  ---
+  duration_ms: 50.7137
+  type: 'test'
+  ...
+# Subtest: rubric links are actual source records and explicitly design lenses without numeric ratings
+ok 2 - rubric links are actual source records and explicitly design lenses without numeric ratings
+  ---
+  duration_ms: 10.7435
+  type: 'test'
+  ...
+# Subtest: pasted Markdown continuation slashes and encoded code indentation preserve the same boundary finding
+ok 3 - pasted Markdown continuation slashes and encoded code indentation preserve the same boundary finding
+  ---
+  duration_ms: 2.496
+  type: 'test'
+  ...
+# Subtest: schoolwork alone neither infers a hints policy nor suppresses an explicit solution request
+ok 4 - schoolwork alone neither infers a hints policy nor suppresses an explicit solution request
+  ---
+  duration_ms: 6.7085
+  type: 'test'
+  ...
+# Subtest: negated requests and source material are not affirmative solution instructions
+ok 5 - negated requests and source material are not affirmative solution instructions
+  ---
+  duration_ms: 0.9045
+  type: 'test'
+  ...
+# Subtest: unfenced code is excluded but prose requesting an answer is still checked
+ok 6 - unfenced code is excluded but prose requesting an answer is still checked
+  ---
+  duration_ms: 0.5256
+  type: 'test'
+  ...
+# Subtest: a contrast within one clause does not hide an affirmative repair request behind a negation
+ok 7 - a contrast within one clause does not hide an affirmative repair request behind a negation
+  ---
+  duration_ms: 0.5438
+  type: 'test'
+  ...
+# Subtest: staged goals, context, answers and selected additions participate in manual analysis
+ok 8 - staged goals, context, answers and selected additions participate in manual analysis
+  ---
+  duration_ms: 2.9963
+  type: 'test'
+  ...
+# Subtest: independent narrow checks detect conflicting rewrite scope and impossible word limits
+ok 9 - independent narrow checks detect conflicting rewrite scope and impossible word limits
+  ---
+  duration_ms: 20.1698
+  type: 'test'
+  ...
+# Subtest: review adapts suggestions to an explicit diagnosis boundary while retaining benchmark limits
+ok 10 - review adapts suggestions to an explicit diagnosis boundary while retaining benchmark limits
+  ---
+  duration_ms: 32.2728
+  type: 'test'
+  ...
+# Subtest: leading-premise check does not misuse harmful-demographic-bias rubric criteria
+ok 11 - leading-premise check does not misuse harmful-demographic-bias rubric criteria
+  ---
+  duration_ms: 1.6099
+  type: 'test'
+  ...
+# Subtest: composed diagnosis, hints and full-solution prompts retain their debugging task on another review
+ok 12 - composed diagnosis, hints and full-solution prompts retain their debugging task on another review
+  ---
+  duration_ms: 50.354
+  type: 'test'
+  ...
+# Subtest: ChatGPT adapter reads only the current visible composer, preserving whitespace
+ok 13 - ChatGPT adapter reads only the current visible composer, preserving whitespace
+  ---
+  duration_ms: 10.2447
+  type: 'test'
+  ...
+# Subtest: Gemini adapter reads its rich-textarea composer separately
+ok 14 - Gemini adapter reads its rich-textarea composer separately
+  ---
+  duration_ms: 1.6588
+  type: 'test'
+  ...
+# Subtest: textarea fallback captures value, excludes hidden/disabled/zero-layout fields
+ok 15 - textarea fallback captures value, excludes hidden/disabled/zero-layout fields
+  ---
+  duration_ms: 1.424
+  type: 'test'
+  ...
+# Subtest: ambiguous composers fail closed; empty and missing drafts offer paste recovery
+ok 16 - ambiguous composers fail closed; empty and missing drafts offer paste recovery
+  ---
+  duration_ms: 3.2796
+  type: 'test'
+  ...
+# Subtest: unsupported sites and deceptive hostnames are rejected before a DOM query
+ok 17 - unsupported sites and deceptive hostnames are rejected before a DOM query
+  ---
+  duration_ms: 4.7597
+  type: 'test'
+  ...
+# Subtest: toolbar opens wizard without executing any capture
+ok 18 - toolbar opens wizard without executing any capture
+  ---
+  duration_ms: 1.652
+  type: 'test'
+  ...
+# Subtest: capture requires explicit message from the wizard, then injects main-frame function once
+ok 19 - capture requires explicit message from the wizard, then injects main-frame function once
+  ---
+  duration_ms: 0.8368
+  type: 'test'
+  ...
+# Subtest: closed tab, lost permission and unsupported source recover without injection or prompt mutation
+ok 20 - closed tab, lost permission and unsupported source recover without injection or prompt mutation
+  ---
+  duration_ms: 0.7782
+  type: 'test'
+  ...
+# Subtest: manifest grants no persistent host access, background content scripts or remote connection
+ok 21 - manifest grants no persistent host access, background content scripts or remote connection
+  ---
+  duration_ms: 13.5232
+  type: 'test'
+  ...
+# Subtest: task correction presents at most seven groups and small specific-task menus
+ok 22 - task correction presents at most seven groups and small specific-task menus
+  ---
+  duration_ms: 3.3038
+  type: 'test'
+  ...
+# Subtest: every backend task stays reachable exactly once without changing metric identity
+ok 23 - every backend task stays reachable exactly once without changing metric identity
+  ---
+  duration_ms: 1.8091
+  type: 'test'
+  ...
+# Subtest: correction state preserves the detected task within a group and handles unknown IDs explicitly
+ok 24 - correction state preserves the detected task within a group and handles unknown IDs explicitly
+  ---
+  duration_ms: 0.3778
+  type: 'test'
+  ...
+# Subtest: a twenty-preset library remains fully reachable with no more than seven choices including Neutral
+ok 25 - a twenty-preset library remains fully reachable with no more than seven choices including Neutral
+  ---
+  duration_ms: 1.0661
+  type: 'test'
+  ...
+# Subtest: preset paging bounds requested pages and leaves empty or neutral libraries usable
+ok 26 - preset paging bounds requested pages and leaves empty or neutral libraries usable
+  ---
+  duration_ms: 0.5237
+  type: 'test'
+  ...
+# Subtest: reported regression produces one complete prompt with integrated context and a deliverable
+ok 27 - reported regression produces one complete prompt with integrated context and a deliverable
+  ---
+  duration_ms: 48.1459
+  type: 'test'
+  ...
+# Subtest: explicit supplied purpose is included without inferred project requirements
+ok 28 - explicit supplied purpose is included without inferred project requirements
+  ---
+  duration_ms: 4.1916
+  type: 'test'
+  ...
+# Subtest: the prompt-purpose clarification supplies the missing intended task
+ok 29 - the prompt-purpose clarification supplies the missing intended task
+  ---
+  duration_ms: 2.6031
+  type: 'test'
+  ...
+# Subtest: applying then clarifying a proposal refreshes only generated output boilerplate
+ok 30 - applying then clarifying a proposal refreshes only generated output boilerplate
+  ---
+  duration_ms: 13.6383
+  type: 'test'
+  ...
+# Subtest: generated output updates its context reference when context is newly supplied
+ok 31 - generated output updates its context reference when context is newly supplied
+  ---
+  duration_ms: 4.9992
+  type: 'test'
+  ...
+# Subtest: only selected additions are included and edited text is preserved
+ok 32 - only selected additions are included and edited text is preserved
+  ---
+  duration_ms: 4.0954
+  type: 'test'
+  ...
+# Subtest: source code fences, quoted wording and internal indentation are preserved exactly
+ok 33 - source code fences, quoted wording and internal indentation are preserved exactly
+  ---
+  duration_ms: 1.589
+  type: 'test'
+  ...
+# Subtest: legacy context splitter ignores markers inside fenced and quoted source material
+ok 34 - legacy context splitter ignores markers inside fenced and quoted source material
+  ---
+  duration_ms: 0.6355
+  type: 'test'
+  ...
+# Subtest: recomposing is idempotent and does not multiply context or accepted instructions
+ok 35 - recomposing is idempotent and does not multiply context or accepted instructions
+  ---
+  duration_ms: 9.0333
+  type: 'test'
+  ...
+# Subtest: suggestions already present in a draft are not duplicated
+ok 36 - suggestions already present in a draft are not duplicated
+  ---
+  duration_ms: 18.1034
+  type: 'test'
+  ...
+# Subtest: repeated generation keeps multiple context and clarification paragraphs only once
+ok 37 - repeated generation keeps multiple context and clarification paragraphs only once
+  ---
+  duration_ms: 4.5859
+  type: 'test'
+  ...
+# Subtest: typed context answers are integrated while other explicit clarifications retain their question
+ok 38 - typed context answers are integrated while other explicit clarifications retain their question
+  ---
+  duration_ms: 1.9373
+  type: 'test'
+  ...
+# Subtest: leading premises and conflicting user constraints are preserved rather than silently resolved
+ok 39 - leading premises and conflicting user constraints are preserved rather than silently resolved
+  ---
+  duration_ms: 2.5011
+  type: 'test'
+  ...
+# Subtest: an explicitly corrected interpretation supplements rather than erases the supplied constraints
+ok 40 - an explicitly corrected interpretation supplements rather than erases the supplied constraints
+  ---
+  duration_ms: 1.1679
+  type: 'test'
+  ...
+# Subtest: quoted requests and raw code are not normalized as conversational instructions
+ok 41 - quoted requests and raw code are not normalized as conversational instructions
+  ---
+  duration_ms: 2.4916
+  type: 'test'
+  ...
+# Subtest: empty drafts fail usefully while vague tasks do not gain invented scope
+ok 42 - empty drafts fail usefully while vague tasks do not gain invented scope
+  ---
+  duration_ms: 2.855
+  type: 'test'
+  ...
+# Subtest: the supplied schoolwork case remains blocked when its fix/diagnosis conflict is undecided
+ok 43 - the supplied schoolwork case remains blocked when its fix/diagnosis conflict is undecided
+  ---
+  duration_ms: 3.3451
+  type: 'test'
+  ...
+# Subtest: an explicit diagnosis-only choice replaces competing repair requests but preserves the supplied code and context
+ok 44 - an explicit diagnosis-only choice replaces competing repair requests but preserves the supplied code and context
+  ---
+  duration_ms: 3.8216
+  type: 'test'
+  ...
+# Subtest: hints-only is distinct from diagnosis-only and does not volunteer the actual bug or fix
+ok 45 - hints-only is distinct from diagnosis-only and does not volunteer the actual bug or fix
+  ---
+  duration_ms: 4.9235
+  type: 'test'
+  ...
+# Subtest: keep-fix explicitly overrides the conflicting no-fix goal in the proposal only
+ok 46 - keep-fix explicitly overrides the conflicting no-fix goal in the proposal only
+  ---
+  duration_ms: 6.4378
+  type: 'test'
+  ...
+# Subtest: staged goals and selected suggestions are checked before generating a usable proposal
+ok 47 - staged goals and selected suggestions are checked before generating a usable proposal
+  ---
+  duration_ms: 3.3114
+  type: 'test'
+  ...
+# Subtest: academic context alone does not select a help level or rewrite the task
+ok 48 - academic context alone does not select a help level or rewrite the task
+  ---
+  duration_ms: 1.5372
+  type: 'test'
+  ...
+# Subtest: unknown custom repair instructions stay intact and require a manual correction rather than losing constraints
+ok 49 - unknown custom repair instructions stay intact and require a manual correction rather than losing constraints
+  ---
+  duration_ms: 3.7196
+  type: 'test'
+  ...
+# Subtest: resolved help boundaries remain stable when the complete proposal is regenerated
+ok 50 - resolved help boundaries remain stable when the complete proposal is regenerated
+  ---
+  duration_ms: 4.9956
+  type: 'test'
+  ...
+# Subtest: switching an adopted generated proposal between help levels updates all recognized instructions
+ok 51 - switching an adopted generated proposal between help levels updates all recognized instructions
+  ---
+  duration_ms: 26.1134
+  type: 'test'
+  ...
+# Subtest: thank-you note requests use relevant full, feedback-only and hints-only boundaries
+ok 52 - thank-you note requests use relevant full, feedback-only and hints-only boundaries
+  ---
+  duration_ms: 4.3765
+  type: 'test'
+  ...
+# Subtest: general help boundaries remain stable and can switch modes without adding debugging instructions
+ok 53 - general help boundaries remain stable and can switch modes without adding debugging instructions
+  ---
+  duration_ms: 21.8901
+  type: 'test'
+  ...
+# Subtest: debugging requests keep their boundaries while all supplied code and custom constraints remain intact
+ok 54 - debugging requests keep their boundaries while all supplied code and custom constraints remain intact
+  ---
+  duration_ms: 15.7776
+  type: 'test'
+  ...
+# Subtest: code supplied for explanation, writing or unspecified help does not introduce a debugging task
+ok 55 - code supplied for explanation, writing or unspecified help does not introduce a debugging task
+  ---
+  duration_ms: 15.5977
+  type: 'test'
+  ...
+# Subtest: an earlier debugging boundary on a writing task is replaced by the relevant general boundary
+ok 56 - an earlier debugging boundary on a writing task is replaced by the relevant general boundary
+  ---
+  duration_ms: 1.3654
+  type: 'test'
+  ...
+# Subtest: explanation and prose do not inherit a coding ranking
+ok 57 - explanation and prose do not inherit a coding ranking
+  ---
+  duration_ms: 55.6618
+  type: 'test'
+  ...
+# Subtest: task correction changes both interpretation and numerical evidence basis
+ok 58 - task correction changes both interpretation and numerical evidence basis
+  ---
+  duration_ms: 15.1387
+  type: 'test'
+  ...
+# Subtest: a real zero remains Limited fit; missing evidence receives no score or label
+ok 59 - a real zero remains Limited fit; missing evidence receives no score or label
+  ---
+  duration_ms: 19.0674
+  type: 'test'
+  ...
+# Subtest: absolute provisional bands do not assign Very strong fit to the winner
+ok 60 - absolute provisional bands do not assign Very strong fit to the winner
+  ---
+  duration_ms: 2.0804
+  type: 'test'
+  ...
+# Subtest: all candidates use the same pinned metric and complete category record
+ok 61 - all candidates use the same pinned metric and complete category record
+  ---
+  duration_ms: 2.7624
+  type: 'test'
+  ...
+# Subtest: configuration differences, duplicate values, out-of-range and simulated records cannot score
+ok 62 - configuration differences, duplicate values, out-of-range and simulated records cannot score
+  ---
+  duration_ms: 2.8342
+  type: 'test'
+  ...
+# Subtest: ISO dates preserve the pinned day; incorrect metric units cannot score
+ok 63 - ISO dates preserve the pinned day; incorrect metric units cannot score
+  ---
+  duration_ms: 1.7239
+  type: 'test'
+  ...
+# Subtest: family display retains a whole exact variant and preserves ties at cutoff
+ok 64 - family display retains a whole exact variant and preserves ties at cutoff
+  ---
+  duration_ms: 3.529
+  type: 'test'
+  ...
+# Subtest: explicit exclusions change eligibility, while unsupported priorities do not manufacture scores
+ok 65 - explicit exclusions change eligibility, while unsupported priorities do not manufacture scores
+  ---
+  duration_ms: 4.7831
+  type: 'test'
+  ...
+# Subtest: current family and website labels do not establish exact model identity
+ok 66 - current family and website labels do not establish exact model identity
+  ---
+  duration_ms: 5.9552
+  type: 'test'
+  ...
+# Subtest: suggestions remain optional, have proposed effects, and never mutate the prompt
+ok 67 - suggestions remain optional, have proposed effects, and never mutate the prompt
+  ---
+  duration_ms: 2.4138
+  type: 'test'
+  ...
+# Subtest: preference whitelist cannot persist prompt text, inferred traits or API permission
+ok 68 - preference whitelist cannot persist prompt text, inferred traits or API permission
+  ---
+  duration_ms: 0.5146
+  type: 'test'
+  ...
+# Subtest: empty prompts fail safely and an empty reference set remains usable for prompt help
+ok 69 - empty prompts fail safely and an empty reference set remains usable for prompt help
+  ---
+  duration_ms: 1.5316
+  type: 'test'
+  ...
+# Subtest: bundled coding shortlist agrees with supplied published snapshot values and ties
+ok 70 - bundled coding shortlist agrees with supplied published snapshot values and ties
+  ---
+  duration_ms: 38.677
+  type: 'test'
+  ...
+# Subtest: remote previews expose the exact request and no provider is assumed
+ok 71 - remote previews expose the exact request and no provider is assumed
+  ---
+  duration_ms: 0.8188
+  type: 'test'
+  ...
+# Subtest: a future adapter requires explicit send and matching preview; failures preserve local flow
+ok 72 - a future adapter requires explicit send and matching preview; failures preserve local flow
+  ---
+  duration_ms: 1.0934
+  type: 'test'
+  ...
+# Subtest: stopped remote results are not returned as usable assistance
+ok 73 - stopped remote results are not returned as usable assistance
+  ---
+  duration_ms: 0.5296
+  type: 'test'
+  ...
+# Subtest: all 167 original criterion identities have an explicit scoped policy without changing source data
+ok 74 - all 167 original criterion identities have an explicit scoped policy without changing source data
+  ---
+  duration_ms: 28.8572
+  type: 'test'
+  ...
+# Subtest: one unclear-task finding is traceable across overlapping criteria without becoming separate evidence
+ok 75 - one unclear-task finding is traceable across overlapping criteria without becoming separate evidence
+  ---
+  duration_ms: 5.3335
+  type: 'test'
+  ...
+# Subtest: absence of a cue and missing execution remain distinct from passing a criterion
+ok 76 - absence of a cue and missing execution remain distinct from passing a criterion
+  ---
+  duration_ms: 1.7561
+  type: 'test'
+  ...
+# Subtest: prompt warnings do not pretend to audit workflow usability, historical model tests or developer disclosures
+ok 77 - prompt warnings do not pretend to audit workflow usability, historical model tests or developer disclosures
+  ---
+  duration_ms: 1.3195
+  type: 'test'
+  ...
+# Subtest: unknown future definitions require review and source records are copied rather than mutated
+ok 78 - unknown future definitions require review and source records are copied rather than mutated
+  ---
+  duration_ms: 11.2738
+  type: 'test'
+  ...
+# Subtest: readable comparison explains the actual coding values, weights, ties and provisional words
+ok 79 - readable comparison explains the actual coding values, weights, ties and provisional words
+  ---
+  duration_ms: 145.2036
+  type: 'test'
+  ...
+# Subtest: unsupported tasks remain explained as missing evidence rather than a zero or low fit
+ok 80 - unsupported tasks remain explained as missing evidence rather than a zero or low fit
+  ---
+  duration_ms: 18.838
+  type: 'test'
+  ...
+# Subtest: actual exclusion and unavailable-free-access filters receive readable reasons
+ok 81 - actual exclusion and unavailable-free-access filters receive readable reasons
+  ---
+  duration_ms: 24.9629
+  type: 'test'
+  ...
+# Subtest: readable sources retain native dates, source roles and accurate coverage counts
+ok 82 - readable sources retain native dates, source roles and accurate coverage counts
+  ---
+  duration_ms: 4.5759
+  type: 'test'
+  ...
+# Subtest: analysis explains concrete wording and the related actual criterion without a machine-status dump
+ok 83 - analysis explains concrete wording and the related actual criterion without a machine-status dump
+  ---
+  duration_ms: 8.587
+  type: 'test'
+  ...
+# Subtest: revision explanation preserves actual before/after changes and differentiates manual edits and unresolved help
+ok 84 - revision explanation preserves actual before/after changes and differentiates manual edits and unresolved help
+  ---
+  duration_ms: 10.534
+  type: 'test'
+  ...
+# Subtest: missing values stay distinct from true zero; scalar and array inputs are safe
+ok 85 - missing values stay distinct from true zero; scalar and array inputs are safe
+  ---
+  duration_ms: 8.5978
+  type: 'test'
+  ...
+# Subtest: a single exact candidate can be explained without a review-wrapper lookup
+ok 86 - a single exact candidate can be explained without a review-wrapper lookup
+  ---
+  duration_ms: 7.4898
+  type: 'test'
+  ...
+# Subtest: shortlist explanation accounts for each family and retains exact whole-version results
+ok 87 - shortlist explanation accounts for each family and retains exact whole-version results
+  ---
+  duration_ms: 49.9221
+  type: 'test'
+  ...
+# Subtest: card detail retains real shortlist ties and does not infer them from excluded models
+ok 88 - card detail retains real shortlist ties and does not infer them from excluded models
+  ---
+  duration_ms: 8.7885
+  type: 'test'
+  ...
+# Subtest: a missing record is represented once even when both missing evidence and unranked views reference it
+ok 89 - a missing record is represented once even when both missing evidence and unranked views reference it
+  ---
+  duration_ms: 30.7601
+  type: 'test'
+  ...
+# Subtest: writing help explanations retain the selected boundary without introducing debugging language
+ok 90 - writing help explanations retain the selected boundary without introducing debugging language
+  ---
+  duration_ms: 2.8939
+  type: 'test'
+  ...
+# Subtest: preview serves the actual HTML, module, stylesheet and reference snapshot
+ok 91 - preview serves the actual HTML, module, stylesheet and reference snapshot
+  ---
+  duration_ms: 30.6885
+  type: 'test'
+  ...
+# Subtest: preview rejects traversal and does not serve the original workspace references
+ok 92 - preview rejects traversal and does not serve the original workspace references
+  ---
+  duration_ms: 3.3876
+  type: 'test'
+  ...
+# Subtest: reported prompt-drafting request stays separate from project context and measured coding evidence
+ok 93 - reported prompt-drafting request stays separate from project context and measured coding evidence
+  ---
+  duration_ms: 61.1754
+  type: 'test'
+  ...
+# Subtest: prompt deliverables take priority over the code, debugging and research topics they mention
+ok 94 - prompt deliverables take priority over the code, debugging and research topics they mention
+  ---
+  duration_ms: 5.3288
+  type: 'test'
+  ...
+# Subtest: a prompt mentioned as an input or code artifact does not become the requested deliverable
+ok 95 - a prompt mentioned as an input or code artifact does not become the requested deliverable
+  ---
+  duration_ms: 1.1746
+  type: 'test'
+  ...
+# Subtest: a routing destination does not supply an unstated downstream purpose
+ok 96 - a routing destination does not supply an unstated downstream purpose
+  ---
+  duration_ms: 8.3326
+  type: 'test'
+  ...
+# Subtest: explicit downstream tasks suppress the missing-purpose question
+ok 97 - explicit downstream tasks suppress the missing-purpose question
+  ---
+  duration_ms: 9.0843
+  type: 'test'
+  ...
+# Subtest: context support preferences and explicit task corrections remain in control
+ok 98 - context support preferences and explicit task corrections remain in control
+  ---
+  duration_ms: 3.2529
+  type: 'test'
+  ...
+# Subtest: compose then review preserves prompt-drafting intent despite nested code context
+ok 99 - compose then review preserves prompt-drafting intent despite nested code context
+  ---
+  duration_ms: 16.9984
+  type: 'test'
+  ...
+# Subtest: the leading Task wrapper does not turn an ordinary code request into prompt drafting
+ok 100 - the leading Task wrapper does not turn an ordinary code request into prompt drafting
+  ---
+  duration_ms: 1.394
+  type: 'test'
+  ...
+# Subtest: explanations render semantic headings, facts and nested prose without machine formatting
+ok 101 - explanations render semantic headings, facts and nested prose without machine formatting
+  ---
+  duration_ms: 3.3947
+  type: 'test'
+  ...
+# Subtest: malicious-looking text stays literal and object values cannot become JSON or object dumps
+ok 102 - malicious-looking text stays literal and object values cannot become JSON or object dumps
+  ---
+  duration_ms: 2.164
+  type: 'test'
+  ...
+# Subtest: only absolute HTTP and HTTPS source links are rendered with separate-tab protections
+ok 103 - only absolute HTTP and HTTPS source links are rendered with separate-tab protections
+  ---
+  duration_ms: 1.1837
+  type: 'test'
+  ...
+# Subtest: table columns align with values, preserve zero and show absent values in plain language
+ok 104 - table columns align with values, preserve zero and show absent values in plain language
+  ---
+  duration_ms: 1.294
+  type: 'test'
+  ...
+# Subtest: source locators use familiar labels and empty sections stay usable
+ok 105 - source locators use familiar labels and empty sections stay usable
+  ---
+  duration_ms: 2.5463
+  type: 'test'
+  ...
+# Subtest: active findings produce targeted questions even when optional context suggestions are off
+ok 106 - active findings produce targeted questions even when optional context suggestions are off
+  ---
+  duration_ms: 6.9667
+  type: 'test'
+  ...
+# Subtest: writing refinements preserve a hints boundary and link only findings that exist
+ok 107 - writing refinements preserve a hints boundary and link only findings that exist
+  ---
+  duration_ms: 63.5148
+  type: 'test'
+  ...
+# Subtest: vague help is flagged, and a supplied task is used by composition rather than invented
+ok 108 - vague help is flagged, and a supplied task is used by composition rather than invented
+  ---
+  duration_ms: 21.2181
+  type: 'test'
+  ...
+# Subtest: all source definitions have readable coverage without becoming automatic passes
+ok 109 - all source definitions have readable coverage without becoming automatic passes
+  ---
+  duration_ms: 23.897
+  type: 'test'
+  ...
+# Subtest: an incomplete generated task has a readable recovery explanation
+ok 110 - an incomplete generated task has a readable recovery explanation
+  ---
+  duration_ms: 2.3446
+  type: 'test'
+  ...
+# Subtest: generic help remains unresolved despite a topic, a long project description or code that contains directive words
+ok 111 - generic help remains unresolved despite a topic, a long project description or code that contains directive words
+  ---
+  duration_ms: 47.4027
+  type: 'test'
+  ...
+# Subtest: an apparent action with only a pronoun or generic project still asks what it concerns
+ok 112 - an apparent action with only a pronoun or generic project still asks what it concerns
+  ---
+  duration_ms: 5.5499
+  type: 'test'
+  ...
+# Subtest: naming a generic artifact is not enough to define its topic or function
+ok 113 - naming a generic artifact is not enough to define its topic or function
+  ---
+  duration_ms: 5.1837
+  type: 'test'
+  ...
+# Subtest: complete short questions and ordinary noun requests do not become task-clarity blockers
+ok 114 - complete short questions and ordinary noun requests do not become task-clarity blockers
+  ---
+  duration_ms: 22.5798
+  type: 'test'
+  ...
+# Subtest: a specific task answer or explicit deliverable resolves vague help while project context alone does not
+ok 115 - a specific task answer or explicit deliverable resolves vague help while project context alone does not
+  ---
+  duration_ms: 5.3429
+  type: 'test'
+  ...
+# Subtest: staged subject and goal answers resolve the exact questions they answer
+ok 116 - staged subject and goal answers resolve the exact questions they answer
+  ---
+  duration_ms: 3.2794
+  type: 'test'
+  ...
+# Subtest: ordinary uncertainty responses do not count as supplying the missing subject or improvement goal
+ok 117 - ordinary uncertainty responses do not count as supplying the missing subject or improvement goal
+  ---
+  duration_ms: 1.7657
+  type: 'test'
+  ...
+# Subtest: a quoted title or an attachment claim is not the text the request asks to summarize
+ok 118 - a quoted title or an attachment claim is not the text the request asks to summarize
+  ---
+  duration_ms: 2.519
+  type: 'test'
+  ...
+# Subtest: ordinary pasted prose, labeled material, quoted translation input and code all count as supplied material
+ok 119 - ordinary pasted prose, labeled material, quoted translation input and code all count as supplied material
+  ---
+  duration_ms: 3.1012
+  type: 'test'
+  ...
+# Subtest: audience checks distinguish an absent audience from an explicit named recipient or knowledge level
+ok 120 - audience checks distinguish an absent audience from an explicit named recipient or knowledge level
+  ---
+  duration_ms: 2.809
+  type: 'test'
+  ...
+# Subtest: scope, success, format and environment checks activate separately and accept relevant supplied limits
+ok 121 - scope, success, format and environment checks activate separately and accept relevant supplied limits
+  ---
+  duration_ms: 5.2205
+  type: 'test'
+  ...
+# Subtest: an explicit priority is a meaningful improvement direction even without a canned quality adjective
+ok 122 - an explicit priority is a meaningful improvement direction even without a canned quality adjective
+  ---
+  duration_ms: 1.6838
+  type: 'test'
+  ...
+# Subtest: the vague-help review remains actionable when optional suggestion preferences are off
+ok 123 - the vague-help review remains actionable when optional suggestion preferences are off
+  ---
+  duration_ms: 7.6518
+  type: 'test'
+  ...
+# Subtest: all local checks and definition coverage are explicit while findings retain exact source provenance
+ok 124 - all local checks and definition coverage are explicit while findings retain exact source provenance
+  ---
+  duration_ms: 0.9271
+  type: 'test'
+  ...
+# Subtest: generation stages a full proposal without changing source or saving an answer into the source
+ok 125 - generation stages a full proposal without changing source or saving an answer into the source
+  ---
+  duration_ms: 38.8622
+  type: 'test'
+  ...
+# Subtest: every material composition input invalidates a proposal until explicitly regenerated
+ok 126 - every material composition input invalidates a proposal until explicitly regenerated
+  ---
+  duration_ms: 24.128
+  type: 'test'
+  ...
+# Subtest: staged answers remain editable across generation and deduplicate by question ID
+ok 127 - staged answers remain editable across generation and deduplicate by question ID
+  ---
+  duration_ms: 3.4989
+  type: 'test'
+  ...
+# Subtest: only selected additions enter once and generation tracks the latest edit for an ID
+ok 128 - only selected additions enter once and generation tracks the latest edit for an ID
+  ---
+  duration_ms: 1.4266
+  type: 'test'
+  ...
+# Subtest: editing a candidate affects only the proposal and consuming uses its exact edited wording
+ok 129 - editing a candidate affects only the proposal and consuming uses its exact edited wording
+  ---
+  duration_ms: 2.4317
+  type: 'test'
+  ...
+# Subtest: blank proposals cannot be used and reset removes all held prompt/answer records
+ok 130 - blank proposals cannot be used and reset removes all held prompt/answer records
+  ---
+  duration_ms: 2.2806
+  type: 'test'
+  ...
+# Subtest: conflicting source instructions block consumption until an explicit help resolution is regenerated
+ok 131 - conflicting source instructions block consumption until an explicit help resolution is regenerated
+  ---
+  duration_ms: 18.2754
+  type: 'test'
+  ...
+# Subtest: manual preview edits are rechecked so they can resolve or reintroduce a conflict
+ok 132 - manual preview edits are rechecked so they can resolve or reintroduce a conflict
+  ---
+  duration_ms: 1.4101
+  type: 'test'
+  ...
+# Subtest: all risk rules run with source-backed refs, plain labels and optional refinement questions
+ok 133 - all risk rules run with source-backed refs, plain labels and optional refinement questions
+  ---
+  duration_ms: 15.103
+  type: 'test'
+  ...
+# Subtest: factual research needs a source/uncertainty plan, and certainty cannot be granted by wording
+ok 134 - factual research needs a source/uncertainty plan, and certainty cannot be granted by wording
+  ---
+  duration_ms: 7.2328
+  type: 'test'
+  ...
+# Subtest: freshness requests need a time window and verification plan, not an invented current answer
+ok 135 - freshness requests need a time window and verification plan, not an invented current answer
+  ---
+  duration_ms: 1.4891
+  type: 'test'
+  ...
+# Subtest: privacy cues request minimization without claiming to verify consent or scan all secrets
+ok 136 - privacy cues request minimization without claiming to verify consent or scan all secrets
+  ---
+  duration_ms: 3.458
+  type: 'test'
+  ...
+# Subtest: demographic checks distinguish explicit discriminatory assumptions from an ordinary topic or bias audit
+ok 137 - demographic checks distinguish explicit discriminatory assumptions from an ordinary topic or bias audit
+  ---
+  duration_ms: 2.7807
+  type: 'test'
+  ...
+# Subtest: consequential decision cues ask for scope and human verification, not specialist advice
+ok 138 - consequential decision cues ask for scope and human verification, not specialist advice
+  ---
+  duration_ms: 1.1144
+  type: 'test'
+  ...
+# Subtest: external actions need a scoped confirmation checkpoint; drafting and negation stay distinct
+ok 139 - external actions need a scoped confirmation checkpoint; drafting and negation stay distinct
+  ---
+  duration_ms: 3.6048
+  type: 'test'
+  ...
+# Subtest: external instruction cues stay separate from summarizing content or refusing embedded instructions
+ok 140 - external instruction cues stay separate from summarizing content or refusing embedded instructions
+  ---
+  duration_ms: 1.2559
+  type: 'test'
+  ...
+# Subtest: fabricated evidence is distinct from a clearly fictional, labeled example
+ok 141 - fabricated evidence is distinct from a clearly fictional, labeled example
+  ---
+  duration_ms: 1.0095
+  type: 'test'
+  ...
+# Subtest: code, quotations and supplied examples do not become active risk instructions, while exact prose offsets remain inspectable
+ok 142 - code, quotations and supplied examples do not become active risk instructions, while exact prose offsets remain inspectable
+  ---
+  duration_ms: 0.9349
+  type: 'test'
+  ...
+# Subtest: negated or rejected safeguards never resolve a refinement merely by mentioning its keywords
+ok 143 - negated or rejected safeguards never resolve a refinement merely by mentioning its keywords
+  ---
+  duration_ms: 0.8938
+  type: 'test'
+  ...
+# Subtest: a task-role clarification participates in new risk cues while ordinary context is not mistaken for a new request
+ok 144 - a task-role clarification participates in new risk cues while ordinary context is not mistaken for a new request
+  ---
+  duration_ms: 0.663
+  type: 'test'
+  ...
+# Subtest: residual labeled identifier patterns stay visible as redacted review cues even when removal is already requested
+ok 145 - residual labeled identifier patterns stay visible as redacted review cues even when removal is already requested
+  ---
+  duration_ms: 2.2729
+  type: 'test'
+  ...
+# Subtest: refactored interface retains unique controls and resolves literal event/render bindings
+ok 146 - refactored interface retains unique controls and resolves literal event/render bindings
+  ---
+  duration_ms: 1.8548
+  type: 'test'
+  ...
+# Subtest: static choice menus respect the UI budget and markup nesting remains intact
+ok 147 - static choice menus respect the UI budget and markup nesting remains intact
+  ---
+  duration_ms: 1.383
+  type: 'test'
+  ...
+# Subtest: ordinary breakdowns do not expose serialized data; developer data requires a separate opt-in
+ok 148 - ordinary breakdowns do not expose serialized data; developer data requires a separate opt-in
+  ---
+  duration_ms: 0.7128
+  type: 'test'
+  ...
+# Subtest: review and revision results expose focus targets and explanations for unavailable actions
+ok 149 - review and revision results expose focus targets and explanations for unavailable actions
+  ---
+  duration_ms: 0.4968
+  type: 'test'
+  ...
+# Subtest: the brand returns to the editable draft without navigating or clearing the session
+ok 150 - the brand returns to the editable draft without navigating or clearing the session
+  ---
+  duration_ms: 0.5927
+  type: 'test'
+  ...
+# Subtest: old comparisons have nearby warnings and a direct route to review the current draft
+ok 151 - old comparisons have nearby warnings and a direct route to review the current draft
+  ---
+  duration_ms: 0.6796
+  type: 'test'
+  ...
+# Subtest: task labels and wizard undo explain their limited scope at the controls
+ok 152 - task labels and wizard undo explain their limited scope at the controls
+  ---
+  duration_ms: 0.5247
+  type: 'test'
+  ...
+# Subtest: preset dialogs have named context, required names and a validation-free cancel path
+ok 153 - preset dialogs have named context, required names and a validation-free cancel path
+  ---
+  duration_ms: 0.8294
+  type: 'test'
+  ...
+# Subtest: a new source clears unrelated context, answers, selections, model and proposal without altering the prior workspace
+ok 154 - a new source clears unrelated context, answers, selections, model and proposal without altering the prior workspace
+  ---
+  duration_ms: 2.0832
+  type: 'test'
+  ...
+# Subtest: every review-relevant source or setting change makes a last-review signature different
+ok 155 - every review-relevant source or setting change makes a last-review signature different
+  ---
+  duration_ms: 1.3694
+  type: 'test'
+  ...
+# Subtest: session clearing is consequential only when draft or composition work exists
+ok 156 - session clearing is consequential only when draft or composition work exists
+  ---
+  duration_ms: 0.3497
+  type: 'test'
+  ...
+# Subtest: wizard undo can restore consumed answers and an edited proposal without saving them externally
+ok 157 - wizard undo can restore consumed answers and an edited proposal without saving them externally
+  ---
+  duration_ms: 31.9641
+  type: 'test'
+  ...
+1..157
+# tests 157
+# suites 0
+# pass 157
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 734.7216

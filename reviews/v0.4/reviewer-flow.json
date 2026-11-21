@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0",
+  "target": "AI Librarian / Prompt Wizard 0.4.0",
+  "reviewer": "Codex independent flow-inspection pass",
+  "reviewDate": "2026-11-15",
+  "method": "AI-assisted code and presentation inspection; no installed-browser observation",
+  "scope": "First-time, non-code-reading user: onboarding, source capture/paste, Review/Generate/Use/Copy, correction, preferences, stale state, recovery and clearing",
+  "sourceSnapshot": "ai-librarian-reference-2026-11-15-v1",
+  "evidenceBoundary": "These observations describe the baseline v0.4.0 implementation and authored interface text. Line numbers refer to that baseline, before fixes in the parent task. No live website, installed extension, screen-reader session or participant trial was run by this reviewer.",
+  "severityConvention": {
+    "0": "No issue found in the inspected conditions",
+    "1": "Cosmetic",
+    "2": "Minor hindrance or foreseeable mistake with recovery available",
+    "3": "Major hindrance, meaningful unintended change or loss of work",
+    "4": "Prevents the task or causes serious unintended behavior"
+  },
+  "severityStatus": "Provisional expert judgment, not a measured user outcome or combined rubric score",
+  "findings": [
+    {
+      "id": "FLOW-01",
+      "title": "The brand link silently clears the current session",
+      "severity": 3,
+      "scenario": "After entering or revising a prompt, click the AI Librarian brand to return home.",
+      "baselineEvidence": [
+        { "file": "extension/wizard.html", "line": 14, "detail": "The brand links to wizard.html rather than the draft anchor." },
+        { "file": "extension/wizard.js", "line": 572, "detail": "pagehide invokes resetSession(false)." },
+        { "file": "extension/wizard.js", "line": 439, "detail": "resetSession clears original, current draft, revision history, staged answers and proposal." }
+      ],
+      "inspectionObservation": "Brand navigation leaves the current page, triggering destruction of session-only work. The link has no clear-work label or warning.",
+      "firstTimeUserImpact": "An ordinary home/logo action can unexpectedly remove the draft, original and Undo path.",
+      "criterionIds": ["NN-03", "NN-05", "HV-07"],
+      "canonicalKeys": ["IQ-05", "IQ-07", "IQ-06"],
+      "proposedFix": "Make the brand focus the existing draft section without navigation, or explicitly guard destructive session navigation.",
+      "fixVerification": "Not assessed by this independent baseline pass"
+    },
+    {
+      "id": "FLOW-02",
+      "title": "Replacing the source draft can carry old context and help choices into a different task",
+      "severity": 3,
+      "scenario": "Stage context, a goal, an answer or a limited-help choice without using the proposal. Then load an example or deliberately capture a different draft, and Generate.",
+      "baselineEvidence": [
+        { "file": "extension/wizard.js", "line": 20, "detail": "compositionInput includes revision-context, revision-goal, help-level and selected additions independently from the source draft." },
+        { "file": "extension/wizard.js", "line": 228, "detail": "promptEdited invalidates results but does not clear the staged inputs or answers." },
+        { "file": "extension/wizard.js", "line": 418, "detail": "capture replaces prompt/product/model while keeping unconsumed composition inputs." },
+        { "file": "extension/wizard.js", "line": 513, "detail": "Try an example confirms only draft replacement, then calls changePrompt without handling staged context." },
+        { "file": "extension/wizard.js", "line": 277, "detail": "Review also retains selected edited additions by generic suggestion ID." }
+      ],
+      "inspectionObservation": "The retained context is appropriate for iterative refinement but no source-replacement decision or disclosure distinguishes that from starting a different task.",
+      "firstTimeUserImpact": "A new request can inherit an old goal, facts or assistance limit that the user did not intend to reuse.",
+      "criterionIds": ["HV-11", "HX-12", "HV-04", "HX-14", "NN-05"],
+      "canonicalKeys": ["IQ-10", "IQ-04", "IQ-11", "IQ-16", "IQ-06"],
+      "proposedFix": "For deliberate source replacements, offer a clear keep/clear context decision or start a new prompt with an explicit disclosure. Preserve recent context during ordinary refinement.",
+      "fixVerification": "Not assessed by this independent baseline pass"
+    },
+    {
+      "id": "FLOW-03",
+      "title": "Start over removes all recovery history immediately",
+      "severity": 2,
+      "scenario": "Click Start over while a draft, original or proposal is present.",
+      "baselineEvidence": [
+        { "file": "extension/wizard.js", "line": 489, "detail": "The button calls resetSession directly." },
+        { "file": "extension/wizard.js", "line": 439, "detail": "Reset deletes all prompt/revision state and history before displaying its status message." }
+      ],
+      "inspectionObservation": "The action is clearly a reset, but the user's work and Undo path are removed in one click with no cancel or recovery.",
+      "firstTimeUserImpact": "An accidental click causes irreversible loss within the application session.",
+      "criterionIds": ["NN-03", "NN-05", "HV-07"],
+      "canonicalKeys": ["IQ-05", "IQ-07", "IQ-06"],
+      "proposedFix": "When session content exists, show a concrete clear-session confirmation with Cancel. Keep empty-session reset immediate.",
+      "fixVerification": "Not assessed by this independent baseline pass"
+    },
+    {
+      "id": "FLOW-04",
+      "title": "A changed review can leave the model shortlist looking current",
+      "severity": 2,
+      "scenario": "Review a prompt, change a preset or other relevant setting, then use the sidebar to jump directly to Model shortlist or Why these options.",
+      "baselineEvidence": [
+        { "file": "extension/wizard.js", "line": 222, "detail": "stale shows the warning only at #stale near the top of Review & refine." },
+        { "file": "extension/wizard.js", "line": 322, "detail": "The shortlist continues displaying the earlier result and recorded preset until Review runs again." },
+        { "file": "extension/wizard.js", "line": 361, "detail": "The explanation section likewise continues displaying the previous review record." }
+      ],
+      "inspectionObservation": "The earlier result is retained correctly, but its stale warning is spatially separated from the shortlist and evidence sections.",
+      "firstTimeUserImpact": "Someone jumping to models can mistake the previous settings' ranking for a response to their new preference.",
+      "criterionIds": ["NN-01", "HX-04", "HX-11", "NN-06"],
+      "canonicalKeys": ["IQ-17", "IQ-08", "IQ-14", "IQ-19"],
+      "proposedFix": "Show the Review-needed state beside the shortlist and evidence headings, with a direct action to review the current draft.",
+      "fixVerification": "Not assessed by this independent baseline pass"
+    },
+    {
+      "id": "FLOW-05",
+      "title": "The task-description edit appears to change prompt intent but only labels the review",
+      "severity": 2,
+      "scenario": "In Correct the task interpretation, edit Your task description to add a substantive limit such as wanting guidance without an answer; review and generate a revision.",
+      "baselineEvidence": [
+        { "file": "extension/wizard.html", "line": 52, "detail": "The input is labeled Your task description · editable." },
+        { "file": "extension/wizard.js", "line": 28, "detail": "The text is supplied to composition as task.label." },
+        { "file": "extension/core/compose.js", "line": 235, "detail": "Composition includes deliberately supplied goal/answers and corrected task.summary; task.label is metadata, not a substantive instruction." }
+      ],
+      "inspectionObservation": "Changing the task category affects the comparison, but description text does not become a goal or a constraint in the generated prompt. The UI does not explain that difference.",
+      "firstTimeUserImpact": "A person may believe their correction controls the revision when its words never enter the prompt.",
+      "criterionIds": ["HX-09", "HV-09", "HX-12", "HX-16"],
+      "canonicalKeys": ["IQ-07", "IQ-10", "IQ-16"],
+      "proposedFix": "Clarify that this is a review label, or track deliberate description edits separately and explicitly offer to use them as the revision goal. Do not inject generic category labels as goals.",
+      "fixVerification": "Not assessed by this independent baseline pass"
+    },
+    {
+      "id": "FLOW-06",
+      "title": "Applied family exclusions are hidden from the compact shortlist summary",
+      "severity": 2,
+      "scenario": "Temporarily exclude a model family, Review, then inspect the shortlist without opening the deeper settings account.",
+      "baselineEvidence": [
+        { "file": "extension/wizard.js", "line": 181, "detail": "settings-summary reports only format/context/assumptions toggles." },
+        { "file": "extension/wizard.js", "line": 324, "detail": "The shortlist names the preset but does not state temporary family exclusions." },
+        { "file": "extension/wizard.js", "line": 371, "detail": "Full exclusion reasons exist under the later evidence/settings disclosure." }
+      ],
+      "inspectionObservation": "The exclusion is applied, but a user must recall a hidden setting or search the evidence account to understand a disappeared option.",
+      "firstTimeUserImpact": "The shortlist may look arbitrary or incomplete even though the comparison respects the filter.",
+      "criterionIds": ["NN-06", "HX-04", "NN-01"],
+      "canonicalKeys": ["IQ-19", "IQ-08", "IQ-17"],
+      "proposedFix": "Show a compact summary of actual exclusions and temporary overrides beside the shortlist, while retaining the detailed filter table.",
+      "fixVerification": "Not assessed by this independent baseline pass"
+    },
+    {
+      "id": "H12",
+      "localId": "FLOW-07",
+      "title": "Undo's label implies typing history while the implementation only records wizard changes",
+      "severity": 2,
+      "scenario": "Use a generated revision, manually edit its text, then choose Undo last prompt change.",
+      "baselineEvidence": [
+        { "file": "extension/wizard.html", "line": 34, "detail": "The button says Undo last prompt change." },
+        { "file": "extension/wizard.js", "line": 234, "detail": "History is pushed only by changePrompt." },
+        { "file": "extension/wizard.js", "line": 456, "detail": "Manual input calls promptEdited without adding text-edit history." },
+        { "file": "extension/wizard.js", "line": 502, "detail": "Undo replaces the current source with the last programmatic snapshot." }
+      ],
+      "inspectionObservation": "The button restores the pre-wizard-change draft, not the last manual typing edit; the label does not identify that scope.",
+      "firstTimeUserImpact": "A familiar Undo control can jump further back than expected and discard manual wording.",
+      "criterionIds": ["NN-03", "NN-04", "NN-05", "HV-07"],
+      "canonicalKeys": ["IQ-05", "IQ-07", "IQ-18", "IQ-06"],
+      "proposedFix": "Label the scope as Undo last wizard change and explain native typing Undo, or provide coherent full-state undo snapshots that recover affected context as well as text.",
+      "fixVerification": "Not assessed by this independent baseline pass"
+    },
+    {
+      "id": "FLOW-08",
+      "title": "The shared confirmation dialog has no explicit accessible name",
+      "severity": 2,
+      "scenario": "Reach Save as, discard, delete or capture-replacement confirmation with assistive technology.",
+      "baselineEvidence": [
+        { "file": "extension/wizard.html", "line": 105, "detail": "The dialog has a visible dialog-title and dialog-message but no aria-labelledby or aria-describedby attributes." }
+      ],
+      "inspectionObservation": "The authored markup does not explicitly associate the visible title/description with the dialog. Actual accessible-tree behavior was not observed.",
+      "firstTimeUserImpact": "Different confirmation actions can be harder to identify quickly for a screen-reader user.",
+      "criterionIds": ["NN-01", "NN-02", "NN-10"],
+      "canonicalKeys": ["IQ-17", "IQ-09", "IQ-22"],
+      "proposedFix": "Add aria-labelledby=dialog-title and aria-describedby=dialog-message, then manually verify native dialog focus/name.",
+      "fixVerification": "Not assessed by this independent baseline pass"
+    },
+    {
+      "id": "H09",
+      "localId": "FLOW-09",
+      "title": "Empty names close Save as or make Rename do nothing",
+      "severity": 2,
+      "scenario": "Delete the proposed preset name and submit Save as, or blank the Rename field and activate Rename.",
+      "baselineEvidence": [
+        { "file": "extension/wizard.js", "line": 408, "detail": "Save as closes the shared dialog before checking the returned name; an empty name produces a distant status message." },
+        { "file": "extension/wizard.js", "line": 543, "detail": "Rename returns silently when the name is empty." }
+      ],
+      "inspectionObservation": "The action does not complete, but the error is either separated from the entry field or not reported.",
+      "firstTimeUserImpact": "A person cannot easily tell why nothing saved or where to correct the name.",
+      "criterionIds": ["NN-09", "NN-01", "NN-05"],
+      "canonicalKeys": ["IQ-06", "IQ-17"],
+      "proposedFix": "Validate required name entry before closing the dialog; show/focus an associated error for a blank Rename field.",
+      "fixVerification": "Not assessed by this independent baseline pass"
+    },
+    {
+      "id": "H14",
+      "reviewerLocalId": "FLOW-10",
+      "title": "Debugging-specific help choices also appear for non-code tasks",
+      "severity": 3,
+      "scenario": "Review a writing request, such as a thank-you note, choose hints-only, and Generate.",
+      "baselineEvidence": [
+        { "file": "extension/wizard.html", "line": 60, "detail": "The same diagnosis/hints/full-fix selector is always shown after any review." },
+        { "file": "extension/core/compose.js", "line": 111, "detail": "The generated hint boundary refers to the exact bug, a fix and corrected code." }
+      ],
+      "inspectionObservation": "The control is presented as generally applicable but its selected boundary text is coding-specific. The composer adds that boundary after an explicit choice even when the main task is prose.",
+      "firstTimeUserImpact": "The revised prompt can contain irrelevant debugging directions and make the tool's supported task scope confusing.",
+      "criterionIds": ["NN-02", "HX-04", "HV-10"],
+      "canonicalKeys": ["IQ-09", "IQ-08"],
+      "proposedFix": "Make choices and generated boundary text fit the current task, or hide/reset the debug-specific control when it is not applicable. Do not infer a new task from the chosen assistance level.",
+      "fixVerification": "Not assessed by this independent baseline pass"
+    }
+  ],
+  "additionalObservation": {
+    "title": "Capture source terminology needs a plain explanation",
+    "severity": 1,
+    "evidence": { "file": "extension/wizard.html", "line": 29, "detail": "The helper calls the originating page your source tab without explaining how the tab is chosen." },
+    "proposedFix": "Explain that Capture reads the ChatGPT or Gemini tab where the user clicked the extension toolbar, once and without sending the draft.",
+    "criterionIds": ["NN-10", "HX-01", "NN-02"],
+    "canonicalKeys": ["IQ-22", "IQ-12", "IQ-09"],
+    "fixVerification": "Not assessed by this independent baseline pass"
+  },
+  "retainedStrengthsByInspection": [
+    "Review is a deliberate action; visible source edits do not automatically rerun the review.",
+    "Generate, Use and Copy are distinct actions, and the authored UI explains that copying does not submit a prompt.",
+    "Original, current source and revision proposal are stored separately in the local session.",
+    "Preset settings are whitelisted for local persistence; prompt and review content are not saved there.",
+    "Readable breakdowns expose actual source/calculation information while raw developer data starts closed."
+  ],
+  "notVerified": [
+    "Installed-extension layout, focus movement, native dialog behavior or screen-reader announcements",
+    "Live ChatGPT and Gemini composer capture and Chrome activeTab permission lifecycle",
+    "Whether first-time human users understand the revised wording or experience less workload",
+    "The benefit of prompt suggestions, model recommendation quality, tutoring quality or learning outcomes"
+  ]
+}

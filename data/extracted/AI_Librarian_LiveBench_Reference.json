@@ -1,0 +1,1167 @@
+{
+  "file": "AI_Librarian_LiveBench_Reference.xlsx",
+  "sheets": [
+    {
+      "name": "Families",
+      "rows": [
+        {
+          "row": 2,
+          "cells": {
+            "A2": "AI Librarian reference snapshot"
+          }
+        },
+        {
+          "row": 3,
+          "cells": {
+            "A3": "LiveBench 2.0. Eight families, with 20 exact model records underneath."
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "Family",
+            "B5": "Organization",
+            "C5": "Strongest overall exact model",
+            "D5": "Overall (0–100)",
+            "E5": "Models stored"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "Claude",
+            "B6": "Anthropic",
+            "C6": "Claude Fable 5.1",
+            "D6": 85.69,
+            "E6": 4
+          },
+          "formulas": {
+            "D6": "_xlfn.XLOOKUP(C6,'Models'!$C$9:$C$28,'Models'!$F$9:$F$28,\"Missing model\",0)",
+            "E6": "COUNTIFS('Models'!$A$9:$A$28,A6)"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "GPT / OpenAI",
+            "B7": "OpenAI",
+            "C7": "GPT-6 Astra",
+            "D7": 85.64,
+            "E7": 5
+          },
+          "formulas": {
+            "D7": "_xlfn.XLOOKUP(C7,'Models'!$C$9:$C$28,'Models'!$F$9:$F$28,\"Missing model\",0)",
+            "E7": "COUNTIFS('Models'!$A$9:$A$28,A7)"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Gemini",
+            "B8": "Google",
+            "C8": "Gemini 4 Argon",
+            "D8": 79.3,
+            "E8": 2
+          },
+          "formulas": {
+            "D8": "_xlfn.XLOOKUP(C8,'Models'!$C$9:$C$28,'Models'!$F$9:$F$28,\"Missing model\",0)",
+            "E8": "COUNTIFS('Models'!$A$9:$A$28,A8)"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "Muse",
+            "B9": "Meta",
+            "C9": "Muse Wonder 1.0",
+            "D9": 74.15,
+            "E9": 3
+          },
+          "formulas": {
+            "D9": "_xlfn.XLOOKUP(C9,'Models'!$C$9:$C$28,'Models'!$F$9:$F$28,\"Missing model\",0)",
+            "E9": "COUNTIFS('Models'!$A$9:$A$28,A9)"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "DeepSeek",
+            "B10": "DeepSeek",
+            "C10": "DeepSeek V4.1 Flash 1017",
+            "D10": 74.02,
+            "E10": 1
+          },
+          "formulas": {
+            "D10": "_xlfn.XLOOKUP(C10,'Models'!$C$9:$C$28,'Models'!$F$9:$F$28,\"Missing model\",0)",
+            "E10": "COUNTIFS('Models'!$A$9:$A$28,A10)"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "Kimi",
+            "B11": "Moonshot AI",
+            "C11": "Kimi K3.1 Pro",
+            "D11": 71.29,
+            "E11": 2
+          },
+          "formulas": {
+            "D11": "_xlfn.XLOOKUP(C11,'Models'!$C$9:$C$28,'Models'!$F$9:$F$28,\"Missing model\",0)",
+            "E11": "COUNTIFS('Models'!$A$9:$A$28,A11)"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "Grok",
+            "B12": "xAI",
+            "C12": "Grok 4.7",
+            "D12": 70.14,
+            "E12": 2
+          },
+          "formulas": {
+            "D12": "_xlfn.XLOOKUP(C12,'Models'!$C$9:$C$28,'Models'!$F$9:$F$28,\"Missing model\",0)",
+            "E12": "COUNTIFS('Models'!$A$9:$A$28,A12)"
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "A13": "MiMo",
+            "B13": "Xiaomi",
+            "C13": "MiMo V2.6 Pro",
+            "D13": 68.48,
+            "E13": 1
+          },
+          "formulas": {
+            "D13": "_xlfn.XLOOKUP(C13,'Models'!$C$9:$C$28,'Models'!$F$9:$F$28,\"Missing model\",0)",
+            "E13": "COUNTIFS('Models'!$A$9:$A$28,A13)"
+          }
+        },
+        {
+          "row": 16,
+          "cells": {
+            "A16": "Selected by each family’s best overall exact model. The score is not a family average."
+          }
+        },
+        {
+          "row": 17,
+          "cells": {
+            "A17": "All variants for these families in this release are stored on Models."
+          }
+        },
+        {
+          "row": 18,
+          "cells": {
+            "A18": "Task shortlists use category scores, so they may suggest a different exact model."
+          }
+        },
+        {
+          "row": 19,
+          "cells": {
+            "A19": "These are candidates for the group to test. Small score gaps do not establish reliability."
+          }
+        },
+        {
+          "row": 21,
+          "cells": {
+            "A21": "Release",
+            "B21": "2026-10-25T00:00:00.000Z",
+            "C21": "Retrieved",
+            "D21": "2026-10-30T00:00:00.000Z"
+          }
+        }
+      ],
+      "tables": []
+    },
+    {
+      "name": "Task shortlists",
+      "rows": [
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Tentative task shortlists"
+          }
+        },
+        {
+          "row": 3,
+          "cells": {
+            "A3": "These are benchmark-based suggestions for the group to test. The task mappings are our hypotheses."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Candidates are chosen by the relevant suite. Equal scores share a rank; exact variants are preserved."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "Task to try",
+            "B6": "Rank",
+            "C6": "Family",
+            "D6": "Exact model",
+            "E6": "Score (0–100)",
+            "F6": "Evidence suite",
+            "G6": "Scope / gap"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "Fixing code / debugging",
+            "B7": 1,
+            "C7": "Claude",
+            "D7": "Claude Fable 5.1",
+            "E7": 97.7,
+            "F7": "Coding",
+            "G7": "Try candidates against a real bug and existing tests. The benchmark covers bug fixes, not every programming task."
+          },
+          "formulas": {
+            "E7": "_xlfn.XLOOKUP(D7,'Models'!$C$9:$C$28,'Models'!$I$9:$I$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Fixing code / debugging",
+            "B8": 2,
+            "C8": "DeepSeek",
+            "D8": "DeepSeek V4.1 Flash 1017",
+            "E8": 96,
+            "F8": "Coding",
+            "G8": "Try candidates against a real bug and existing tests. The benchmark covers bug fixes, not every programming task."
+          },
+          "formulas": {
+            "E8": "_xlfn.XLOOKUP(D8,'Models'!$C$9:$C$28,'Models'!$I$9:$I$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "Fixing code / debugging",
+            "B9": 2,
+            "C9": "GPT / OpenAI",
+            "D9": "GPT-6.1 Sol",
+            "E9": 96,
+            "F9": "Coding",
+            "G9": "Try candidates against a real bug and existing tests. The benchmark covers bug fixes, not every programming task."
+          },
+          "formulas": {
+            "E9": "_xlfn.XLOOKUP(D9,'Models'!$C$9:$C$28,'Models'!$I$9:$I$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "Completing tasks on websites",
+            "B10": 1,
+            "C10": "GPT / OpenAI",
+            "D10": "GPT-6.1 Sol",
+            "E10": 93.3,
+            "F10": "Browser Use",
+            "G10": "Needs comparable browser tools and screenshot support. A chat-only interface may not provide them."
+          },
+          "formulas": {
+            "E10": "_xlfn.XLOOKUP(D10,'Models'!$C$9:$C$28,'Models'!$J$9:$J$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "Completing tasks on websites",
+            "B11": 2,
+            "C11": "Claude",
+            "D11": "Claude Fable 5.1",
+            "E11": 89.8,
+            "F11": "Browser Use",
+            "G11": "Needs comparable browser tools and screenshot support. A chat-only interface may not provide them."
+          },
+          "formulas": {
+            "E11": "_xlfn.XLOOKUP(D11,'Models'!$C$9:$C$28,'Models'!$J$9:$J$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "Completing tasks on websites",
+            "B12": 3,
+            "C12": "Gemini",
+            "D12": "Gemini 4 Argon",
+            "E12": 82.8,
+            "F12": "Browser Use",
+            "G12": "Needs comparable browser tools and screenshot support. A chat-only interface may not provide them."
+          },
+          "formulas": {
+            "E12": "_xlfn.XLOOKUP(D12,'Models'!$C$9:$C$28,'Models'!$J$9:$J$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "A13": "Working with small tables",
+            "B13": 1,
+            "C13": "Gemini",
+            "D13": "Gemini 4 Argon",
+            "E13": 85.2,
+            "F13": "Data Analysis",
+            "G13": "Closest to joins, reformatting and table questions. Does not establish advanced statistical expertise."
+          },
+          "formulas": {
+            "E13": "_xlfn.XLOOKUP(D13,'Models'!$C$9:$C$28,'Models'!$K$9:$K$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 14,
+          "cells": {
+            "A14": "Working with small tables",
+            "B14": 2,
+            "C14": "GPT / OpenAI",
+            "D14": "GPT-6 Astra",
+            "E14": 83,
+            "F14": "Data Analysis",
+            "G14": "Closest to joins, reformatting and table questions. Does not establish advanced statistical expertise."
+          },
+          "formulas": {
+            "E14": "_xlfn.XLOOKUP(D14,'Models'!$C$9:$C$28,'Models'!$K$9:$K$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 15,
+          "cells": {
+            "A15": "Working with small tables",
+            "B15": 3,
+            "C15": "Muse",
+            "D15": "Muse Wonder 1.0",
+            "E15": 81.6,
+            "F15": "Data Analysis",
+            "G15": "Closest to joins, reformatting and table questions. Does not establish advanced statistical expertise."
+          },
+          "formulas": {
+            "E15": "_xlfn.XLOOKUP(D15,'Models'!$C$9:$C$28,'Models'!$K$9:$K$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 16,
+          "cells": {
+            "A16": "Producing a research report",
+            "B16": 1,
+            "C16": "Muse",
+            "D16": "Muse Wonder 1.0",
+            "E16": 88,
+            "F16": "Research",
+            "G16": "Test the report and its sources against your own rubric. A benchmark score does not guarantee factual accuracy."
+          },
+          "formulas": {
+            "E16": "_xlfn.XLOOKUP(D16,'Models'!$C$9:$C$28,'Models'!$L$9:$L$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 17,
+          "cells": {
+            "A17": "Producing a research report",
+            "B17": 2,
+            "C17": "Grok",
+            "D17": "Grok 4.7",
+            "E17": 86.4,
+            "F17": "Research",
+            "G17": "Test the report and its sources against your own rubric. A benchmark score does not guarantee factual accuracy."
+          },
+          "formulas": {
+            "E17": "_xlfn.XLOOKUP(D17,'Models'!$C$9:$C$28,'Models'!$L$9:$L$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 18,
+          "cells": {
+            "A18": "Producing a research report",
+            "B18": 3,
+            "C18": "GPT / OpenAI",
+            "D18": "GPT-6 Astra",
+            "E18": 85.2,
+            "F18": "Research",
+            "G18": "Test the report and its sources against your own rubric. A benchmark score does not guarantee factual accuracy."
+          },
+          "formulas": {
+            "E18": "_xlfn.XLOOKUP(D18,'Models'!$C$9:$C$28,'Models'!$L$9:$L$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 19,
+          "cells": {
+            "A19": "Decks / document layouts",
+            "B19": 1,
+            "C19": "Claude",
+            "D19": "Claude Opus 5.5",
+            "E19": 86.9,
+            "F19": "Design",
+            "G19": "Concerns produced documents, slides and PDFs. Does not directly measure all creative or visual work."
+          },
+          "formulas": {
+            "E19": "_xlfn.XLOOKUP(D19,'Models'!$C$9:$C$28,'Models'!$H$9:$H$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 20,
+          "cells": {
+            "A20": "Decks / document layouts",
+            "B20": 2,
+            "C20": "DeepSeek",
+            "D20": "DeepSeek V4.1 Flash 1017",
+            "E20": 83.4,
+            "F20": "Design",
+            "G20": "Concerns produced documents, slides and PDFs. Does not directly measure all creative or visual work."
+          },
+          "formulas": {
+            "E20": "_xlfn.XLOOKUP(D20,'Models'!$C$9:$C$28,'Models'!$H$9:$H$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 21,
+          "cells": {
+            "A21": "Decks / document layouts",
+            "B21": 3,
+            "C21": "GPT / OpenAI",
+            "D21": "GPT-6 Luna",
+            "E21": 82.5,
+            "F21": "Design",
+            "G21": "Concerns produced documents, slides and PDFs. Does not directly measure all creative or visual work."
+          },
+          "formulas": {
+            "E21": "_xlfn.XLOOKUP(D21,'Models'!$C$9:$C$28,'Models'!$H$9:$H$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 22,
+          "cells": {
+            "A22": "Logic / structured problems",
+            "B22": 1,
+            "C22": "Gemini",
+            "D22": "Gemini 4 Argon",
+            "E22": 95.1,
+            "F22": "Reasoning",
+            "G22": "Evidence is from short problems with checkable answers. Broad advice and subjective judgment need separate tests."
+          },
+          "formulas": {
+            "E22": "_xlfn.XLOOKUP(D22,'Models'!$C$9:$C$28,'Models'!$M$9:$M$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 23,
+          "cells": {
+            "A23": "Logic / structured problems",
+            "B23": 2,
+            "C23": "GPT / OpenAI",
+            "D23": "GPT-6 Astra",
+            "E23": 92.7,
+            "F23": "Reasoning",
+            "G23": "Evidence is from short problems with checkable answers. Broad advice and subjective judgment need separate tests."
+          },
+          "formulas": {
+            "E23": "_xlfn.XLOOKUP(D23,'Models'!$C$9:$C$28,'Models'!$M$9:$M$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 24,
+          "cells": {
+            "A24": "Logic / structured problems",
+            "B24": 3,
+            "C24": "Claude",
+            "D24": "Claude Opus 5.5",
+            "E24": 92.2,
+            "F24": "Reasoning",
+            "G24": "Evidence is from short problems with checkable answers. Broad advice and subjective judgment need separate tests."
+          },
+          "formulas": {
+            "E24": "_xlfn.XLOOKUP(D24,'Models'!$C$9:$C$28,'Models'!$M$9:$M$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 25,
+          "cells": {
+            "A25": "Extended coding / project work",
+            "B25": 1,
+            "C25": "Claude",
+            "D25": "Claude Fable 5.1",
+            "E25": 77.9,
+            "F25": "Agentic",
+            "G25": "Test with comparable tools and a defined project. These results do not establish general autonomous reliability."
+          },
+          "formulas": {
+            "E25": "_xlfn.XLOOKUP(D25,'Models'!$C$9:$C$28,'Models'!$G$9:$G$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 26,
+          "cells": {
+            "A26": "Extended coding / project work",
+            "B26": 2,
+            "C26": "GPT / OpenAI",
+            "D26": "GPT-6 Astra",
+            "E26": 77.5,
+            "F26": "Agentic",
+            "G26": "Test with comparable tools and a defined project. These results do not establish general autonomous reliability."
+          },
+          "formulas": {
+            "E26": "_xlfn.XLOOKUP(D26,'Models'!$C$9:$C$28,'Models'!$G$9:$G$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 27,
+          "cells": {
+            "A27": "Extended coding / project work",
+            "B27": 3,
+            "C27": "Gemini",
+            "D27": "Gemini 4 Argon",
+            "E27": 61.2,
+            "F27": "Agentic",
+            "G27": "Test with comparable tools and a defined project. These results do not establish general autonomous reliability."
+          },
+          "formulas": {
+            "E27": "_xlfn.XLOOKUP(D27,'Models'!$C$9:$C$28,'Models'!$G$9:$G$28,\"Missing model\",0)"
+          }
+        },
+        {
+          "row": 29,
+          "cells": {
+            "A29": "Needs our own tests"
+          }
+        },
+        {
+          "row": 30,
+          "cells": {
+            "A30": "Email tone, voice preservation, creative writing, faithful summaries, tutoring and privacy-sensitive use."
+          }
+        },
+        {
+          "row": 31,
+          "cells": {
+            "A31": "This snapshot has no direct task evidence to make a recommendation for those uses."
+          }
+        },
+        {
+          "row": 32,
+          "cells": {
+            "A32": "The JSON stores these as unsupported task routes with empty candidate lists."
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "TaskCandidates",
+          "ref": "A6:G27",
+          "columns": [
+            "Task to try",
+            "Rank",
+            "Family",
+            "Exact model",
+            "Score (0–100)",
+            "Evidence suite",
+            "Scope / gap"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Models",
+      "rows": [
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Exact model results"
+          }
+        },
+        {
+          "row": 3,
+          "cells": {
+            "A3": "Benchmark release",
+            "B3": "2026-10-25T00:00:00.000Z",
+            "C3": "Retrieved",
+            "D3": "2026-10-30T00:00:00.000Z"
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Score source",
+            "B4": "https://livebench.ai/data/20261025/table.csv"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "Overall weights",
+            "G5": 2,
+            "H5": 1.5,
+            "I5": 1.5,
+            "J5": 1,
+            "K5": 1,
+            "L5": 1,
+            "M5": 1
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "0–100 scores. One run per suite. Effort is as listed by LiveBench. Blank API/app details remain unknown in the JSON."
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Family",
+            "B8": "LiveBench model ID",
+            "C8": "Exact model",
+            "D8": "Organization",
+            "E8": "Effort",
+            "F8": "Overall",
+            "G8": "Agentic",
+            "H8": "Design",
+            "I8": "Coding",
+            "J8": "Browser Use",
+            "K8": "Data Analysis",
+            "L8": "Research",
+            "M8": "Reasoning",
+            "N8": "Open weights listed",
+            "O8": "Version as listed",
+            "P8": "Model reference URL as listed by LiveBench"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "Claude",
+            "B9": "claude-fable-5.1",
+            "C9": "Claude Fable 5.1",
+            "D9": "Anthropic",
+            "E9": "max",
+            "F9": 85.69,
+            "G9": 77.9,
+            "H9": 83.4,
+            "I9": 97.7,
+            "J9": 89.8,
+            "K9": 80.3,
+            "L9": 82,
+            "M9": 91.7,
+            "N9": "Not listed",
+            "P9": "https://www.anthropic.com/news/claude-fable-5-1"
+          },
+          "formulas": {
+            "F9": "ROUND(SUMPRODUCT(G9:M9,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "Claude",
+            "B10": "claude-opus-5.5",
+            "C10": "Claude Opus 5.5",
+            "D10": "Anthropic",
+            "E10": "max",
+            "F10": 85.14,
+            "G10": 72.8,
+            "H10": 86.9,
+            "I10": 96.3,
+            "J10": 88.4,
+            "K10": 80.3,
+            "L10": 85,
+            "M10": 92.2,
+            "N10": "Not listed",
+            "P10": "https://www.anthropic.com/claude/opus"
+          },
+          "formulas": {
+            "F10": "ROUND(SUMPRODUCT(G10:M10,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "Claude",
+            "B11": "claude-sonnet-5.5",
+            "C11": "Claude Sonnet 5.5",
+            "D11": "Anthropic",
+            "E11": "max",
+            "F11": 80.04,
+            "G11": 63.4,
+            "H11": 85,
+            "I11": 94.7,
+            "J11": 89.3,
+            "K11": 59.5,
+            "L11": 83.6,
+            "M11": 91.6,
+            "N11": "Not listed",
+            "P11": "https://www.anthropic.com/claude/sonnet"
+          },
+          "formulas": {
+            "F11": "ROUND(SUMPRODUCT(G11:M11,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "Claude",
+            "B12": "claude-haiku-5.5",
+            "C12": "Claude Haiku 5.5",
+            "D12": "Anthropic",
+            "E12": "max",
+            "F12": 69.85,
+            "G12": 40,
+            "H12": 83.1,
+            "I12": 91.4,
+            "J12": 69.5,
+            "K12": 53.1,
+            "L12": 81.9,
+            "M12": 82.4,
+            "N12": "Not listed",
+            "P12": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+          },
+          "formulas": {
+            "F12": "ROUND(SUMPRODUCT(G12:M12,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "A13": "GPT / OpenAI",
+            "B13": "gpt-6-astra",
+            "C13": "GPT-6 Astra",
+            "D13": "OpenAI",
+            "E13": "max",
+            "F13": 85.64,
+            "G13": 77.5,
+            "H13": 82,
+            "I13": 93.7,
+            "J13": 91.3,
+            "K13": 83,
+            "L13": 85.2,
+            "M13": 92.7,
+            "N13": "Not listed",
+            "P13": "https://platform.openai.com/docs/models/gpt-6"
+          },
+          "formulas": {
+            "F13": "ROUND(SUMPRODUCT(G13:M13,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 14,
+          "cells": {
+            "A14": "GPT / OpenAI",
+            "B14": "gpt-6.1-sol",
+            "C14": "GPT-6.1 Sol",
+            "D14": "OpenAI",
+            "E14": "max",
+            "F14": 84.07,
+            "G14": 68.7,
+            "H14": 82.1,
+            "I14": 96,
+            "J14": 93.3,
+            "K14": 82.7,
+            "L14": 83.5,
+            "M14": 92.6,
+            "N14": "Not listed",
+            "P14": "https://platform.openai.com/docs/models/gpt-6"
+          },
+          "formulas": {
+            "F14": "ROUND(SUMPRODUCT(G14:M14,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 15,
+          "cells": {
+            "A15": "GPT / OpenAI",
+            "B15": "gpt-6.1-terra",
+            "C15": "GPT-6.1 Terra",
+            "D15": "OpenAI",
+            "E15": "max",
+            "F15": 77.79,
+            "G15": 48.6,
+            "H15": 82.3,
+            "I15": 94.3,
+            "J15": 93.1,
+            "K15": 82.3,
+            "L15": 73.9,
+            "M15": 88.7,
+            "N15": "Not listed",
+            "P15": "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
+          },
+          "formulas": {
+            "F15": "ROUND(SUMPRODUCT(G15:M15,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 16,
+          "cells": {
+            "A16": "GPT / OpenAI",
+            "B16": "gpt-5.6-terra",
+            "C16": "GPT-5.6 Terra",
+            "D16": "OpenAI",
+            "E16": "max",
+            "F16": 67.79,
+            "G16": 33.1,
+            "H16": 76,
+            "I16": 86.2,
+            "J16": 70.3,
+            "K16": 79.3,
+            "L16": 60.4,
+            "M16": 90.6,
+            "N16": "Not listed",
+            "P16": "https://platform.openai.com/docs/models/gpt-5.6"
+          },
+          "formulas": {
+            "F16": "ROUND(SUMPRODUCT(G16:M16,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 17,
+          "cells": {
+            "A17": "GPT / OpenAI",
+            "B17": "gpt-6-luna",
+            "C17": "GPT-6 Luna",
+            "D17": "OpenAI",
+            "E17": "max",
+            "F17": 64.59,
+            "G17": 30.9,
+            "H17": 82.5,
+            "I17": 84.5,
+            "J17": 70.3,
+            "K17": 73.4,
+            "L17": 43.5,
+            "M17": 81.8,
+            "N17": "Not listed",
+            "P17": "https://platform.openai.com/docs/models/gpt-6"
+          },
+          "formulas": {
+            "F17": "ROUND(SUMPRODUCT(G17:M17,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 18,
+          "cells": {
+            "A18": "Gemini",
+            "B18": "gemini-4-argon",
+            "C18": "Gemini 4 Argon",
+            "D18": "Google",
+            "E18": "high",
+            "F18": 79.3,
+            "G18": 61.2,
+            "H18": 73.7,
+            "I18": 89.7,
+            "J18": 82.8,
+            "K18": 85.2,
+            "L18": 83.1,
+            "M18": 95.1,
+            "N18": "Not listed",
+            "P18": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"
+          },
+          "formulas": {
+            "F18": "ROUND(SUMPRODUCT(G18:M18,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 19,
+          "cells": {
+            "A19": "Gemini",
+            "B19": "gemini-3.8-flash",
+            "C19": "Gemini 3.8 Flash",
+            "D19": "Google",
+            "E19": "high",
+            "F19": 59.21,
+            "G19": 16.5,
+            "H19": 72.7,
+            "I19": 82.2,
+            "J19": 45.1,
+            "K19": 54,
+            "L19": 79.1,
+            "M19": 89.3,
+            "N19": "Not listed",
+            "P19": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash"
+          },
+          "formulas": {
+            "F19": "ROUND(SUMPRODUCT(G19:M19,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 20,
+          "cells": {
+            "A20": "Muse",
+            "B20": "muse-wonder-1.0",
+            "C20": "Muse Wonder 1.0",
+            "D20": "Meta",
+            "E20": "max",
+            "F20": 74.15,
+            "G20": 52.6,
+            "H20": 75.1,
+            "I20": 86.2,
+            "J20": 60,
+            "K20": 81.6,
+            "L20": 88,
+            "M20": 90.6,
+            "N20": "Not listed",
+            "P20": "https://ai.meta.com/"
+          },
+          "formulas": {
+            "F20": "ROUND(SUMPRODUCT(G20:M20,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 21,
+          "cells": {
+            "A21": "Muse",
+            "B21": "muse-spark-1.3",
+            "C21": "Muse Spark 1.3",
+            "D21": "Meta",
+            "E21": "max",
+            "F21": 63.03,
+            "G21": 25.5,
+            "H21": 74.8,
+            "I21": 90.2,
+            "J21": 30.9,
+            "K21": 79.6,
+            "L21": 68.6,
+            "M21": 89.7,
+            "N21": "Not listed",
+            "P21": "https://ai.meta.com/"
+          },
+          "formulas": {
+            "F21": "ROUND(SUMPRODUCT(G21:M21,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 22,
+          "cells": {
+            "A22": "Muse",
+            "B22": "muse-spark-open",
+            "C22": "Muse Spark Open",
+            "D22": "Meta",
+            "E22": "max",
+            "F22": 51.63,
+            "G22": 11.7,
+            "H22": 60.3,
+            "I22": 73.6,
+            "J22": 26.2,
+            "K22": 60.2,
+            "L22": 80.3,
+            "M22": 73.7,
+            "N22": "Yes",
+            "P22": "https://ai.meta.com/"
+          },
+          "formulas": {
+            "F22": "ROUND(SUMPRODUCT(G22:M22,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 23,
+          "cells": {
+            "A23": "DeepSeek",
+            "B23": "deepseek-v4.1-flash-1017",
+            "C23": "DeepSeek V4.1 Flash 1017",
+            "D23": "DeepSeek",
+            "E23": "max",
+            "F23": 74.02,
+            "G23": 40.9,
+            "H23": 83.4,
+            "I23": 96,
+            "J23": 67.2,
+            "K23": 79.5,
+            "L23": 79.5,
+            "M23": 89.1,
+            "N23": "Yes",
+            "O23": "1017",
+            "P23": "https://api-docs.deepseek.com/updates"
+          },
+          "formulas": {
+            "F23": "ROUND(SUMPRODUCT(G23:M23,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 24,
+          "cells": {
+            "A24": "Kimi",
+            "B24": "kimi-k3.1-pro",
+            "C24": "Kimi K3.1 Pro",
+            "D24": "Moonshot AI",
+            "E24": "max",
+            "F24": 71.29,
+            "G24": 39.1,
+            "H24": 77.8,
+            "I24": 81.8,
+            "J24": 75.9,
+            "K24": 79.1,
+            "L24": 77.9,
+            "M24": 91.1,
+            "N24": "Not listed",
+            "P24": "https://www.kimi.com/en/blog/kimi-k3-1-pro"
+          },
+          "formulas": {
+            "F24": "ROUND(SUMPRODUCT(G24:M24,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 25,
+          "cells": {
+            "A25": "Kimi",
+            "B25": "kimi-k3",
+            "C25": "Kimi K3",
+            "D25": "Moonshot AI",
+            "E25": "max",
+            "F25": 64.57,
+            "G25": 26.4,
+            "H25": 77.2,
+            "I25": 59.3,
+            "J25": 75.2,
+            "K25": 78.7,
+            "L25": 79,
+            "M25": 90.7,
+            "N25": "Yes",
+            "P25": "https://www.kimi.com/blog/kimi-k3"
+          },
+          "formulas": {
+            "F25": "ROUND(SUMPRODUCT(G25:M25,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 26,
+          "cells": {
+            "A26": "Grok",
+            "B26": "grok-4.7",
+            "C26": "Grok 4.7",
+            "D26": "xAI",
+            "E26": "xhigh",
+            "F26": 70.14,
+            "G26": 46.1,
+            "H26": 78,
+            "I26": 84.5,
+            "J26": 49.3,
+            "K26": 76.9,
+            "L26": 86.4,
+            "M26": 82.7,
+            "N26": "Not listed",
+            "P26": "https://docs.x.ai/developers/models/grok-4.7"
+          },
+          "formulas": {
+            "F26": "ROUND(SUMPRODUCT(G26:M26,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 27,
+          "cells": {
+            "A27": "Grok",
+            "B27": "grok-4.6",
+            "C27": "Grok 4.6",
+            "D27": "xAI",
+            "E27": "xhigh",
+            "F27": 67.75,
+            "G27": 28,
+            "H27": 79.8,
+            "I27": 89.1,
+            "J27": 49.4,
+            "K27": 75.3,
+            "L27": 84.5,
+            "M27": 91.2,
+            "N27": "Not listed",
+            "P27": "https://x.ai/news/grok-4-6"
+          },
+          "formulas": {
+            "F27": "ROUND(SUMPRODUCT(G27:M27,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 28,
+          "cells": {
+            "A28": "MiMo",
+            "B28": "mimo-v2.6-pro",
+            "C28": "MiMo V2.6 Pro",
+            "D28": "Xiaomi",
+            "E28": "high",
+            "F28": 68.48,
+            "G28": 35.2,
+            "H28": 78.5,
+            "I28": 81.5,
+            "J28": 77.3,
+            "K28": 72.3,
+            "L28": 76.7,
+            "M28": 79.6,
+            "N28": "Yes",
+            "P28": "https://mimo.xiaomi.com/"
+          },
+          "formulas": {
+            "F28": "ROUND(SUMPRODUCT(G28:M28,$G$5:$M$5)/SUM($G$5:$M$5),2)"
+          }
+        },
+        {
+          "row": 31,
+          "cells": {
+            "A31": "Sources and method"
+          }
+        },
+        {
+          "row": 32,
+          "cells": {
+            "A32": "Category weights: https://livebench.ai/data/20261025/categories.json"
+          }
+        },
+        {
+          "row": 33,
+          "cells": {
+            "A33": "Names / effort / displayed calculation: https://livebench.ai/static/js/main.f5a35fba.js"
+          }
+        },
+        {
+          "row": 34,
+          "cells": {
+            "A34": "Method notes: https://livebench.ai/data/20261025/notes.json"
+          }
+        },
+        {
+          "row": 35,
+          "cells": {
+            "A35": "The notes file still says equal weights. Overall here follows the release weights and deployed leaderboard: Agentic ×2; Design and Coding ×1.5; others ×1."
+          }
+        },
+        {
+          "row": 36,
+          "cells": {
+            "A36": "No repeated-run, app-availability, privacy, speed or subscription-price evidence is included. Benchmark identifiers are not verified API identifiers."
+          }
+        },
+        {
+          "row": 37,
+          "cells": {
+            "A37": "Static selection and task shortlists: refreshing source scores also requires rebuilding the selected families and task candidates."
+          }
+        },
+        {
+          "row": 38,
+          "cells": {
+            "A38": "Overall is recalculated from the published suite scores and weights, shown to 2 decimals. The website displays 1 decimal."
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "ExactModelResults",
+          "ref": "A8:P28",
+          "columns": [
+            "Family",
+            "LiveBench model ID",
+            "Exact model",
+            "Organization",
+            "Effort",
+            "Overall",
+            "Agentic",
+            "Design",
+            "Coding",
+            "Browser Use",
+            "Data Analysis",
+            "Research",
+            "Reasoning",
+            "Open weights listed",
+            "Version as listed",
+            "Model reference URL as listed by LiveBench"
+          ]
+        }
+      ]
+    }
+  ]
+}

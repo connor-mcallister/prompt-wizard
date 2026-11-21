@@ -1,0 +1,111 @@
+# Technical guide · AI Librarian / Prompt Wizard
+
+For the short setup and class demo, start with the [main README](../README.md). Run development commands below from the project root.
+
+Working local-first Chrome extension prototype for INFO 693, version **0.12.0**. Choose how much guidance to see, review a request, work through one point at a time and inspect an editable revised prompt. Optional tools keep extra details and evidence available without expanding the main page. No API account, build step or paid service is required.
+
+## Load into Chrome
+
+1. Open `chrome://extensions` in Chrome.
+2. Turn on **Developer mode** and choose **Load unpacked**.
+3. Select the project's `extension` folder (the folder containing `manifest.json`).
+4. Pin **AI Librarian · Prompt Wizard** in the extensions menu if useful.
+5. Click its toolbar icon to open the wizard in its own tab. Opening does **not** read a page draft.
+
+The ready-to-share ZIP is `dist/ai-librarian-0.12.0.zip`. Extract it to a folder before using Load unpacked. This is a developer prototype, not a Chrome Web Store release. Copy any edited preview text before updating, because reloading clears the page session. To update an existing installation, click **Reload** on its extension card and open a fresh wizard tab; already open tabs can retain the previous code. The sidebar should say **PROTOTYPE 0.12.0**. If you loaded an extracted ZIP rather than this workspace's `extension` folder, update that extracted folder first.
+
+Version 0.12 adds session-only **Beginner**, **Intermediate** and **Experienced** explanation views, a seven-category example library and direct conflict actions to show the problem or help resolve it. A fresh page starts with the simpler Beginner view. All levels retain the same **47 scoped checks**, **13 task profiles**, critical warnings and access to deeper information. View changes do not rewrite a prompt or rerun analysis. See [the revision notes and retest](REVISION_0.12.0.md), [the classifier/API design plan](CLASSIFIER_AND_API_PLAN.md) and [all-criteria coverage](LOCAL_CRITERIA_COVERAGE.md). BERT and live API assistance are not connected.
+
+## Try the complete flow
+
+1. Choose an explanation view if useful, then paste a draft or open **Try an example** and select a category and practice draft. Loading an example uses the existing replacement confirmation and Undo path; it does not review automatically. Press **Review my prompt** when ready. The display choice stays in this session and is separate from saved review preferences.
+2. In **Refine**, read a flagged point and answer in that same card. Every fresh Review starts at the first point. Use **Back** and **Next** to move between points; previous answers remain editable. A conflict offers **Show the problem** and **Help me resolve it** so the person can inspect current wording or choose the intended instruction. Known wording can be revised in a proposal after that choice; custom wording can still need manual correction. Questions depend on the requested task and supplied details. Placeholders are never facts added to the prompt. A bare “help” still needs an intended action; background alone does not supply it.
+3. Optionally choose **Add details**, or open it from **Optional tools**. Select a category, edit its field and explicitly Add it. Only added, nonblank information enters composition; unadded or removed values stay editable in this session. Suggested instructions remain optional in the same tools menu. Check the inclusion summary, then choose **Build revised prompt** whenever ready. Build rechecks the current inputs; existing missing-task, conflict and stale-proposal guards remain. Values and edited selected instructions survive rechecking and Undo; an unrelated new source starts fresh.
+4. In **Preview**, inspect and edit the proposal, then choose **Use this revision** or **Copy revision**. Use replaces the draft with Undo / Restore available. Copy uses the exact preview. The inclusion record describes that build and is marked when inputs change or the preview is edited manually; it does not certify the content of later edits. Earlier stages and answers remain available to edit. **Copy current draft** remains available if you want to keep your wording.
+5. Open **Optional tools** for Review preferences, Answers and help, Original and Undo, Compare models, or Sources and guidelines. Exact versions, ties, settings, exclusions and source limits remain inspectable. Task-specific answer-checking questions are preparation guidance, not measured model ratings. Building a revision does not rerank models; press Review again for the adopted draft. Opening another tool is separate from copying, and the extension never inserts or submits a prompt to another site.
+
+The current workflow can use the supplied documents without an API. It uses prepared rubric records, benchmark data and deliberately implemented checks; it does not reread or understand every document on each review. Composition organizes and lightly rephrases supplied text. Conflicting recognized template instructions change only after your explicit help-level choice. **What changed, and why?** shows the actual changes in plain language. A separate, closed **Technical data for developers** control retains the machine-readable record; it is not needed to use or understand the result.
+
+The local coverage policy has 22 criteria primarily supported by prompt checks, 32 by wizard controls and 113 requiring external evidence. Several criteria can explain the same finding; these are not 167 independent tests or a numerical prompt grade. “No cue found” does not establish that a prompt is complete, safe or accurate. The original reference data and historical measurements remain unchanged.
+
+See [0.12.0 changes and retest walkthrough](REVISION_0.12.0.md) and [what the local method can do](LOCAL_METHOD.md). The [0.11.0 optional-tools changes](REVISION_0.11.0.md), [0.10.0 optional form and first-point fix](REVISION_0.10.0.md), [0.9.0 guided stages](REVISION_0.9.0.md), [0.8.0 task-depth additions](REVISION_0.8.0.md), [0.7.2 preview-conflict fix](REVISION_0.7.2.md), [0.7.0 inline flow](REVISION_0.7.0.md), [0.6.0 local refinement](REVISION_0.6.0.md), [0.5.0 recovery](REVISION_0.5.0.md), [0.4.0 readability](REVISION_0.4.0.md), [0.3.0 analysis](REVISION_0.3.0.md) and [0.2.0 composition](REVISION_0.2.0.md) notes remain as history.
+
+For direct capture, first open ChatGPT or Gemini in a normal Chrome tab and put a draft in its composer. Click the extension toolbar icon on **that source tab**, then click **Capture draft** in the wizard. Capture reads the visible composer once, without conversation history. If the tab was closed, access expired, the site changed, or the composer is ambiguous, paste the draft instead. Live-site capture still needs manual verification; see the checklist below.
+
+The exact current model starts unknown. Under **Current tool & exact model**, you can enter a label or exact benchmark ID. This is your selection; it does not verify which configuration the website serves.
+
+## Preferences and session behavior
+
+- Initial presets: **Balanced review**, **Writing help**, **Coding help**. Active settings are summarized; **Adjust & save preferences** opens the editable controls. These support settings are separate from the research scoring profile. Longer preset libraries page through six saved presets plus Neutral, without changing the active settings when paging.
+- **Save** updates all settings in the active preset. **Save as…** creates another. Selecting a preset does neither; switching with temporary edits offers Cancel or explicit discard.
+- **Remember this preference** saves only the field selected in **Preference to remember**, to the named active preset. With neutral settings, it offers a new preset built from neutral settings plus that one field. Other edits remain temporary.
+- Rename, set one default, or delete presets under **Manage saved presets**. Deleting the default returns new sessions to neutral settings until another default is selected.
+- Only whitelisted preference settings and preset metadata use `chrome.storage.local`. Prompts, review records, revisions, context and credentials are never written there or logged.
+- Prompt and review content, clarification answers and generated proposals live in the wizard page's memory. **Home** preserves the draft. **Start over** asks before clearing existing work; navigation away, closing that wizard tab or reloading clears the session. Closing the *source website tab* does not clear an already open wizard. Separate wizard tabs have separate prompt sessions. Start over preserves saved preferences and reloads the saved default.
+- **Undo last wizard change** restores the draft, context and proposal state for up to 20 wizard actions. Use the browser's native Undo, such as Ctrl+Z, for text you typed. Loading an example or capturing a replacement draft asks before replacing existing work and clears the old draft's added context; Undo can restore that workspace. Clearing the session also clears its Undo history.
+- There is no background typing monitor, prompt history, scheduled refresh, analytics or remote review. Optional AI assistance currently offers a local request preview, with no configured recipient and no Send control.
+
+## How recommendations work
+
+Prompt-refinement suggestions and the model shortlist serve different purposes. Deeper questions and optional instructions help you specify and check a task; they do not change the benchmark values or create evidence that a model is better for that task.
+
+The bundled snapshot retains the supplied October 25, 2026 LiveBench release. An eligible variant needs a valid published result for the task's fixed category and exact recorded configuration. The initial profile uses that category's native 0–100 value with weight 1: `sum(weight × value) / sum(weight)`. Exclusions filter candidates. Unknown cost, speed or access cannot become an invented score; a strict verified-free requirement excludes candidates with unknown access.
+
+Exact variants are ranked first; the family view shows each family's best *whole variant* for that one metric. Ties share a rank and remain visible at the cutoff. The current exact variant can be inspected separately. Links do not establish consumer access to these variants.
+
+The provisional `livebench-absolute-bands` v1.0 policy maps ≥85 to **Very strong fit**, ≥70 to **Strong fit**, ≥50 to **Moderate fit**, and lower valid values to **Limited fit**. These are unvalidated class-prototype thresholds for a benchmark proxy, not success probabilities. A winner receives no special label merely for ranking first. Missing evidence gets **Not enough evidence**, with no score or fit band. **Mixed evidence** is reserved for comparable conflicting findings; the current source/configuration gaps do not justify asserting such conflict.
+
+Arena is retained separately, with conservative configuration matches and no numerical blend. Artificial Analysis has no collected model values. Horvitz/HAX/Nielsen are criteria, NIST is a framework, TrustLLM is historical methodology, and FMTI concerns December 2025 developer disclosures. They do not supply current product ratings or a nine-source model score. General prompt additions are proposed interventions whose benefit has not been tested.
+
+## Development and verification
+
+Node 20+ is needed only for the development commands; Python 3.10+ is needed only for importing references and preparing assessments. No `npm install` is needed for the core prototype.
+
+```powershell
+npm test
+python tools/import_reference.py --check
+python -m unittest discover -s tests -p 'test_*.py' -v
+npm run preview
+npm run package
+```
+
+The preview runs at `http://127.0.0.1:4173`. It exercises the same local UI and engine without Chrome APIs; its saved presets use that origin's local storage. Capture requires the installed extension. Browser fixture/UI regression scripts additionally require Playwright and Chrome; use an existing installation or set `CODEX_NODE_MODULES` to the bundled Node package directory. No Playwright dependency is required to install/use the extension.
+
+```powershell
+node tests/capture-browser.mjs
+node tests/ui-browser.mjs
+```
+
+Browser test scripts use fictional local fixtures and an isolated headless browser. They do not access a personal browser profile or authenticate to live ChatGPT/Gemini. The current browser smoke runner was maintained and syntax-checked for v0.12, but not executed: this chat uses the connected Chrome, whose policy blocks extension-page inspection. No alternate browser was used. Earlier browser reports/screenshots describe 0.1.0. Node explanation/rendering/structure tests and the proposed manual walkthrough are separate checks; they do not establish installed layout, keyboard or screen-reader behavior. Current execution totals and package checks are retained in [v0.12 validation](../reviews/v0.12/validation.json).
+
+Reference rebuilding and review workflow: [data notes](../data/README.md), [human-reviewed assessments](../data/assessments/README.md). The importer uses only Python's standard library and preserves the original XLSX files. To rebuild after an intentional reference update: `python tools/import_reference.py`.
+
+## Manual Chrome integration checklist
+
+Record each site separately with Chrome version, date, page/account context and exact visible composer state. Use fictional prompts.
+
+| Check | ChatGPT | Gemini |
+| --- | --- | --- |
+| Opening the wizard alone does not read/review the draft | Not tested live | Not tested live |
+| Capture reads only the current visible composer, preserving line breaks | Not tested live | Not tested live |
+| Editing after capture does not change the wizard snapshot | Not tested live | Not tested live |
+| Capturing again requires a deliberate click | Not tested live | Not tested live |
+| Empty/ambiguous composer offers paste recovery | Not tested live | Not tested live |
+| Origin navigation or closed source tab fails without losing wizard text | Not tested live | Not tested live |
+| Exact model remains unknown after capture | Not tested live | Not tested live |
+
+The adapters' synthetic DOM checks and mocked background checks are separate from these live checks. Installation and `activeTab` permission lifecycle in an actual loaded extension also require a manual pass.
+
+## Project records
+
+- [Build status and test limits](BUILD_STATUS.md)
+- [v0.10 first-point recovery and optional prompt-detail form](REVISION_0.10.0.md)
+- [v0.9 guided stages and offline readiness](REVISION_0.9.0.md)
+- [v0.8 task-specific depth and optional extra refinements](REVISION_0.8.0.md)
+- [v0.7 inline clarification and simpler flow](REVISION_0.7.0.md)
+- [v0.6 local refinement and all-criteria policy](REVISION_0.6.0.md)
+- [v0.4 heuristic inspection, findings and v0.5 fixes](HEURISTIC_REVIEW_V0.4.md)
+- [Implementation defaults and deferred work](IMPLEMENTATION_NOTES.md)
+- [Inspection status, proposed group walkthroughs and finding template](HEURISTIC_EVALUATION.md)
+
+The supplied five working specifications, four workbooks, overlapping JSON and two PDFs remain at the project root. Implementation lives under `extension/`, development utilities under `tools/`, generated references under `data/`, and shareable packaging under `dist/`.

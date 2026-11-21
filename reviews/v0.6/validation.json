@@ -1,0 +1,363 @@
+{
+  "build": "0.6.0",
+  "validatedAt": "2026-11-16T02:02:40.500Z",
+  "referenceSnapshot": "ai-librarian-reference-2026-11-15-v1",
+  "node": {
+    "tests": 157,
+    "pass": 157,
+    "fail": 0,
+    "skipped": 0
+  },
+  "python": {
+    "tests": 8,
+    "pass": 8,
+    "fail": 0
+  },
+  "syntaxFiles": 39,
+  "zip": {
+    "path": "dist/ai-librarian-0.6.0.zip",
+    "files": 19,
+    "crc": "pass",
+    "exactBytes": "pass",
+    "manifestVersion": "0.6.0",
+    "rankingBlockUnchanged": true,
+    "sha256": "87957aa1def2950931f4acdcb060d1a62380437273cf41844db49f14207ec410"
+  },
+  "localCheckCount": 21,
+  "criteriaCoverage": {
+    "totalCriteria": 167,
+    "promptCriteria": 22,
+    "workflowCriteria": 32,
+    "externalCriteria": 113,
+    "promptChecks": 13,
+    "mappedPromptChecks": 21,
+    "criteriaWithLocalCues": 6,
+    "distinctFindings": 1,
+    "status": "coverage_only"
+  },
+  "historicalArchives": [
+    {
+      "file": "dist/ai-librarian-0.4.0.zip",
+      "sha256": "33a90c3feddf8515d76f4a230fde71c10ea4cf106869d4d7d798a4cd6a8f0f68"
+    },
+    {
+      "file": "dist/ai-librarian-0.5.0.zip",
+      "sha256": "5771abf81bf4ef2aef12c497739cd8ab3802495101b830dd25cb6cd3809dd797"
+    }
+  ],
+  "artifacts": [
+    "reviews/v0.6/node-tests.tap",
+    "reviews/v0.6/reference-tests.txt",
+    "reviews/v0.6/examples.json",
+    "reviews/v0.6/criteria-coverage.json"
+  ],
+  "browser": {
+    "status": "not_executed",
+    "reason": "The user-requested Chrome connection blocks extension pages. No alternate or headless browser used; maintained runners syntax-checked only."
+  },
+  "limits": [
+    "Local English wording checks can miss or misinterpret requests",
+    "No source-criterion pass, provider grade or numerical prompt score",
+    "No installed layout, keyboard, screen-reader or live capture confirmation",
+    "No human study, recommendation validity or improved-learning/output claim"
+  ],
+  "checks": [
+    {
+      "name": "Original v0.4/v0.5 archives and supplied reference snapshot preserved",
+      "status": "pass"
+    },
+    {
+      "name": "Node regression suite",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/background.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/capture.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/core/analyze.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/core/choices.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/core/compose.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/core/criteria-policy.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/core/explain.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/core/provider.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/core/refine.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/core/review.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/core/revision-session.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/core/risk-checks.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/core/workflow.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/ui/readable.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: extension/wizard.js",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/analysis.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/capture-browser.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/capture.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/choices.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/compose.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/core.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/criteria-policy.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/explain.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/preview.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/prompt-intent.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/readable.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/refinement-flow.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/refinement-quality.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/revision-session.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/risk-checks.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/ui-browser.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/ui-structure.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tests/workflow.test.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tools/package.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tools/preview.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tools/record_heuristic_review.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tools/record_review_baseline.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tools/verify_local_criteria.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: tools/verify_review_release.mjs",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Source import consistency",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "Python data and assessment integrity",
+      "status": "pass",
+      "exitCode": 0
+    },
+    {
+      "name": "ZIP CRC, exact bytes/version and unchanged ranking block",
+      "status": "pass",
+      "exitCode": 0
+    }
+  ],
+  "files": [
+    {
+      "file": "extension/background.js",
+      "sha256": "9ebb019325cbe82ddd859c5b43cb68775549239faf4348adff003b003360f69d"
+    },
+    {
+      "file": "extension/capture.js",
+      "sha256": "256ecf5df0ba1325d70bd33b1d8598d63375ac74b358d619eb6acc5494d39c75"
+    },
+    {
+      "file": "extension/core/analyze.js",
+      "sha256": "5225b2771f8e855432aaa1bc6f8e1ba5a45f940bb939133eddd9fadbc1683937"
+    },
+    {
+      "file": "extension/core/choices.js",
+      "sha256": "c9267d65ab539310a7fc37cdaa86963a0b80b344f845b2ace3c3e9fcfb328c49"
+    },
+    {
+      "file": "extension/core/compose.js",
+      "sha256": "69ad25243a5f74d5d85e63e88e51b9ef7d5fce0bf42896c8c7dd50b4895c7704"
+    },
+    {
+      "file": "extension/core/criteria-policy.js",
+      "sha256": "fdd897c2407e592eff0ab80a76d6e8fab061d270ada0bd2e53ecb4f7ae2591fc"
+    },
+    {
+      "file": "extension/core/explain.js",
+      "sha256": "64ee68a94e828c646f474ded33bbecad353b60f4b0227301ff329a8aa2f313ba"
+    },
+    {
+      "file": "extension/core/provider.js",
+      "sha256": "5fbd3994443bb5a2b50558c912132d958228d46ff997674369bcc957bb58eb90"
+    },
+    {
+      "file": "extension/core/refine.js",
+      "sha256": "0b1f3888415376dbe4fa6f768f5070c78a1108919dfbf45ee482914761e86292"
+    },
+    {
+      "file": "extension/core/review.js",
+      "sha256": "2b5b7fcd0dc989c931765f8ccb20dd8a2458c52d2a32500b1f38042d8640d0df"
+    },
+    {
+      "file": "extension/core/revision-session.js",
+      "sha256": "b9c0cb138e90801f3f4beb0bc205ed191587e8e265bc75c4620a9b975bdf7735"
+    },
+    {
+      "file": "extension/core/risk-checks.js",
+      "sha256": "43004f9e27eaef877c735f9c19a150bb7c9e9d53886ab278577fdc309e603bc5"
+    },
+    {
+      "file": "extension/core/workflow.js",
+      "sha256": "1c53c7ee8249292fee535a49408af7950b5696275bdd8e826f9a5b6e85d6df9e"
+    },
+    {
+      "file": "extension/data/reference.json",
+      "sha256": "6d22285e1f015054efe3868b01bce67814014121f3d131b61885451a01cf3e0b"
+    },
+    {
+      "file": "extension/manifest.json",
+      "sha256": "ab93c22e8ea80b8f8f803e0e95d9204155cf6f3ec33d2034ba4a97d19d0571df"
+    },
+    {
+      "file": "extension/ui/readable.js",
+      "sha256": "a6ff6fbda75461be5f108ad641284b1931c4f4762227df2f6b77ff6a30ef6990"
+    },
+    {
+      "file": "extension/wizard.css",
+      "sha256": "0494f4212f9864cb4489a5876344f33112da0cfb43b4e50acc3c243469078a8c"
+    },
+    {
+      "file": "extension/wizard.html",
+      "sha256": "0c7c890355f6e52095d161c11959e8df46e5b0a424682dc7482a9a4b201180e4"
+    },
+    {
+      "file": "extension/wizard.js",
+      "sha256": "ebf3e513bce1d8c958d647869dafec9e554e361c94b21f420f0b6498b02187f8"
+    }
+  ]
+}

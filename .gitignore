@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+*.pyc
+data/assessments/artifacts/
+data/assessments/*-private.json
+
+# Local output and temporary application files
+output/
+~$*
+Thumbs.db
+.DS_Store
+
+# Local credentials/configuration; safe examples can be committed explicitly
+.env
+.env.*
+!.env.example

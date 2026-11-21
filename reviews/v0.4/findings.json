@@ -1,0 +1,1059 @@
+{
+  "reviewedBuild": "0.4.0",
+  "repairedBuild": "0.5.0",
+  "date": "2026-11-15",
+  "referenceSnapshot": "ai-librarian-reference-2026-11-15-v1",
+  "method": "AI-assisted expert heuristic review from a first-time, non-code-reading perspective. Lead consolidation plus three independent AI inspection perspectives; no human participant or installed-browser session.",
+  "evidence": [
+    "Immutable original 0.4 ZIP and file hashes",
+    "Source inspection",
+    "Executable review/explanation/composition models",
+    "Node logic, rendering and structural regressions"
+  ],
+  "excludedClaims": [
+    "Installed Chrome operation or visual/accessibility conformance",
+    "Human group evaluation or participant research",
+    "Improved prompts, reduced workload or learning outcomes",
+    "Current provider safety, transparency or access ratings"
+  ],
+  "severityScale": {
+    "0": "no issue",
+    "1": "cosmetic",
+    "2": "minor hindrance with recovery",
+    "3": "major hindrance or error",
+    "4": "task blocker or serious unintended behavior"
+  },
+  "findings": [
+    {
+      "id": "H01",
+      "severity": 3,
+      "title": "The home link could erase the session",
+      "scenario": "Review or edit a draft, then click the AI Librarian brand.",
+      "baselineBehavior": "The brand navigated to wizard.html; pagehide cleared the session and the source-tab query was lost.",
+      "impact": "A familiar way back to the first step unexpectedly destroyed work.",
+      "repair": "The brand now returns to the draft inside the same page and focuses its editor.",
+      "reviewerRecords": [
+        "reviewer-flow.json#FLOW-01"
+      ],
+      "checks": [
+        "tests/ui-structure.test.mjs"
+      ],
+      "criterionRefs": [
+        {
+          "id": "HV-07",
+          "label": "Cheap recovery",
+          "canonicalKeys": [
+            "IQ-06"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Horvitz",
+            "table": "tbl_I_Horvitz_01",
+            "range": "B23:G23"
+          }
+        },
+        {
+          "id": "NN-03",
+          "label": "User freedom",
+          "canonicalKeys": [
+            "IQ-05",
+            "IQ-07"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B20:G20"
+          }
+        },
+        {
+          "id": "NN-05",
+          "label": "Preventable errors",
+          "canonicalKeys": [
+            "IQ-06"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B22:G22"
+          }
+        }
+      ],
+      "status": "implemented; local automated checks and source inspection; installed-browser confirmation pending"
+    },
+    {
+      "id": "H02",
+      "severity": 2,
+      "title": "Start over cleared work without a recovery decision",
+      "scenario": "Create a draft, proposal or answers, then choose Start over.",
+      "baselineBehavior": "Reset immediately removed the original and Undo history.",
+      "impact": "An exploratory click could permanently clear the current session.",
+      "repair": "A confirmation explains exactly what will be cleared and that saved presets remain. An empty session clears directly.",
+      "reviewerRecords": [
+        "reviewer-flow.json#FLOW-03"
+      ],
+      "checks": [
+        "tests/workflow.test.mjs",
+        "tests/ui-structure.test.mjs"
+      ],
+      "criterionRefs": [
+        {
+          "id": "HV-04",
+          "label": "Proportionate action",
+          "canonicalKeys": [
+            "IQ-04"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Horvitz",
+            "table": "tbl_I_Horvitz_01",
+            "range": "B20:G20"
+          }
+        },
+        {
+          "id": "NN-05",
+          "label": "Preventable errors",
+          "canonicalKeys": [
+            "IQ-06"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B22:G22"
+          }
+        }
+      ],
+      "status": "implemented; local automated checks and source inspection; installed-browser confirmation pending"
+    },
+    {
+      "id": "H03",
+      "severity": 3,
+      "title": "A new source inherited context from another draft",
+      "scenario": "Add context, a help boundary, answers and a task correction; load the example or capture a different draft.",
+      "baselineBehavior": "Only source text and some metadata changed; old context, help choices and answers could enter the new revision.",
+      "impact": "The next proposal could include unrelated or unintended instructions.",
+      "repair": "Replacing a source has an explicit confirmation, starts with fresh review context and can be undone with the previous workspace intact.",
+      "reviewerRecords": [
+        "reviewer-flow.json#FLOW-02"
+      ],
+      "checks": [
+        "tests/workflow.test.mjs"
+      ],
+      "criterionRefs": [
+        {
+          "id": "HV-11",
+          "label": "Shared context",
+          "canonicalKeys": [
+            "IQ-10"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Horvitz",
+            "table": "tbl_I_Horvitz_01",
+            "range": "B27:G27"
+          }
+        },
+        {
+          "id": "HX-12",
+          "label": "Recent context",
+          "canonicalKeys": [
+            "IQ-10"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "HAX",
+            "table": "tbl_I_HAX_01",
+            "range": "B29:G29"
+          }
+        },
+        {
+          "id": "HX-14",
+          "label": "Cautious adaptation",
+          "canonicalKeys": [
+            "IQ-11",
+            "IQ-16"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "HAX",
+            "table": "tbl_I_HAX_01",
+            "range": "B31:G31"
+          }
+        },
+        {
+          "id": "NIST-C06",
+          "label": "Privacy-enhanced",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_01",
+            "range": "B21:I21"
+          }
+        },
+        {
+          "id": "NIST-G04",
+          "label": "Data privacy",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_02",
+            "range": "B30:I30"
+          }
+        }
+      ],
+      "status": "implemented; local automated checks and source inspection; installed-browser confirmation pending"
+    },
+    {
+      "id": "H04",
+      "severity": 2,
+      "title": "Old model comparisons could look current",
+      "scenario": "Review a draft, change its text or settings, then go directly to the shortlist or evidence.",
+      "baselineBehavior": "A warning existed near the review, while comparison sections still presented the old result without a nearby warning.",
+      "impact": "A person could decide using results for another draft or setting.",
+      "repair": "Both comparison sections show a local warning and Review current draft action. A signature includes all review inputs and settings.",
+      "reviewerRecords": [
+        "reviewer-flow.json#FLOW-04"
+      ],
+      "checks": [
+        "tests/workflow.test.mjs",
+        "tests/ui-structure.test.mjs"
+      ],
+      "criterionRefs": [
+        {
+          "id": "HX-04",
+          "label": "Relevance",
+          "canonicalKeys": [
+            "IQ-08"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "HAX",
+            "table": "tbl_I_HAX_01",
+            "range": "B21:G21"
+          }
+        },
+        {
+          "id": "HX-11",
+          "label": "Action explanation",
+          "canonicalKeys": [
+            "IQ-14"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "HAX",
+            "table": "tbl_I_HAX_01",
+            "range": "B28:G28"
+          }
+        },
+        {
+          "id": "NN-01",
+          "label": "Visible state",
+          "canonicalKeys": [
+            "IQ-17"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B18:G18"
+          }
+        },
+        {
+          "id": "NN-06",
+          "label": "Recognizable options",
+          "canonicalKeys": [
+            "IQ-19"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B23:G23"
+          }
+        },
+        {
+          "id": "NIST-C05",
+          "label": "Explainable and interpretable",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_01",
+            "range": "B20:I20"
+          }
+        }
+      ],
+      "status": "implemented; local automated checks and source inspection; installed-browser confirmation pending"
+    },
+    {
+      "id": "H05",
+      "severity": 2,
+      "title": "The task label looked like a place to change instructions",
+      "scenario": "Change the editable task description to request hints only.",
+      "baselineBehavior": "The field named the review but did not add the instruction to the composed prompt.",
+      "impact": "A person could believe a learning boundary had been applied when it had not.",
+      "repair": "The field is now Short label for this review; nearby help distinguishes task selection, the label and the actual goal/context fields.",
+      "reviewerRecords": [
+        "reviewer-flow.json#FLOW-05"
+      ],
+      "checks": [
+        "tests/ui-structure.test.mjs"
+      ],
+      "criterionRefs": [
+        {
+          "id": "HV-09",
+          "label": "Collaborative refinement",
+          "canonicalKeys": [
+            "IQ-07"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Horvitz",
+            "table": "tbl_I_Horvitz_01",
+            "range": "B25:G25"
+          }
+        },
+        {
+          "id": "HX-09",
+          "label": "Correction",
+          "canonicalKeys": [
+            "IQ-07"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "HAX",
+            "table": "tbl_I_HAX_01",
+            "range": "B26:G26"
+          }
+        },
+        {
+          "id": "HX-12",
+          "label": "Recent context",
+          "canonicalKeys": [
+            "IQ-10"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "HAX",
+            "table": "tbl_I_HAX_01",
+            "range": "B29:G29"
+          }
+        },
+        {
+          "id": "HX-16",
+          "label": "Consequences",
+          "canonicalKeys": [
+            "IQ-16"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "HAX",
+            "table": "tbl_I_HAX_01",
+            "range": "B33:G33"
+          }
+        },
+        {
+          "id": "NIST-C05",
+          "label": "Explainable and interpretable",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_01",
+            "range": "B20:I20"
+          }
+        }
+      ],
+      "status": "implemented; local automated checks and source inspection; installed-browser confirmation pending"
+    },
+    {
+      "id": "H06",
+      "severity": 2,
+      "title": "An evidence gap sounded like a missed step",
+      "scenario": "Review a writing or code-explanation request with no supported numeric category.",
+      "baselineBehavior": "Filter details could imply that no category had been selected or no results were missing, although every version was unranked.",
+      "impact": "A person could search for a missing action or mistake unavailable evidence for poor model performance.",
+      "repair": "The explanation names the unsupported evidence scope, accounts for unranked versions and offers task correction or continuing with prompt feedback.",
+      "reviewerRecords": [
+        "reviewer-evidence.json#H06"
+      ],
+      "checks": [
+        "tests/explain.test.mjs"
+      ],
+      "criterionRefs": [
+        {
+          "id": "HX-02",
+          "label": "Performance limits",
+          "canonicalKeys": [
+            "IQ-12"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "HAX",
+            "table": "tbl_I_HAX_01",
+            "range": "B19:G19"
+          }
+        },
+        {
+          "id": "NN-04",
+          "label": "Consistency",
+          "canonicalKeys": [
+            "IQ-18"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B21:G21"
+          }
+        },
+        {
+          "id": "NN-09",
+          "label": "Recoverable errors",
+          "canonicalKeys": [
+            "IQ-06"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B26:G26"
+          }
+        },
+        {
+          "id": "NN-10",
+          "label": "Useful help",
+          "canonicalKeys": [
+            "IQ-22"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B27:G27"
+          }
+        },
+        {
+          "id": "NIST-C05",
+          "label": "Explainable and interpretable",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_01",
+            "range": "B20:I20"
+          }
+        }
+      ],
+      "status": "implemented; local automated checks and source inspection; installed-browser confirmation pending"
+    },
+    {
+      "id": "H07",
+      "severity": 2,
+      "title": "The shortlist omitted the family-selection explanation",
+      "scenario": "Review the debugging example and compare the shortlist with all reference versions.",
+      "baselineBehavior": "Exact-version scores were explained, but the transition to three family cards was not.",
+      "impact": "A person could not explain why other eligible versions or families were absent.",
+      "repair": "Details explain best whole variant per family, top three families, cutoff ties and each family’s actual selection status.",
+      "reviewerRecords": [
+        "reviewer-evidence.json#H07"
+      ],
+      "checks": [
+        "tests/explain.test.mjs"
+      ],
+      "criterionRefs": [
+        {
+          "id": "HX-11",
+          "label": "Action explanation",
+          "canonicalKeys": [
+            "IQ-14"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "HAX",
+            "table": "tbl_I_HAX_01",
+            "range": "B28:G28"
+          }
+        },
+        {
+          "id": "NN-06",
+          "label": "Recognizable options",
+          "canonicalKeys": [
+            "IQ-19"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B23:G23"
+          }
+        },
+        {
+          "id": "NIST-C04",
+          "label": "Accountable and transparent",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_01",
+            "range": "B19:I19"
+          }
+        },
+        {
+          "id": "NIST-C05",
+          "label": "Explainable and interpretable",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_01",
+            "range": "B20:I20"
+          }
+        },
+        {
+          "id": "NIST-G02",
+          "label": "Confabulation",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_02",
+            "range": "B28:I28"
+          }
+        },
+        {
+          "id": "NIST-G08",
+          "label": "Information integrity",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_02",
+            "range": "B34:I34"
+          }
+        }
+      ],
+      "status": "implemented; local automated checks and source inspection; installed-browser confirmation pending"
+    },
+    {
+      "id": "H08",
+      "severity": 1,
+      "title": "Expanded details dropped tie wording",
+      "scenario": "Open an exact-version detail for a tied shortlisted result.",
+      "baselineBehavior": "The main card described the shared rank; its expanded explanation did not retain that context.",
+      "impact": "The two levels of explanation appeared less consistent.",
+      "repair": "Expanded details use the actual eligible shortlist to identify tied peers. An excluded result does not imply a tie.",
+      "reviewerRecords": [
+        "reviewer-evidence.json#H08"
+      ],
+      "checks": [
+        "tests/explain.test.mjs"
+      ],
+      "criterionRefs": [
+        {
+          "id": "HX-11",
+          "label": "Action explanation",
+          "canonicalKeys": [
+            "IQ-14"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "HAX",
+            "table": "tbl_I_HAX_01",
+            "range": "B28:G28"
+          }
+        },
+        {
+          "id": "NN-04",
+          "label": "Consistency",
+          "canonicalKeys": [
+            "IQ-18"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B21:G21"
+          }
+        },
+        {
+          "id": "NIST-C04",
+          "label": "Accountable and transparent",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_01",
+            "range": "B19:I19"
+          }
+        },
+        {
+          "id": "NIST-C05",
+          "label": "Explainable and interpretable",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_01",
+            "range": "B20:I20"
+          }
+        },
+        {
+          "id": "NIST-G02",
+          "label": "Confabulation",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_02",
+            "range": "B28:I28"
+          }
+        },
+        {
+          "id": "NIST-G08",
+          "label": "Information integrity",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_02",
+            "range": "B34:I34"
+          }
+        }
+      ],
+      "status": "implemented; local automated checks and source inspection; installed-browser confirmation pending"
+    },
+    {
+      "id": "H09",
+      "severity": 2,
+      "title": "Preset dialogs and invalid names lacked clear recovery",
+      "scenario": "Open a confirmation, save a preset with a blank name, or erase the Rename field.",
+      "baselineBehavior": "The shared dialog lacked explicit accessible name/description; empty Save as closed, and empty Rename silently did nothing.",
+      "impact": "Keyboard or assistive-technology users had less context, and invalid actions gave poor feedback.",
+      "repair": "Dialogs reference their title/message. Name validation keeps the dialog open; Cancel bypasses validation. Rename gives an inline error and focuses the field.",
+      "reviewerRecords": [
+        "reviewer-flow.json#FLOW-08",
+        "reviewer-flow.json#H09"
+      ],
+      "checks": [
+        "tests/ui-structure.test.mjs"
+      ],
+      "criterionRefs": [
+        {
+          "id": "NN-01",
+          "label": "Visible state",
+          "canonicalKeys": [
+            "IQ-17"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B18:G18"
+          }
+        },
+        {
+          "id": "NN-02",
+          "label": "Familiar concepts",
+          "canonicalKeys": [
+            "IQ-09"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B19:G19"
+          }
+        },
+        {
+          "id": "NN-05",
+          "label": "Preventable errors",
+          "canonicalKeys": [
+            "IQ-06"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B22:G22"
+          }
+        },
+        {
+          "id": "NN-09",
+          "label": "Recoverable errors",
+          "canonicalKeys": [
+            "IQ-06"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B26:G26"
+          }
+        },
+        {
+          "id": "NN-10",
+          "label": "Useful help",
+          "canonicalKeys": [
+            "IQ-22"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B27:G27"
+          }
+        }
+      ],
+      "status": "implemented; local automated checks and source inspection; installed-browser confirmation pending"
+    },
+    {
+      "id": "H10",
+      "severity": 2,
+      "title": "Removing a control could strand keyboard focus",
+      "scenario": "Skip a question, remove an answer, dismiss a suggestion or discard a proposal.",
+      "baselineBehavior": "The focused control could be removed or hidden with no explicit successor.",
+      "impact": "A person using the keyboard could lose their position in the flow.",
+      "repair": "Each action focuses a related input, next suggestion or Generate. Removing context and discarding a proposal are recoverable with Undo.",
+      "reviewerRecords": [
+        "interaction-coverage.json#HX-08"
+      ],
+      "checks": [
+        "extension/wizard.js"
+      ],
+      "criterionRefs": [
+        {
+          "id": "HV-07",
+          "label": "Cheap recovery",
+          "canonicalKeys": [
+            "IQ-06"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Horvitz",
+            "table": "tbl_I_Horvitz_01",
+            "range": "B23:G23"
+          }
+        },
+        {
+          "id": "HX-08",
+          "label": "Dismissal",
+          "canonicalKeys": [
+            "IQ-05"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "HAX",
+            "table": "tbl_I_HAX_01",
+            "range": "B25:G25"
+          }
+        },
+        {
+          "id": "NN-03",
+          "label": "User freedom",
+          "canonicalKeys": [
+            "IQ-05",
+            "IQ-07"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B20:G20"
+          }
+        },
+        {
+          "id": "NN-07",
+          "label": "Flexible efficiency",
+          "canonicalKeys": [
+            "IQ-20"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B24:G24"
+          }
+        }
+      ],
+      "status": "implemented; local automated checks and source inspection; installed-browser confirmation pending"
+    },
+    {
+      "id": "H11",
+      "severity": 2,
+      "title": "New prompt feedback could retain older source scope",
+      "scenario": "Review, change the goal/context so different checks apply, then Generate without another Review.",
+      "baselineBehavior": "Analysis changed while source cards were still derived from the earlier review analysis.",
+      "impact": "A person could attribute current feedback to the wrong set of source cards or believe generation reranked models.",
+      "repair": "Source headings distinguish the last model Review from the latest prompt check. Generate refreshes guideline sources and keeps model comparison tied to its Review.",
+      "reviewerRecords": [
+        "reviewer-evidence.json#H11"
+      ],
+      "checks": [
+        "extension/wizard.js"
+      ],
+      "criterionRefs": [
+        {
+          "id": "HX-11",
+          "label": "Action explanation",
+          "canonicalKeys": [
+            "IQ-14"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "HAX",
+            "table": "tbl_I_HAX_01",
+            "range": "B28:G28"
+          }
+        },
+        {
+          "id": "NN-01",
+          "label": "Visible state",
+          "canonicalKeys": [
+            "IQ-17"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B18:G18"
+          }
+        },
+        {
+          "id": "NIST-C04",
+          "label": "Accountable and transparent",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_01",
+            "range": "B19:I19"
+          }
+        },
+        {
+          "id": "NIST-C05",
+          "label": "Explainable and interpretable",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_01",
+            "range": "B20:I20"
+          }
+        },
+        {
+          "id": "NIST-G02",
+          "label": "Confabulation",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_02",
+            "range": "B28:I28"
+          }
+        },
+        {
+          "id": "NIST-G08",
+          "label": "Information integrity",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_02",
+            "range": "B34:I34"
+          }
+        }
+      ],
+      "status": "implemented; local automated checks and source inspection; installed-browser confirmation pending"
+    },
+    {
+      "id": "H12",
+      "severity": 2,
+      "title": "Undo overstated its scope and lost composition context",
+      "scenario": "Type text, use an edited proposal with staged answers, then inspect Undo.",
+      "baselineBehavior": "The label suggested general typing history, but only selected programmatic text changes were recorded; consumed context was not restored.",
+      "impact": "A person could expect recovery the button could not provide.",
+      "repair": "Undo last wizard change explicitly distinguishes browser typing Undo. Bounded workspace snapshots restore draft, context, answers, proposal and review presentation, including prior dismissals. Generate also records its previous workspace.",
+      "reviewerRecords": [
+        "reviewer-flow.json#H12"
+      ],
+      "checks": [
+        "tests/workflow.test.mjs",
+        "tests/ui-structure.test.mjs"
+      ],
+      "criterionRefs": [
+        {
+          "id": "HV-07",
+          "label": "Cheap recovery",
+          "canonicalKeys": [
+            "IQ-06"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Horvitz",
+            "table": "tbl_I_Horvitz_01",
+            "range": "B23:G23"
+          }
+        },
+        {
+          "id": "NN-03",
+          "label": "User freedom",
+          "canonicalKeys": [
+            "IQ-05",
+            "IQ-07"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B20:G20"
+          }
+        },
+        {
+          "id": "NN-04",
+          "label": "Consistency",
+          "canonicalKeys": [
+            "IQ-18"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B21:G21"
+          }
+        },
+        {
+          "id": "NN-10",
+          "label": "Useful help",
+          "canonicalKeys": [
+            "IQ-22"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B27:G27"
+          }
+        }
+      ],
+      "status": "implemented; local automated checks and source inspection; installed-browser confirmation pending"
+    },
+    {
+      "id": "H13",
+      "severity": 2,
+      "title": "Applied exclusions were too far from the shortlist",
+      "scenario": "Exclude a model family or make temporary preference edits and Review.",
+      "baselineBehavior": "The compact shortlist named a preset without clearly summarizing temporary changes and exclusions beside the cards.",
+      "impact": "A person could interpret an absent option as an evidence or quality judgment.",
+      "repair": "The shortlist always names the last-reviewed preset, temporary overrides and excluded families. Later edits trigger local stale warnings.",
+      "reviewerRecords": [
+        "reviewer-flow.json#FLOW-06"
+      ],
+      "checks": [
+        "extension/wizard.js"
+      ],
+      "criterionRefs": [
+        {
+          "id": "HX-16",
+          "label": "Consequences",
+          "canonicalKeys": [
+            "IQ-16"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "HAX",
+            "table": "tbl_I_HAX_01",
+            "range": "B33:G33"
+          }
+        },
+        {
+          "id": "NN-01",
+          "label": "Visible state",
+          "canonicalKeys": [
+            "IQ-17"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B18:G18"
+          }
+        },
+        {
+          "id": "NN-06",
+          "label": "Recognizable options",
+          "canonicalKeys": [
+            "IQ-19"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B23:G23"
+          }
+        },
+        {
+          "id": "NIST-C05",
+          "label": "Explainable and interpretable",
+          "canonicalKeys": [],
+          "locator": {
+            "file": "03_Responsible_AI.xlsx",
+            "sheet": "NIST AI RMF",
+            "table": "tbl_R_NIST_AI_RMF_01",
+            "range": "B20:I20"
+          }
+        }
+      ],
+      "status": "implemented; local automated checks and source inspection; installed-browser confirmation pending"
+    },
+    {
+      "id": "H14",
+      "severity": 3,
+      "title": "Help boundaries assumed the task was debugging",
+      "scenario": "Use Feedback only or full help on a writing, code-explanation or unspecified-code request.",
+      "baselineBehavior": "Help labels and boundary text could inject bug/fix language into a different task.",
+      "impact": "The revision could change the kind of help requested.",
+      "repair": "Help choices use task-appropriate language. Bug-specific boundaries require an explicit debugging request or task selection; code presence alone is insufficient. Analysis and proposal details also use generic help descriptions.",
+      "reviewerRecords": [
+        "reviewer-flow.json#H14"
+      ],
+      "checks": [
+        "tests/compose.test.mjs",
+        "tests/explain.test.mjs"
+      ],
+      "criterionRefs": [
+        {
+          "id": "HX-04",
+          "label": "Relevance",
+          "canonicalKeys": [
+            "IQ-08"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "HAX",
+            "table": "tbl_I_HAX_01",
+            "range": "B21:G21"
+          }
+        },
+        {
+          "id": "NN-02",
+          "label": "Familiar concepts",
+          "canonicalKeys": [
+            "IQ-09"
+          ],
+          "locator": {
+            "file": "02_Interaction_Quality.xlsx",
+            "sheet": "Nielsen",
+            "table": "tbl_I_Nielsen_01",
+            "range": "B19:G19"
+          }
+        }
+      ],
+      "status": "implemented; local automated checks and source inspection; installed-browser confirmation pending"
+    }
+  ]
+}

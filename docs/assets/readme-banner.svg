@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="304" viewBox="0 0 1200 304" role="img" aria-labelledby="title description">
+  <title id="title">A little clarity before you send</title>
+  <desc id="description">A green book beside the three steps: Draft, Refine, Preview.</desc>
+  <rect width="1200" height="304" rx="24" fill="#f7f8f2"/>
+  <circle cx="1132" cy="281" r="166" fill="#e8efe2"/>
+  <circle cx="1168" cy="31" r="83" fill="#eef3e8"/>
+  <rect x="64" y="61" width="148" height="180" rx="19" fill="#245e4c"/>
+  <path d="M84 221h106M84 227h106" fill="none" stroke="#f7f8f2" stroke-width="3" opacity=".7"/>
+  <text x="105" y="188" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="111" font-style="italic">L</text>
+  <g fill="#263c35" font-family="'Segoe UI', Arial, sans-serif" font-size="54" font-weight="600" letter-spacing="-1.4">
+    <text x="258" y="117">A little clarity</text>
+    <text x="258" y="178">before you send.</text>
+  </g>
+  <g fill="#245e4c" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="2.4">
+    <text x="261" y="237">DRAFT</text>
+    <text x="421" y="237">REFINE</text>
+    <text x="596" y="237">PREVIEW</text>
+  </g>
+  <g fill="none" stroke="#8da886" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M357 230h31m-7-7 7 7-7 7M531 230h31m-7-7 7 7-7 7"/>
+  </g>
+  <g transform="translate(985 65) rotate(8 62 85)">
+    <rect x="5" y="8" width="124" height="164" rx="12" fill="#d9e5d2"/>
+    <rect width="124" height="164" rx="12" fill="#fff" stroke="#bdcfb7" stroke-width="2"/>
+    <path d="M26 38h70M26 59h70M26 80h49" fill="none" stroke="#cbd9c5" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="83" cy="123" r="19" fill="#edf4e8"/>
+    <path d="m75 123 6 6 11-13" fill="none" stroke="#527c49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

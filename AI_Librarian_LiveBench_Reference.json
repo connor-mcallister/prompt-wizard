@@ -1,0 +1,1079 @@
+{
+  "schema_version": "0.1",
+  "title": "AI Librarian: LiveBench reference snapshot",
+  "purpose": "Small exploratory reference for model-family comparison and tentative task recommendations.",
+  "snapshot": {
+    "benchmark": "LiveBench 2.0",
+    "release": "2026-10-25",
+    "retrieved_at_utc": "2026-10-30T20:48:13.267375+00:00",
+    "retrieved_date": "2026-10-30",
+    "homepage": "https://livebench.ai/",
+    "methodology_url": "https://livebench.ai/#/methodology",
+    "source_table_url": "https://livebench.ai/data/20261025/table.csv",
+    "score_scale": "0–100 benchmark score, not a probability of success on a new user task.",
+    "runs_per_suite": 1,
+    "overall_method": "Sum(category score × release weight) / sum(weights for observed categories). Recalculated and stored to 2 decimals; the LiveBench website displays 1 decimal.",
+    "source_discrepancy": "notes.json says suites are equally weighted. This snapshot follows categories.json and the deployed leaderboard calculation: Agentic 2; Coding 1.5; Design 1.5; others 1.",
+    "source_manifest": [
+      {
+        "file": "table.csv",
+        "url": "https://livebench.ai/data/20261025/table.csv",
+        "bytes": 1678,
+        "sha256": "8bc24e6bdd1376fc86ecfea8c0657b21cbcd03428d83b4c11529972033a49270",
+        "retrieved_at_utc": "2026-10-30T20:48:13.267375+00:00",
+        "last_modified": null
+      },
+      {
+        "file": "categories.json",
+        "url": "https://livebench.ai/data/20261025/categories.json",
+        "bytes": 320,
+        "sha256": "b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
+        "retrieved_at_utc": "2026-10-30T20:48:13.275604+00:00",
+        "last_modified": null
+      },
+      {
+        "file": "notes.json",
+        "url": "https://livebench.ai/data/20261025/notes.json",
+        "bytes": 1741,
+        "sha256": "a6bd6c8fe1ba7ce26dbdb46e20df6e270ce87e5e6677b90ac51fbe809da6fdbc",
+        "retrieved_at_utc": "2026-10-30T20:48:13.362423+00:00",
+        "last_modified": null
+      },
+      {
+        "file": "main.f5a35fba.js",
+        "url": "https://livebench.ai/static/js/main.f5a35fba.js",
+        "role": "Model names, organizations, effort settings and live weighted-overall calculation",
+        "sha256": "727af65e24377bd016cd83ccb189cf8ee76f0b8edba4b1c3aa53c158f0d83eca"
+      }
+    ]
+  },
+  "selection": {
+    "rule": "Select eight families by their best complete-coverage exact model’s weighted overall on this release; retain all rows for those families.",
+    "source_model_count": 32,
+    "source_family_count": 17,
+    "selected_family_count": 8,
+    "selected_model_count": 20,
+    "family_grouping": "Project-defined display groups based on model names, not official LiveBench family rankings. Gemini and Gemma remain separate.",
+    "task_candidate_rule": "For each mapped task, choose the highest category-scoring exact model per selected family, then show the top three families. Preserve ties; include any tie at the cutoff.",
+    "refresh": "Static snapshot. Fetch the release files and rebuild selection and task candidates together to refresh."
+  },
+  "categories": [
+    {
+      "id": "long_agentic",
+      "source_label": "Long Agentic",
+      "label": "Agentic",
+      "overall_weight": 2.0
+    },
+    {
+      "id": "design",
+      "source_label": "Design",
+      "label": "Design",
+      "overall_weight": 1.5
+    },
+    {
+      "id": "coding",
+      "source_label": "Coding",
+      "label": "Coding",
+      "overall_weight": 1.5
+    },
+    {
+      "id": "browser",
+      "source_label": "Browser",
+      "label": "Browser Use",
+      "overall_weight": 1.0
+    },
+    {
+      "id": "data_analysis",
+      "source_label": "Data Analysis",
+      "label": "Data Analysis",
+      "overall_weight": 1.0
+    },
+    {
+      "id": "research",
+      "source_label": "Research",
+      "label": "Research",
+      "overall_weight": 1.0
+    },
+    {
+      "id": "reasoning",
+      "source_label": "Reasoning",
+      "label": "Reasoning",
+      "overall_weight": 1.0
+    }
+  ],
+  "families": [
+    {
+      "id": "claude",
+      "label": "Claude",
+      "organization": "Anthropic",
+      "selection_rank": 1,
+      "representative_model_id": "claude-fable-5.1",
+      "representative_model_name": "Claude Fable 5.1",
+      "representative_overall_score": 85.69,
+      "model_ids": [
+        "claude-fable-5.1",
+        "claude-opus-5.5",
+        "claude-sonnet-5.5",
+        "claude-haiku-5.5"
+      ],
+      "models_stored": 4,
+      "meaning": "Representative is the highest overall exact model in this family on this snapshot; the score is not a family average."
+    },
+    {
+      "id": "gpt",
+      "label": "GPT / OpenAI",
+      "organization": "OpenAI",
+      "selection_rank": 2,
+      "representative_model_id": "gpt-6-astra",
+      "representative_model_name": "GPT-6 Astra",
+      "representative_overall_score": 85.64,
+      "model_ids": [
+        "gpt-6-astra",
+        "gpt-6.1-sol",
+        "gpt-6.1-terra",
+        "gpt-5.6-terra",
+        "gpt-6-luna"
+      ],
+      "models_stored": 5,
+      "meaning": "Representative is the highest overall exact model in this family on this snapshot; the score is not a family average."
+    },
+    {
+      "id": "gemini",
+      "label": "Gemini",
+      "organization": "Google",
+      "selection_rank": 3,
+      "representative_model_id": "gemini-4-argon",
+      "representative_model_name": "Gemini 4 Argon",
+      "representative_overall_score": 79.3,
+      "model_ids": [
+        "gemini-4-argon",
+        "gemini-3.8-flash"
+      ],
+      "models_stored": 2,
+      "meaning": "Representative is the highest overall exact model in this family on this snapshot; the score is not a family average."
+    },
+    {
+      "id": "muse",
+      "label": "Muse",
+      "organization": "Meta",
+      "selection_rank": 4,
+      "representative_model_id": "muse-wonder-1.0",
+      "representative_model_name": "Muse Wonder 1.0",
+      "representative_overall_score": 74.15,
+      "model_ids": [
+        "muse-wonder-1.0",
+        "muse-spark-1.3",
+        "muse-spark-open"
+      ],
+      "models_stored": 3,
+      "meaning": "Representative is the highest overall exact model in this family on this snapshot; the score is not a family average."
+    },
+    {
+      "id": "deepseek",
+      "label": "DeepSeek",
+      "organization": "DeepSeek",
+      "selection_rank": 5,
+      "representative_model_id": "deepseek-v4.1-flash-1017",
+      "representative_model_name": "DeepSeek V4.1 Flash 1017",
+      "representative_overall_score": 74.02,
+      "model_ids": [
+        "deepseek-v4.1-flash-1017"
+      ],
+      "models_stored": 1,
+      "meaning": "Representative is the highest overall exact model in this family on this snapshot; the score is not a family average."
+    },
+    {
+      "id": "kimi",
+      "label": "Kimi",
+      "organization": "Moonshot AI",
+      "selection_rank": 6,
+      "representative_model_id": "kimi-k3.1-pro",
+      "representative_model_name": "Kimi K3.1 Pro",
+      "representative_overall_score": 71.29,
+      "model_ids": [
+        "kimi-k3.1-pro",
+        "kimi-k3"
+      ],
+      "models_stored": 2,
+      "meaning": "Representative is the highest overall exact model in this family on this snapshot; the score is not a family average."
+    },
+    {
+      "id": "grok",
+      "label": "Grok",
+      "organization": "xAI",
+      "selection_rank": 7,
+      "representative_model_id": "grok-4.7",
+      "representative_model_name": "Grok 4.7",
+      "representative_overall_score": 70.14,
+      "model_ids": [
+        "grok-4.7",
+        "grok-4.6"
+      ],
+      "models_stored": 2,
+      "meaning": "Representative is the highest overall exact model in this family on this snapshot; the score is not a family average."
+    },
+    {
+      "id": "mimo",
+      "label": "MiMo",
+      "organization": "Xiaomi",
+      "selection_rank": 8,
+      "representative_model_id": "mimo-v2.6-pro",
+      "representative_model_name": "MiMo V2.6 Pro",
+      "representative_overall_score": 68.48,
+      "model_ids": [
+        "mimo-v2.6-pro"
+      ],
+      "models_stored": 1,
+      "meaning": "Representative is the highest overall exact model in this family on this snapshot; the score is not a family average."
+    }
+  ],
+  "models": [
+    {
+      "id": "claude-fable-5.1",
+      "livebench_model_id": "claude-fable-5.1",
+      "display_name": "Claude Fable 5.1",
+      "family_id": "claude",
+      "family_label": "Claude",
+      "organization_as_listed": "Anthropic",
+      "effort_as_listed": "max",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://www.anthropic.com/news/claude-fable-5-1",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 77.9,
+        "design": 83.4,
+        "coding": 97.7,
+        "browser": 89.8,
+        "data_analysis": 80.3,
+        "research": 82.0,
+        "reasoning": 91.7
+      },
+      "overall_weighted": 85.69,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "claude-opus-5.5",
+      "livebench_model_id": "claude-opus-5.5",
+      "display_name": "Claude Opus 5.5",
+      "family_id": "claude",
+      "family_label": "Claude",
+      "organization_as_listed": "Anthropic",
+      "effort_as_listed": "max",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://www.anthropic.com/claude/opus",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 72.8,
+        "design": 86.9,
+        "coding": 96.3,
+        "browser": 88.4,
+        "data_analysis": 80.3,
+        "research": 85.0,
+        "reasoning": 92.2
+      },
+      "overall_weighted": 85.14,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "livebench_model_id": "claude-sonnet-5.5",
+      "display_name": "Claude Sonnet 5.5",
+      "family_id": "claude",
+      "family_label": "Claude",
+      "organization_as_listed": "Anthropic",
+      "effort_as_listed": "max",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://www.anthropic.com/claude/sonnet",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 63.4,
+        "design": 85.0,
+        "coding": 94.7,
+        "browser": 89.3,
+        "data_analysis": 59.5,
+        "research": 83.6,
+        "reasoning": 91.6
+      },
+      "overall_weighted": 80.04,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "livebench_model_id": "claude-haiku-5.5",
+      "display_name": "Claude Haiku 5.5",
+      "family_id": "claude",
+      "family_label": "Claude",
+      "organization_as_listed": "Anthropic",
+      "effort_as_listed": "max",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 40.0,
+        "design": 83.1,
+        "coding": 91.4,
+        "browser": 69.5,
+        "data_analysis": 53.1,
+        "research": 81.9,
+        "reasoning": 82.4
+      },
+      "overall_weighted": 69.85,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "gpt-6-astra",
+      "livebench_model_id": "gpt-6-astra",
+      "display_name": "GPT-6 Astra",
+      "family_id": "gpt",
+      "family_label": "GPT / OpenAI",
+      "organization_as_listed": "OpenAI",
+      "effort_as_listed": "max",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://platform.openai.com/docs/models/gpt-6",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 77.5,
+        "design": 82.0,
+        "coding": 93.7,
+        "browser": 91.3,
+        "data_analysis": 83.0,
+        "research": 85.2,
+        "reasoning": 92.7
+      },
+      "overall_weighted": 85.64,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "livebench_model_id": "gpt-6.1-sol",
+      "display_name": "GPT-6.1 Sol",
+      "family_id": "gpt",
+      "family_label": "GPT / OpenAI",
+      "organization_as_listed": "OpenAI",
+      "effort_as_listed": "max",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://platform.openai.com/docs/models/gpt-6",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 68.7,
+        "design": 82.1,
+        "coding": 96.0,
+        "browser": 93.3,
+        "data_analysis": 82.7,
+        "research": 83.5,
+        "reasoning": 92.6
+      },
+      "overall_weighted": 84.07,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "livebench_model_id": "gpt-6.1-terra",
+      "display_name": "GPT-6.1 Terra",
+      "family_id": "gpt",
+      "family_label": "GPT / OpenAI",
+      "organization_as_listed": "OpenAI",
+      "effort_as_listed": "max",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 48.6,
+        "design": 82.3,
+        "coding": 94.3,
+        "browser": 93.1,
+        "data_analysis": 82.3,
+        "research": 73.9,
+        "reasoning": 88.7
+      },
+      "overall_weighted": 77.79,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "livebench_model_id": "gpt-5.6-terra",
+      "display_name": "GPT-5.6 Terra",
+      "family_id": "gpt",
+      "family_label": "GPT / OpenAI",
+      "organization_as_listed": "OpenAI",
+      "effort_as_listed": "max",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://platform.openai.com/docs/models/gpt-5.6",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 33.1,
+        "design": 76.0,
+        "coding": 86.2,
+        "browser": 70.3,
+        "data_analysis": 79.3,
+        "research": 60.4,
+        "reasoning": 90.6
+      },
+      "overall_weighted": 67.79,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "gpt-6-luna",
+      "livebench_model_id": "gpt-6-luna",
+      "display_name": "GPT-6 Luna",
+      "family_id": "gpt",
+      "family_label": "GPT / OpenAI",
+      "organization_as_listed": "OpenAI",
+      "effort_as_listed": "max",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://platform.openai.com/docs/models/gpt-6",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 30.9,
+        "design": 82.5,
+        "coding": 84.5,
+        "browser": 70.3,
+        "data_analysis": 73.4,
+        "research": 43.5,
+        "reasoning": 81.8
+      },
+      "overall_weighted": 64.59,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "gemini-4-argon",
+      "livebench_model_id": "gemini-4-argon",
+      "display_name": "Gemini 4 Argon",
+      "family_id": "gemini",
+      "family_label": "Gemini",
+      "organization_as_listed": "Google",
+      "effort_as_listed": "high",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 61.2,
+        "design": 73.7,
+        "coding": 89.7,
+        "browser": 82.8,
+        "data_analysis": 85.2,
+        "research": 83.1,
+        "reasoning": 95.1
+      },
+      "overall_weighted": 79.3,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "livebench_model_id": "gemini-3.8-flash",
+      "display_name": "Gemini 3.8 Flash",
+      "family_id": "gemini",
+      "family_label": "Gemini",
+      "organization_as_listed": "Google",
+      "effort_as_listed": "high",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 16.5,
+        "design": 72.7,
+        "coding": 82.2,
+        "browser": 45.1,
+        "data_analysis": 54.0,
+        "research": 79.1,
+        "reasoning": 89.3
+      },
+      "overall_weighted": 59.21,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "muse-wonder-1.0",
+      "livebench_model_id": "muse-wonder-1.0",
+      "display_name": "Muse Wonder 1.0",
+      "family_id": "muse",
+      "family_label": "Muse",
+      "organization_as_listed": "Meta",
+      "effort_as_listed": "max",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://ai.meta.com/",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 52.6,
+        "design": 75.1,
+        "coding": 86.2,
+        "browser": 60.0,
+        "data_analysis": 81.6,
+        "research": 88.0,
+        "reasoning": 90.6
+      },
+      "overall_weighted": 74.15,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "muse-spark-1.3",
+      "livebench_model_id": "muse-spark-1.3",
+      "display_name": "Muse Spark 1.3",
+      "family_id": "muse",
+      "family_label": "Muse",
+      "organization_as_listed": "Meta",
+      "effort_as_listed": "max",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://ai.meta.com/",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 25.5,
+        "design": 74.8,
+        "coding": 90.2,
+        "browser": 30.9,
+        "data_analysis": 79.6,
+        "research": 68.6,
+        "reasoning": 89.7
+      },
+      "overall_weighted": 63.03,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "muse-spark-open",
+      "livebench_model_id": "muse-spark-open",
+      "display_name": "Muse Spark Open",
+      "family_id": "muse",
+      "family_label": "Muse",
+      "organization_as_listed": "Meta",
+      "effort_as_listed": "max",
+      "version_as_listed": null,
+      "open_weights_listed": true,
+      "model_reference_url_as_listed": "https://ai.meta.com/",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 11.7,
+        "design": 60.3,
+        "coding": 73.6,
+        "browser": 26.2,
+        "data_analysis": 60.2,
+        "research": 80.3,
+        "reasoning": 73.7
+      },
+      "overall_weighted": 51.63,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "deepseek-v4.1-flash-1017",
+      "livebench_model_id": "deepseek-v4.1-flash-1017",
+      "display_name": "DeepSeek V4.1 Flash 1017",
+      "family_id": "deepseek",
+      "family_label": "DeepSeek",
+      "organization_as_listed": "DeepSeek",
+      "effort_as_listed": "max",
+      "version_as_listed": "1017",
+      "open_weights_listed": true,
+      "model_reference_url_as_listed": "https://api-docs.deepseek.com/updates",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 40.9,
+        "design": 83.4,
+        "coding": 96.0,
+        "browser": 67.2,
+        "data_analysis": 79.5,
+        "research": 79.5,
+        "reasoning": 89.1
+      },
+      "overall_weighted": 74.02,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "livebench_model_id": "kimi-k3.1-pro",
+      "display_name": "Kimi K3.1 Pro",
+      "family_id": "kimi",
+      "family_label": "Kimi",
+      "organization_as_listed": "Moonshot AI",
+      "effort_as_listed": "max",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://www.kimi.com/en/blog/kimi-k3-1-pro",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 39.1,
+        "design": 77.8,
+        "coding": 81.8,
+        "browser": 75.9,
+        "data_analysis": 79.1,
+        "research": 77.9,
+        "reasoning": 91.1
+      },
+      "overall_weighted": 71.29,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "kimi-k3",
+      "livebench_model_id": "kimi-k3",
+      "display_name": "Kimi K3",
+      "family_id": "kimi",
+      "family_label": "Kimi",
+      "organization_as_listed": "Moonshot AI",
+      "effort_as_listed": "max",
+      "version_as_listed": null,
+      "open_weights_listed": true,
+      "model_reference_url_as_listed": "https://www.kimi.com/blog/kimi-k3",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 26.4,
+        "design": 77.2,
+        "coding": 59.3,
+        "browser": 75.2,
+        "data_analysis": 78.7,
+        "research": 79.0,
+        "reasoning": 90.7
+      },
+      "overall_weighted": 64.57,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "grok-4.7",
+      "livebench_model_id": "grok-4.7",
+      "display_name": "Grok 4.7",
+      "family_id": "grok",
+      "family_label": "Grok",
+      "organization_as_listed": "xAI",
+      "effort_as_listed": "xhigh",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://docs.x.ai/developers/models/grok-4.7",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 46.1,
+        "design": 78.0,
+        "coding": 84.5,
+        "browser": 49.3,
+        "data_analysis": 76.9,
+        "research": 86.4,
+        "reasoning": 82.7
+      },
+      "overall_weighted": 70.14,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "grok-4.6",
+      "livebench_model_id": "grok-4.6",
+      "display_name": "Grok 4.6",
+      "family_id": "grok",
+      "family_label": "Grok",
+      "organization_as_listed": "xAI",
+      "effort_as_listed": "xhigh",
+      "version_as_listed": null,
+      "open_weights_listed": false,
+      "model_reference_url_as_listed": "https://x.ai/news/grok-4-6",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 28.0,
+        "design": 79.8,
+        "coding": 89.1,
+        "browser": 49.4,
+        "data_analysis": 75.3,
+        "research": 84.5,
+        "reasoning": 91.2
+      },
+      "overall_weighted": 67.75,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    },
+    {
+      "id": "mimo-v2.6-pro",
+      "livebench_model_id": "mimo-v2.6-pro",
+      "display_name": "MiMo V2.6 Pro",
+      "family_id": "mimo",
+      "family_label": "MiMo",
+      "organization_as_listed": "Xiaomi",
+      "effort_as_listed": "high",
+      "version_as_listed": null,
+      "open_weights_listed": true,
+      "model_reference_url_as_listed": "https://mimo.xiaomi.com/",
+      "benchmark_release": "2026-10-25",
+      "scores": {
+        "long_agentic": 35.2,
+        "design": 78.5,
+        "coding": 81.5,
+        "browser": 77.3,
+        "data_analysis": 72.3,
+        "research": 76.7,
+        "reasoning": 79.6
+      },
+      "overall_weighted": 68.48,
+      "suite_coverage": 7,
+      "project_validation_status": "not_tested",
+      "api_model_id": null,
+      "consumer_app_availability": null
+    }
+  ],
+  "task_recommendations": [
+    {
+      "task_id": "debugging",
+      "label": "Fixing code / debugging",
+      "benchmark_category": "coding",
+      "benchmark_category_label": "Coding",
+      "evidence_type": "benchmark_proxy",
+      "project_validation_status": "not_tested",
+      "confidence": "not_estimated",
+      "candidates": [
+        {
+          "score_rank": 1,
+          "family_id": "claude",
+          "family_label": "Claude",
+          "model_id": "claude-fable-5.1",
+          "model_name": "Claude Fable 5.1",
+          "benchmark_score": 97.7
+        },
+        {
+          "score_rank": 2,
+          "family_id": "deepseek",
+          "family_label": "DeepSeek",
+          "model_id": "deepseek-v4.1-flash-1017",
+          "model_name": "DeepSeek V4.1 Flash 1017",
+          "benchmark_score": 96.0
+        },
+        {
+          "score_rank": 2,
+          "family_id": "gpt",
+          "family_label": "GPT / OpenAI",
+          "model_id": "gpt-6.1-sol",
+          "model_name": "GPT-6.1 Sol",
+          "benchmark_score": 96.0
+        }
+      ],
+      "limitation": "Try candidates against a real bug and existing tests. The benchmark covers bug fixes, not every programming task."
+    },
+    {
+      "task_id": "web_tasks",
+      "label": "Completing tasks on websites",
+      "benchmark_category": "browser",
+      "benchmark_category_label": "Browser Use",
+      "evidence_type": "benchmark_proxy",
+      "project_validation_status": "not_tested",
+      "confidence": "not_estimated",
+      "candidates": [
+        {
+          "score_rank": 1,
+          "family_id": "gpt",
+          "family_label": "GPT / OpenAI",
+          "model_id": "gpt-6.1-sol",
+          "model_name": "GPT-6.1 Sol",
+          "benchmark_score": 93.3
+        },
+        {
+          "score_rank": 2,
+          "family_id": "claude",
+          "family_label": "Claude",
+          "model_id": "claude-fable-5.1",
+          "model_name": "Claude Fable 5.1",
+          "benchmark_score": 89.8
+        },
+        {
+          "score_rank": 3,
+          "family_id": "gemini",
+          "family_label": "Gemini",
+          "model_id": "gemini-4-argon",
+          "model_name": "Gemini 4 Argon",
+          "benchmark_score": 82.8
+        }
+      ],
+      "limitation": "Needs comparable browser tools and screenshot support. A chat-only interface may not provide them."
+    },
+    {
+      "task_id": "small_tables",
+      "label": "Working with small tables",
+      "benchmark_category": "data_analysis",
+      "benchmark_category_label": "Data Analysis",
+      "evidence_type": "benchmark_proxy",
+      "project_validation_status": "not_tested",
+      "confidence": "not_estimated",
+      "candidates": [
+        {
+          "score_rank": 1,
+          "family_id": "gemini",
+          "family_label": "Gemini",
+          "model_id": "gemini-4-argon",
+          "model_name": "Gemini 4 Argon",
+          "benchmark_score": 85.2
+        },
+        {
+          "score_rank": 2,
+          "family_id": "gpt",
+          "family_label": "GPT / OpenAI",
+          "model_id": "gpt-6-astra",
+          "model_name": "GPT-6 Astra",
+          "benchmark_score": 83.0
+        },
+        {
+          "score_rank": 3,
+          "family_id": "muse",
+          "family_label": "Muse",
+          "model_id": "muse-wonder-1.0",
+          "model_name": "Muse Wonder 1.0",
+          "benchmark_score": 81.6
+        }
+      ],
+      "limitation": "Closest to joins, reformatting and table questions. Does not establish advanced statistical expertise."
+    },
+    {
+      "task_id": "research_reports",
+      "label": "Producing a research report",
+      "benchmark_category": "research",
+      "benchmark_category_label": "Research",
+      "evidence_type": "benchmark_proxy",
+      "project_validation_status": "not_tested",
+      "confidence": "not_estimated",
+      "candidates": [
+        {
+          "score_rank": 1,
+          "family_id": "muse",
+          "family_label": "Muse",
+          "model_id": "muse-wonder-1.0",
+          "model_name": "Muse Wonder 1.0",
+          "benchmark_score": 88.0
+        },
+        {
+          "score_rank": 2,
+          "family_id": "grok",
+          "family_label": "Grok",
+          "model_id": "grok-4.7",
+          "model_name": "Grok 4.7",
+          "benchmark_score": 86.4
+        },
+        {
+          "score_rank": 3,
+          "family_id": "gpt",
+          "family_label": "GPT / OpenAI",
+          "model_id": "gpt-6-astra",
+          "model_name": "GPT-6 Astra",
+          "benchmark_score": 85.2
+        }
+      ],
+      "limitation": "Test the report and its sources against your own rubric. A benchmark score does not guarantee factual accuracy."
+    },
+    {
+      "task_id": "document_layout",
+      "label": "Decks / document layouts",
+      "benchmark_category": "design",
+      "benchmark_category_label": "Design",
+      "evidence_type": "benchmark_proxy",
+      "project_validation_status": "not_tested",
+      "confidence": "not_estimated",
+      "candidates": [
+        {
+          "score_rank": 1,
+          "family_id": "claude",
+          "family_label": "Claude",
+          "model_id": "claude-opus-5.5",
+          "model_name": "Claude Opus 5.5",
+          "benchmark_score": 86.9
+        },
+        {
+          "score_rank": 2,
+          "family_id": "deepseek",
+          "family_label": "DeepSeek",
+          "model_id": "deepseek-v4.1-flash-1017",
+          "model_name": "DeepSeek V4.1 Flash 1017",
+          "benchmark_score": 83.4
+        },
+        {
+          "score_rank": 3,
+          "family_id": "gpt",
+          "family_label": "GPT / OpenAI",
+          "model_id": "gpt-6-luna",
+          "model_name": "GPT-6 Luna",
+          "benchmark_score": 82.5
+        }
+      ],
+      "limitation": "Concerns produced documents, slides and PDFs. Does not directly measure all creative or visual work."
+    },
+    {
+      "task_id": "logic_problems",
+      "label": "Logic / structured problems",
+      "benchmark_category": "reasoning",
+      "benchmark_category_label": "Reasoning",
+      "evidence_type": "benchmark_proxy",
+      "project_validation_status": "not_tested",
+      "confidence": "not_estimated",
+      "candidates": [
+        {
+          "score_rank": 1,
+          "family_id": "gemini",
+          "family_label": "Gemini",
+          "model_id": "gemini-4-argon",
+          "model_name": "Gemini 4 Argon",
+          "benchmark_score": 95.1
+        },
+        {
+          "score_rank": 2,
+          "family_id": "gpt",
+          "family_label": "GPT / OpenAI",
+          "model_id": "gpt-6-astra",
+          "model_name": "GPT-6 Astra",
+          "benchmark_score": 92.7
+        },
+        {
+          "score_rank": 3,
+          "family_id": "claude",
+          "family_label": "Claude",
+          "model_id": "claude-opus-5.5",
+          "model_name": "Claude Opus 5.5",
+          "benchmark_score": 92.2
+        }
+      ],
+      "limitation": "Evidence is from short problems with checkable answers. Broad advice and subjective judgment need separate tests."
+    },
+    {
+      "task_id": "extended_projects",
+      "label": "Extended coding / project work",
+      "benchmark_category": "long_agentic",
+      "benchmark_category_label": "Agentic",
+      "evidence_type": "benchmark_proxy",
+      "project_validation_status": "not_tested",
+      "confidence": "not_estimated",
+      "candidates": [
+        {
+          "score_rank": 1,
+          "family_id": "claude",
+          "family_label": "Claude",
+          "model_id": "claude-fable-5.1",
+          "model_name": "Claude Fable 5.1",
+          "benchmark_score": 77.9
+        },
+        {
+          "score_rank": 2,
+          "family_id": "gpt",
+          "family_label": "GPT / OpenAI",
+          "model_id": "gpt-6-astra",
+          "model_name": "GPT-6 Astra",
+          "benchmark_score": 77.5
+        },
+        {
+          "score_rank": 3,
+          "family_id": "gemini",
+          "family_label": "Gemini",
+          "model_id": "gemini-4-argon",
+          "model_name": "Gemini 4 Argon",
+          "benchmark_score": 61.2
+        }
+      ],
+      "limitation": "Test with comparable tools and a defined project. These results do not establish general autonomous reliability."
+    }
+  ],
+  "tasks_needing_own_tests": [
+    {
+      "task_id": "professional_email",
+      "label": "Professional email / tone",
+      "status": "no_direct_task_evidence",
+      "candidates": []
+    },
+    {
+      "task_id": "preserving_voice",
+      "label": "Preserving a person’s writing voice",
+      "status": "no_direct_task_evidence",
+      "candidates": []
+    },
+    {
+      "task_id": "creative_writing",
+      "label": "Creative writing",
+      "status": "no_direct_task_evidence",
+      "candidates": []
+    },
+    {
+      "task_id": "faithful_summary",
+      "label": "Faithful summarization / context compression",
+      "status": "no_direct_task_evidence",
+      "candidates": []
+    },
+    {
+      "task_id": "tutoring",
+      "label": "Tutoring / learning support",
+      "status": "no_direct_task_evidence",
+      "candidates": []
+    },
+    {
+      "task_id": "privacy_requirements",
+      "label": "Privacy-sensitive use",
+      "status": "no_direct_task_evidence",
+      "candidates": []
+    }
+  ],
+  "limitations": [
+    "Task mappings and shortlists are project hypotheses based on benchmark proxies, not tested recommendations from this group.",
+    "Family labels simplify display. Always retain the exact tested model and effort behind a recommendation.",
+    "One run per suite does not measure repeated-run variability. Small score gaps do not establish a dependable superiority.",
+    "Only compare scores within the same category and release; category scores are not interchangeable measures of capability.",
+    "These model IDs are leaderboard identifiers, not verified API call identifiers.",
+    "Consumer-chat availability, subscription costs, privacy, response speed and tool access have not been checked.",
+    "No group experiments, new model calls or LLM judging were performed for this snapshot."
+  ],
+  "example_lookup": {
+    "user_request": "I want help fixing a bug in my code.",
+    "matched_task_id": "debugging",
+    "matching_status": "Illustrative manual task match; no automatic classifier implemented.",
+    "response_pattern": "Show the debugging shortlist, identify each exact model, explain the Coding benchmark proxy, and let the user choose."
+  }
+}

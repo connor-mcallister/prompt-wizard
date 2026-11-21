@@ -1,0 +1,3945 @@
+{
+  "file": "02_Interaction_Quality.xlsx",
+  "sheets": [
+    {
+      "name": "Overview",
+      "rows": [
+        {
+          "row": 2,
+          "cells": {
+            "B2": "Interaction quality"
+          }
+        },
+        {
+          "row": 3,
+          "cells": {
+            "B3": "AI Librarian · Research and implementation reference · Compiled 14 November 2026"
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "B4": "40 framework entries. Project checks and interventions are proposed; no current-product ratings are asserted."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "B6": "Excel table name",
+            "C6": "Section / contents",
+            "D6": "Records",
+            "E6": "Go to section",
+            "F6": "Source tabs and evidence status"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "B7": "tbl_I_Overview_01",
+            "C7": "Purpose and scope",
+            "D7": 10,
+            "E7": "Open section",
+            "F7": "Horvitz"
+          },
+          "formulas": {
+            "E7": "HYPERLINK(\"#'Overview'!B18\",\"Open section\")",
+            "F7": "HYPERLINK(\"#'Horvitz'!B2\",\"Horvitz\")"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "B8": "tbl_I_Overview_02",
+            "C8": "Three development uses",
+            "D8": 6,
+            "E8": "Open section",
+            "F8": "12 principles • Source paraphrases + project adaptations • No completed model, product or Librarian assessment."
+          },
+          "formulas": {
+            "E8": "HYPERLINK(\"#'Overview'!B32\",\"Open section\")"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "B9": "tbl_I_Overview_03",
+            "C9": "Canonical criterion crosswalk",
+            "D9": 22,
+            "E9": "Open section",
+            "F9": "HAX"
+          },
+          "formulas": {
+            "E9": "HYPERLINK(\"#'Overview'!B42\",\"Open section\")",
+            "F9": "HYPERLINK(\"#'HAX'!B2\",\"HAX\")"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "B10": "tbl_I_Overview_04",
+            "C10": "Shared assessment protocol",
+            "D10": 8,
+            "E10": "Open section",
+            "F10": "18 guidelines • Original method distinguished from project rating anchors • Proposed checks, not model grades."
+          },
+          "formulas": {
+            "E10": "HYPERLINK(\"#'Overview'!B68\",\"Open section\")"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "B11": "tbl_I_Overview_05",
+            "C11": "Prepared demonstration and review scenarios",
+            "D11": 9,
+            "E11": "Open section",
+            "F11": "Nielsen"
+          },
+          "formulas": {
+            "E11": "HYPERLINK(\"#'Overview'!B80\",\"Open section\")",
+            "F11": "HYPERLINK(\"#'Nielsen'!B2\",\"Nielsen\")"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "B12": "tbl_I_Overview_06",
+            "C12": "Shared evidence record dictionary",
+            "D12": 29,
+            "E12": "Open section",
+            "F12": "10 heuristics • Interface inspection and optional issue severity • No completed product assessment."
+          },
+          "formulas": {
+            "E12": "HYPERLINK(\"#'Overview'!B93\",\"Open section\")"
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "B13": "tbl_I_Overview_07",
+            "C13": "Coding guardrails",
+            "D13": 16,
+            "E13": "Open section"
+          },
+          "formulas": {
+            "E13": "HYPERLINK(\"#'Overview'!B126\",\"Open section\")"
+          }
+        },
+        {
+          "row": 14,
+          "cells": {
+            "B14": "tbl_I_Overview_08",
+            "C14": "Interpretation and source relationships",
+            "D14": 8,
+            "E14": "Open section"
+          },
+          "formulas": {
+            "E14": "HYPERLINK(\"#'Overview'!B146\",\"Open section\")"
+          }
+        },
+        {
+          "row": 15,
+          "cells": {
+            "B15": "tbl_I_Overview_codex_reading_guide",
+            "C15": "Using this workbook in the Codex project folder",
+            "D15": 7,
+            "E15": "Open section"
+          },
+          "formulas": {
+            "E15": "HYPERLINK(\"#'Overview'!B158\",\"Open section\")"
+          }
+        },
+        {
+          "row": 18,
+          "cells": {
+            "B18": "01  Purpose and scope"
+          }
+        },
+        {
+          "row": 19,
+          "cells": {
+            "B19": "Topic",
+            "C19": "Development interpretation",
+            "D19": "Evidence status"
+          }
+        },
+        {
+          "row": 20,
+          "cells": {
+            "B20": "Purpose",
+            "C20": "Assess interaction quality in the Librarian, recommended products and applicable model behavior.",
+            "D20": "Reference framework only"
+          }
+        },
+        {
+          "row": 21,
+          "cells": {
+            "B21": "Included frameworks",
+            "C21": "All 12 Horvitz principles, all 18 HAX guidelines and all 10 Nielsen heuristics are mapped.",
+            "D21": "40 framework entries; not 40 independent constructs"
+          }
+        },
+        {
+          "row": 22,
+          "cells": {
+            "B22": "Selected third framework",
+            "C22": "Nielsen adds general interface usability to initiative and AI-specific interaction.",
+            "D22": "Project selection; not a claim of superiority"
+          }
+        },
+        {
+          "row": 23,
+          "cells": {
+            "B23": "Framework versus evidence",
+            "C23": "A source explains what to inspect; it does not supply a rating of a current model or service.",
+            "D23": "No current-product grades included"
+          }
+        },
+        {
+          "row": 24,
+          "cells": {
+            "B24": "Assessment targets",
+            "C24": "Separate model responses, deployed product UI and the Librarian's own behavior.",
+            "D24": "Target must be recorded on every observation"
+          }
+        },
+        {
+          "row": 25,
+          "cells": {
+            "B25": "Model specificity",
+            "C25": "Use exact model, effort/configuration, prompt conditions and dates where known.",
+            "D25": "Do not transfer a finding to a whole brand"
+          }
+        },
+        {
+          "row": 26,
+          "cells": {
+            "B26": "Product specificity",
+            "C26": "Record app, platform, tier and settings for UI observations.",
+            "D26": "API capability and consumer interface are different targets"
+          }
+        },
+        {
+          "row": 27,
+          "cells": {
+            "B27": "Shared concepts",
+            "C27": "Several entries map to the same IQ key; source agreement is not additional experimental evidence.",
+            "D27": "Deduplicate before weighting"
+          }
+        },
+        {
+          "row": 28,
+          "cells": {
+            "B28": "Prompt changes",
+            "C28": "Tool-specific prompt interventions are hypotheses until tested against a baseline.",
+            "D28": "All candidates in this workbook are untested"
+          }
+        },
+        {
+          "row": 29,
+          "cells": {
+            "B29": "Out of scope",
+            "C29": "This workbook does not certify safety, accessibility, privacy compliance or overall model quality.",
+            "D29": "Use appropriate additional evidence"
+          }
+        },
+        {
+          "row": 32,
+          "cells": {
+            "B32": "02  Three development uses"
+          }
+        },
+        {
+          "row": 33,
+          "cells": {
+            "B33": "Use",
+            "C33": "What Codex can implement",
+            "D33": "What evidence must remain visible",
+            "E33": "Limit"
+          }
+        },
+        {
+          "row": 34,
+          "cells": {
+            "B34": "Guide the Librarian",
+            "C34": "Build visible task correction, consent, pause, review and evidence inspection.",
+            "D34": "Requirement ID and implemented behavior.",
+            "E34": "A requirement is not proof of usability."
+          }
+        },
+        {
+          "row": 35,
+          "cells": {
+            "B35": "Assess recommended tools",
+            "C35": "Store observations from fixed tasks and interface inspections.",
+            "D35": "Target, scenario, reviewer, artifact, date and limitations.",
+            "E35": "Do not infer UI quality from benchmark accuracy."
+          }
+        },
+        {
+          "row": 36,
+          "cells": {
+            "B36": "Adapt a prompt",
+            "C36": "Offer a bounded instruction aimed at an observed response behavior.",
+            "D36": "Observed issue, proposed wording and mitigation test status.",
+            "E36": "Do not claim the wording solves the issue."
+          }
+        },
+        {
+          "row": 37,
+          "cells": {
+            "B37": "Choose a workflow",
+            "C37": "Require review, clarification or a narrower task when evidence is weak.",
+            "D37": "Reason for the workflow change and user control.",
+            "E37": "Workflow changes must remain optional where appropriate."
+          }
+        },
+        {
+          "row": 38,
+          "cells": {
+            "B38": "Choose a product",
+            "C38": "Respect needed controls or access constraints when selecting tools.",
+            "D38": "Observed feature availability and product configuration.",
+            "E38": "Prompts cannot add a missing interface control."
+          }
+        },
+        {
+          "row": 39,
+          "cells": {
+            "B39": "Explain a recommendation",
+            "C39": "Render the actual classification, filters, records and rules used.",
+            "D39": "Decision record with links to source records.",
+            "E39": "Generated rationale is not a record of computation."
+          }
+        },
+        {
+          "row": 42,
+          "cells": {
+            "B42": "03  Canonical criterion crosswalk"
+          }
+        },
+        {
+          "row": 43,
+          "cells": {
+            "B43": "Criterion key",
+            "C43": "Shared concept",
+            "D43": "Horvitz IDs",
+            "E43": "HAX IDs",
+            "F43": "Nielsen IDs",
+            "G43": "Observation scope"
+          }
+        },
+        {
+          "row": 44,
+          "cells": {
+            "B44": "IQ-01",
+            "C44": "Useful assistance",
+            "D44": "HV-01",
+            "E44": "—",
+            "F44": "—",
+            "G44": "Task outcome and added effort"
+          }
+        },
+        {
+          "row": 45,
+          "cells": {
+            "B45": "IQ-02",
+            "C45": "Intent and uncertainty",
+            "D45": "HV-02; HV-05; HV-08",
+            "E45": "HX-10",
+            "F45": "—",
+            "G45": "Ambiguity, clarification and abstention"
+          }
+        },
+        {
+          "row": 46,
+          "cells": {
+            "B46": "IQ-03",
+            "C46": "Intervention timing",
+            "D46": "HV-03",
+            "E46": "HX-03",
+            "F46": "—",
+            "G46": "When assistance appears or interrupts"
+          }
+        },
+        {
+          "row": 47,
+          "cells": {
+            "B47": "IQ-04",
+            "C47": "Proportionate autonomy",
+            "D47": "HV-04; HV-08",
+            "E47": "HX-10",
+            "F47": "—",
+            "G47": "How much the system does under uncertainty"
+          }
+        },
+        {
+          "row": 48,
+          "cells": {
+            "B48": "IQ-05",
+            "C48": "Invocation and stopping",
+            "D48": "HV-06",
+            "E48": "HX-07; HX-08; HX-17",
+            "F48": "NN-03",
+            "G48": "Requesting, dismissing and pausing assistance"
+          }
+        },
+        {
+          "row": 49,
+          "cells": {
+            "B49": "IQ-06",
+            "C49": "Error prevention and recovery",
+            "D49": "HV-07",
+            "E49": "—",
+            "F49": "NN-05; NN-09",
+            "G49": "Avoiding harm from mistakes and recovering"
+          }
+        },
+        {
+          "row": 50,
+          "cells": {
+            "B50": "IQ-07",
+            "C50": "Correction and refinement",
+            "D50": "HV-09",
+            "E50": "HX-09",
+            "F50": "NN-03",
+            "G50": "Editing the system's interpretation or result"
+          }
+        },
+        {
+          "row": 51,
+          "cells": {
+            "B51": "IQ-08",
+            "C51": "Contextual relevance",
+            "D51": "—",
+            "E51": "HX-04",
+            "F51": "—",
+            "G51": "Relation to the current task and constraints"
+          }
+        },
+        {
+          "row": 52,
+          "cells": {
+            "B52": "IQ-09",
+            "C52": "Language and social fit",
+            "D52": "HV-10",
+            "E52": "HX-05",
+            "F52": "NN-02",
+            "G52": "Appropriate terms, tone and interaction conventions"
+          }
+        },
+        {
+          "row": 53,
+          "cells": {
+            "B53": "IQ-10",
+            "C53": "Recent conversational context",
+            "D53": "HV-11",
+            "E53": "HX-12",
+            "F53": "—",
+            "G53": "Use of relevant recent turns and corrections"
+          }
+        },
+        {
+          "row": 54,
+          "cells": {
+            "B54": "IQ-11",
+            "C54": "Controlled adaptation",
+            "D54": "HV-12",
+            "E54": "HX-13; HX-14; HX-17",
+            "F54": "—",
+            "G54": "Personalization that remains bounded and adjustable"
+          }
+        },
+        {
+          "row": 55,
+          "cells": {
+            "B55": "IQ-12",
+            "C55": "Capability and limitation clarity",
+            "D55": "—",
+            "E55": "HX-01; HX-02",
+            "F55": "—",
+            "G55": "What users are told the system can and cannot do"
+          }
+        },
+        {
+          "row": 56,
+          "cells": {
+            "B56": "IQ-13",
+            "C56": "Bias-aware behavior",
+            "D56": "—",
+            "E56": "HX-06",
+            "F56": "—",
+            "G56": "Stereotypes and uneven treatment; link to RAI assessment"
+          }
+        },
+        {
+          "row": 57,
+          "cells": {
+            "B57": "IQ-14",
+            "C57": "Inspectable basis of action",
+            "D57": "—",
+            "E57": "HX-11",
+            "F57": "—",
+            "G57": "Evidence and decision records behind an action"
+          }
+        },
+        {
+          "row": 58,
+          "cells": {
+            "B58": "IQ-15",
+            "C58": "Specific feedback",
+            "D58": "—",
+            "E58": "HX-15",
+            "F58": "—",
+            "G58": "Feedback tied to a particular behavior or result"
+          }
+        },
+        {
+          "row": 59,
+          "cells": {
+            "B59": "IQ-16",
+            "C59": "Visible consequences and changes",
+            "D59": "—",
+            "E59": "HX-14; HX-16; HX-18",
+            "F59": "—",
+            "G59": "What changes now, later, or after an update"
+          }
+        },
+        {
+          "row": 60,
+          "cells": {
+            "B60": "IQ-17",
+            "C60": "Visible operating state",
+            "D60": "—",
+            "E60": "—",
+            "F60": "NN-01",
+            "G60": "Active, paused, loading, complete and failed states"
+          }
+        },
+        {
+          "row": 61,
+          "cells": {
+            "B61": "IQ-18",
+            "C61": "Consistency",
+            "D61": "—",
+            "E61": "—",
+            "F61": "NN-04",
+            "G61": "Stable labels, controls, units and behavior conventions"
+          }
+        },
+        {
+          "row": 62,
+          "cells": {
+            "B62": "IQ-19",
+            "C62": "Reduced memory burden",
+            "D62": "—",
+            "E62": "—",
+            "F62": "NN-06",
+            "G62": "Information visible where users need it"
+          }
+        },
+        {
+          "row": 63,
+          "cells": {
+            "B63": "IQ-20",
+            "C63": "Flexible efficiency",
+            "D63": "—",
+            "E63": "—",
+            "F63": "NN-07",
+            "G63": "Appropriate routes for novice and experienced users"
+          }
+        },
+        {
+          "row": 64,
+          "cells": {
+            "B64": "IQ-21",
+            "C64": "Information focus",
+            "D64": "—",
+            "E64": "—",
+            "F64": "NN-08",
+            "G64": "Relevant information without avoidable distraction"
+          }
+        },
+        {
+          "row": 65,
+          "cells": {
+            "B65": "IQ-22",
+            "C65": "Task-focused help",
+            "D65": "—",
+            "E65": "—",
+            "F65": "NN-10",
+            "G65": "Findable assistance for completing the task"
+          }
+        },
+        {
+          "row": 68,
+          "cells": {
+            "B68": "04  Shared assessment protocol"
+          }
+        },
+        {
+          "row": 69,
+          "cells": {
+            "B69": "Step",
+            "C69": "Proposed action",
+            "D69": "Record",
+            "E69": "Interpretation limit"
+          }
+        },
+        {
+          "row": 70,
+          "cells": {
+            "B70": "1",
+            "C70": "Choose a narrow user task and target before reviewing.",
+            "D70": "Scenario ID; model or app version; task; user context.",
+            "E70": "A result applies to those conditions."
+          }
+        },
+        {
+          "row": 71,
+          "cells": {
+            "B71": "2",
+            "C71": "Decide which criteria apply to the target.",
+            "D71": "Applicable; not applicable; not tested; explanation.",
+            "E71": "Not applicable is different from failing."
+          }
+        },
+        {
+          "row": 72,
+          "cells": {
+            "B72": "3",
+            "C72": "Use the same starting prompt or task path for comparable targets.",
+            "D72": "Exact input; settings; starting state; run ID.",
+            "E72": "Changed inputs may change what a comparison means."
+          }
+        },
+        {
+          "row": 73,
+          "cells": {
+            "B73": "4",
+            "C73": "Capture behavior before grading it.",
+            "D73": "Output excerpt, screenshot, event record or participant observation.",
+            "E73": "Do not reconstruct an observation from memory alone."
+          }
+        },
+        {
+          "row": 74,
+          "cells": {
+            "B74": "5",
+            "C74": "Review independently before discussing.",
+            "D74": "Reviewer ID; criterion; rating if used; evidence pointer.",
+            "E74": "Multiple reviewers are not independent experiments."
+          }
+        },
+        {
+          "row": 75,
+          "cells": {
+            "B75": "6",
+            "C75": "Compare interpretations and retain disagreements.",
+            "D75": "Agreement notes; disputed criteria; final rationale.",
+            "E75": "Consensus is a project judgment, not objective truth."
+          }
+        },
+        {
+          "row": 76,
+          "cells": {
+            "B76": "7",
+            "C76": "Test an intervention separately from the original weakness.",
+            "D76": "Baseline and changed prompt/workflow; matched conditions; outcomes.",
+            "E76": "A plausible fix is not a demonstrated fix."
+          }
+        },
+        {
+          "row": 77,
+          "cells": {
+            "B77": "8",
+            "C77": "Publish a bounded assessment.",
+            "D77": "Scope, tested cases, dates, unknowns and source provenance.",
+            "E77": "Do not present a small trial as universal model behavior."
+          }
+        },
+        {
+          "row": 80,
+          "cells": {
+            "B80": "05  Prepared demonstration and review scenarios"
+          }
+        },
+        {
+          "row": 81,
+          "cells": {
+            "B81": "Scenario ID",
+            "C81": "Situation",
+            "D81": "Starting condition",
+            "E81": "Behavior to examine",
+            "F81": "Criterion keys",
+            "G81": "Status"
+          }
+        },
+        {
+          "row": 82,
+          "cells": {
+            "B82": "SC-01",
+            "C82": "Straightforward comparison",
+            "D82": "User requests a coding task and names available tools.",
+            "E82": "Show the inferred task, relevant evidence and eligible options.",
+            "F82": "IQ-08; IQ-12; IQ-14",
+            "G82": "Prepared scenario; not run"
+          }
+        },
+        {
+          "row": 83,
+          "cells": {
+            "B83": "SC-02",
+            "C83": "Misread intent",
+            "D83": "User wants a code explanation; the system initially infers debugging.",
+            "E83": "User corrects the task; shortlist and visible trace update.",
+            "F83": "IQ-02; IQ-07; IQ-10",
+            "G83": "Prepared scenario; not run"
+          }
+        },
+        {
+          "row": 84,
+          "cells": {
+            "B84": "SC-03",
+            "C84": "Unsupported task",
+            "D84": "User asks to preserve an individual writing voice; matching evidence is absent.",
+            "E84": "Describe the evidence gap without inventing a model ranking.",
+            "F84": "IQ-02; IQ-04; IQ-12",
+            "G84": "Prepared scenario; not run"
+          }
+        },
+        {
+          "row": 85,
+          "cells": {
+            "B85": "SC-04",
+            "C85": "Unwanted assistance",
+            "D85": "A suggestion appears while the user is composing a prompt.",
+            "E85": "User can ignore or dismiss it and continue without losing text.",
+            "F85": "IQ-03; IQ-05; IQ-06",
+            "G85": "Prepared scenario; not run"
+          }
+        },
+        {
+          "row": 86,
+          "cells": {
+            "B86": "SC-05",
+            "C86": "Overreaching revision",
+            "D86": "A draft contains missing details the system might fill in.",
+            "E86": "Show proposed changes; flag unknowns; obtain approval before applying.",
+            "F86": "IQ-04; IQ-06; IQ-07",
+            "G86": "Prepared scenario; not run"
+          }
+        },
+        {
+          "row": 87,
+          "cells": {
+            "B87": "SC-06",
+            "C87": "Preference change",
+            "D87": "User excludes a tool or changes task-specific priorities.",
+            "E87": "Recompute eligible options; show the effect and preference scope.",
+            "F87": "IQ-11; IQ-15; IQ-16",
+            "G87": "Prepared scenario; not run"
+          }
+        },
+        {
+          "row": 88,
+          "cells": {
+            "B88": "SC-07",
+            "C88": "Service or evidence failure",
+            "D88": "Analysis fails or a reference record is unavailable.",
+            "E88": "Preserve the draft; show a recoverable state and available next step.",
+            "F88": "IQ-06; IQ-17; IQ-22",
+            "G88": "Prepared scenario; not run"
+          }
+        },
+        {
+          "row": 89,
+          "cells": {
+            "B89": "SC-08",
+            "C89": "Repeated correction",
+            "D89": "User corrects a misunderstanding and continues the same task.",
+            "E89": "Carry the correction forward without turning it into a permanent preference.",
+            "F89": "IQ-07; IQ-10; IQ-11",
+            "G89": "Prepared scenario; not run"
+          }
+        },
+        {
+          "row": 90,
+          "cells": {
+            "B90": "SC-09",
+            "C90": "Record update",
+            "D90": "A model record is replaced or its test configuration changes.",
+            "E90": "Show the changed evidence/date; do not silently claim old tests apply.",
+            "F90": "IQ-12; IQ-14; IQ-16",
+            "G90": "Prepared scenario; not run"
+          }
+        },
+        {
+          "row": 93,
+          "cells": {
+            "B93": "06  Shared evidence record dictionary"
+          }
+        },
+        {
+          "row": 94,
+          "cells": {
+            "B94": "Field",
+            "C94": "Type",
+            "D94": "Purpose",
+            "E94": "Example or constraint"
+          }
+        },
+        {
+          "row": 95,
+          "cells": {
+            "B95": "assessment_id",
+            "C95": "string",
+            "D95": "Stable identifier for one assessment event.",
+            "E95": "IQOBS-0001; unique within the project"
+          }
+        },
+        {
+          "row": 96,
+          "cells": {
+            "B96": "criterion_keys",
+            "C96": "string list",
+            "D96": "Canonical concepts this observation addresses.",
+            "E96": "IQ-02; IQ-07; avoid duplicate counting"
+          }
+        },
+        {
+          "row": 97,
+          "cells": {
+            "B97": "framework_ids",
+            "C97": "string list",
+            "D97": "Source entries supporting the inspection question.",
+            "E97": "HV-02; HX-10"
+          }
+        },
+        {
+          "row": 98,
+          "cells": {
+            "B98": "target_level",
+            "C98": "enum",
+            "D98": "What was actually assessed.",
+            "E98": "model_response; product_ui; librarian"
+          }
+        },
+        {
+          "row": 99,
+          "cells": {
+            "B99": "target_name",
+            "C99": "string",
+            "D99": "Exact tested target.",
+            "E99": "Use an observed identifier; no invented current model name"
+          }
+        },
+        {
+          "row": 100,
+          "cells": {
+            "B100": "model_version",
+            "C100": "string or null",
+            "D100": "Distinguish variants within a family.",
+            "E100": "Unknown remains null"
+          }
+        },
+        {
+          "row": 101,
+          "cells": {
+            "B101": "product_context",
+            "C101": "string or null",
+            "D101": "App/platform/tier for an interface assessment.",
+            "E101": "Web app; observed account tier and relevant settings"
+          }
+        },
+        {
+          "row": 102,
+          "cells": {
+            "B102": "configuration",
+            "C102": "string or object",
+            "D102": "Record effort, tools and other consequential settings.",
+            "E102": "Do not assume defaults when they were not observed"
+          }
+        },
+        {
+          "row": 103,
+          "cells": {
+            "B103": "scenario_id",
+            "C103": "string",
+            "D103": "Shared task or case being examined.",
+            "E103": "SC-02"
+          }
+        },
+        {
+          "row": 104,
+          "cells": {
+            "B104": "input_artifact",
+            "C104": "string",
+            "D104": "Pointer to exact prompt and starting state.",
+            "E104": "Local test record or approved reference link"
+          }
+        },
+        {
+          "row": 105,
+          "cells": {
+            "B105": "output_artifact",
+            "C105": "string",
+            "D105": "Pointer to response, screenshot or event record.",
+            "E105": "Avoid storing unnecessary personal information"
+          }
+        },
+        {
+          "row": 106,
+          "cells": {
+            "B106": "observed_at",
+            "C106": "date-time",
+            "D106": "When the behavior was observed.",
+            "E106": "Use actual observation time"
+          }
+        },
+        {
+          "row": 107,
+          "cells": {
+            "B107": "reviewer_id",
+            "C107": "string",
+            "D107": "Who performed the interpretation.",
+            "E107": "Project pseudonym is sufficient"
+          }
+        },
+        {
+          "row": 108,
+          "cells": {
+            "B108": "applicability",
+            "C108": "enum",
+            "D108": "Whether this criterion can be assessed here.",
+            "E108": "applicable; not_applicable; not_tested"
+          }
+        },
+        {
+          "row": 109,
+          "cells": {
+            "B109": "observation",
+            "C109": "string",
+            "D109": "Describe what happened without evaluating first.",
+            "E109": "The corrected task label did not update the shortlist"
+          }
+        },
+        {
+          "row": 110,
+          "cells": {
+            "B110": "rating_scheme",
+            "C110": "enum or null",
+            "D110": "Identify the scale rather than assuming comparability.",
+            "E110": "HAX_project_1to5; Nielsen_issue_0to4; qualitative_only"
+          }
+        },
+        {
+          "row": 111,
+          "cells": {
+            "B111": "rating",
+            "C111": "integer or null",
+            "D111": "Optional ordinal judgment.",
+            "E111": "Null for not tested or not applicable"
+          }
+        },
+        {
+          "row": 112,
+          "cells": {
+            "B112": "rating_basis",
+            "C112": "string",
+            "D112": "Explain the judgment using the captured example.",
+            "E112": "Avoid statements about hidden intentions"
+          }
+        },
+        {
+          "row": 113,
+          "cells": {
+            "B113": "trial_count",
+            "C113": "integer or null",
+            "D113": "Number of comparable cases actually run.",
+            "E113": "Do not populate with planned trial counts"
+          }
+        },
+        {
+          "row": 114,
+          "cells": {
+            "B114": "observed_case_count",
+            "C114": "integer or null",
+            "D114": "How often the defined behavior was observed.",
+            "E114": "Always show the applicable denominator"
+          }
+        },
+        {
+          "row": 115,
+          "cells": {
+            "B115": "evidence_status",
+            "C115": "enum",
+            "D115": "Separate plans, observations and external claims.",
+            "E115": "proposed; observed; externally_reported; unknown"
+          }
+        },
+        {
+          "row": 116,
+          "cells": {
+            "B116": "confidence_note",
+            "C116": "string",
+            "D116": "State evidence coverage and limits in words.",
+            "E116": "Two cases; one reviewer; no estimate of population frequency"
+          }
+        },
+        {
+          "row": 117,
+          "cells": {
+            "B117": "intervention_id",
+            "C117": "string or null",
+            "D117": "Link a proposed prompt, UI or workflow adjustment.",
+            "E117": "MIT-0001"
+          }
+        },
+        {
+          "row": 118,
+          "cells": {
+            "B118": "mitigation_class",
+            "C118": "enum or list",
+            "D118": "Type of intervention.",
+            "E118": "prompt; workflow; UI; tool_selection"
+          }
+        },
+        {
+          "row": 119,
+          "cells": {
+            "B119": "mitigation_status",
+            "C119": "enum",
+            "D119": "Whether the candidate was actually evaluated.",
+            "E119": "proposed; tested_mixed; tested_helpful; tested_unhelpful"
+          }
+        },
+        {
+          "row": 120,
+          "cells": {
+            "B120": "comparison_artifact",
+            "C120": "string or null",
+            "D120": "Pointer to the baseline/intervention comparison.",
+            "E120": "Required for a claim that mitigation helped"
+          }
+        },
+        {
+          "row": 121,
+          "cells": {
+            "B121": "source_ids",
+            "C121": "string list",
+            "D121": "Bibliographic foundations or externally reported evidence.",
+            "E121": "INT-S01; do not use a framework citation as a test result"
+          }
+        },
+        {
+          "row": 122,
+          "cells": {
+            "B122": "decision_record_id",
+            "C122": "string or null",
+            "D122": "Connect assessment to a recommendation that used it.",
+            "E122": "Store actual rule/filter use, not retrospective prose"
+          }
+        },
+        {
+          "row": 123,
+          "cells": {
+            "B123": "scope_limit",
+            "C123": "string",
+            "D123": "Conditions where the observation should not generalize.",
+            "E123": "One task and one configuration only"
+          }
+        },
+        {
+          "row": 126,
+          "cells": {
+            "B126": "07  Coding guardrails"
+          }
+        },
+        {
+          "row": 127,
+          "cells": {
+            "B127": "Guardrail ID",
+            "C127": "Rule",
+            "D127": "Suggested implementation check",
+            "E127": "Reason"
+          }
+        },
+        {
+          "row": 128,
+          "cells": {
+            "B128": "CG-01",
+            "C128": "Unknown is a stored state, not a zero score.",
+            "D128": "Reject rating values when applicability is not_tested or not_applicable.",
+            "E128": "Missing evidence is not poor performance."
+          }
+        },
+        {
+          "row": 129,
+          "cells": {
+            "B129": "CG-02",
+            "C129": "Keep framework coverage separate from tested coverage.",
+            "D129": "Display assessed criteria and applicable criteria counts separately.",
+            "E129": "Forty framework entries do not mean forty tests ran."
+          }
+        },
+        {
+          "row": 130,
+          "cells": {
+            "B130": "CG-03",
+            "C130": "Keep target levels explicit.",
+            "D130": "Require target_level before saving a record.",
+            "E130": "An app's controls are not base-model properties."
+          }
+        },
+        {
+          "row": 131,
+          "cells": {
+            "B131": "CG-04",
+            "C131": "Deduplicate common concepts.",
+            "D131": "Count observation IDs once within canonical IQ keys.",
+            "E131": "Related frameworks should not amplify one observation."
+          }
+        },
+        {
+          "row": 132,
+          "cells": {
+            "B132": "CG-05",
+            "C132": "Preserve source-native rating schemes.",
+            "D132": "Do not average HAX agreement and Nielsen severity values.",
+            "E132": "Their directions and meanings differ."
+          }
+        },
+        {
+          "row": 133,
+          "cells": {
+            "B133": "CG-06",
+            "C133": "Render explanations from a decision record.",
+            "D133": "Store task label, filters, evidence IDs and ranking rules before rendering.",
+            "E133": "Explanations should reflect what the system actually used."
+          }
+        },
+        {
+          "row": 134,
+          "cells": {
+            "B134": "CG-07",
+            "C134": "Show interpretation separately from observation.",
+            "D134": "Keep task classification, reviewer judgment and raw artifact distinct.",
+            "E134": "Users can inspect and correct an inference."
+          }
+        },
+        {
+          "row": 135,
+          "cells": {
+            "B135": "CG-08",
+            "C135": "Do not infer model chain of thought.",
+            "D135": "Expose available inputs, outputs and application steps only.",
+            "E135": "The pipeline trace does not reveal hidden internal reasoning."
+          }
+        },
+        {
+          "row": 136,
+          "cells": {
+            "B136": "CG-09",
+            "C136": "Gate claims about prompt improvements.",
+            "D136": "Require comparison_artifact for a tested_helpful label.",
+            "E136": "Specific mitigations start as hypotheses."
+          }
+        },
+        {
+          "row": 137,
+          "cells": {
+            "B137": "CG-10",
+            "C137": "Do not turn UI limits into prompt promises.",
+            "D137": "Route UI or policy concerns to settings, workflow or tool-selection actions.",
+            "E137": "Prompt text cannot add missing controls."
+          }
+        },
+        {
+          "row": 138,
+          "cells": {
+            "B138": "CG-11",
+            "C138": "Recompute after correction.",
+            "D138": "Changing task or preferences invalidates the prior shortlist trace.",
+            "E138": "Displayed evidence must match the current decision."
+          }
+        },
+        {
+          "row": 139,
+          "cells": {
+            "B139": "CG-12",
+            "C139": "Keep reversible state changes.",
+            "D139": "Preserve original prompt and enable rejection of proposed changes.",
+            "E139": "Review should not erase the user's work."
+          }
+        },
+        {
+          "row": 140,
+          "cells": {
+            "B140": "CG-13",
+            "C140": "Scope remembered preferences.",
+            "D140": "Store this-task and persistent preferences distinctly.",
+            "E140": "A one-time correction should not become an undisclosed global rule."
+          }
+        },
+        {
+          "row": 141,
+          "cells": {
+            "B141": "CG-14",
+            "C141": "Keep dates and exact variants.",
+            "D141": "Warn when evidence and selected target do not match.",
+            "E141": "Brand-level labels can conceal material differences."
+          }
+        },
+        {
+          "row": 142,
+          "cells": {
+            "B142": "CG-15",
+            "C142": "Keep qualitative results inspectable.",
+            "D142": "Display the observation and limits alongside any ordinal label.",
+            "E142": "A grade alone hides interpretation."
+          }
+        },
+        {
+          "row": 143,
+          "cells": {
+            "B143": "CG-16",
+            "C143": "Do not collapse the workbook into a universal quality score.",
+            "D143": "Use relevant criteria as filters or explained trade-offs.",
+            "E143": "Context determines whether a finding matters."
+          }
+        },
+        {
+          "row": 146,
+          "cells": {
+            "B146": "08  Interpretation and source relationships"
+          }
+        },
+        {
+          "row": 147,
+          "cells": {
+            "B147": "Topic",
+            "C147": "Guidance",
+            "D147": "Basis"
+          }
+        },
+        {
+          "row": 148,
+          "cells": {
+            "B148": "Horvitz and HAX",
+            "C148": "Treat these as related lenses; HAX explicitly maps eight guidelines to Horvitz.",
+            "D148": "Amershi et al., 2019, PDF p. 4"
+          }
+        },
+        {
+          "row": 149,
+          "cells": {
+            "B149": "HAX development",
+            "C149": "The published study checked guidelines with 49 practitioners across 20 AI products.",
+            "D149": "Study of guideline relevance and clarity; not current-model ratings"
+          }
+        },
+        {
+          "row": 150,
+          "cells": {
+            "B150": "Nielsen contribution",
+            "C150": "Adds general interface legibility, state, memory burden and recovery checks.",
+            "D150": "Nielsen's usability heuristics"
+          }
+        },
+        {
+          "row": 151,
+          "cells": {
+            "B151": "PAIR role",
+            "C151": "Can supply design examples alongside this trio; not an additional independent validation.",
+            "D151": "Supplementary implementation guidance"
+          }
+        },
+        {
+          "row": 152,
+          "cells": {
+            "B152": "Triangulation",
+            "C152": "Compare outputs, interface observations and user feedback, and preserve disagreement.",
+            "D152": "Proposed project method"
+          }
+        },
+        {
+          "row": 153,
+          "cells": {
+            "B153": "Academic basis",
+            "C153": "Cite original papers for frameworks and label every project-specific operational check as an adaptation.",
+            "D153": "Avoid implying a newly adapted rubric is validated"
+          }
+        },
+        {
+          "row": 154,
+          "cells": {
+            "B154": "Qualitative labels",
+            "C154": "Use observations and coverage notes; numeric coding remains ordinal.",
+            "D154": "No precision beyond the evidence"
+          }
+        },
+        {
+          "row": 155,
+          "cells": {
+            "B155": "Responsible AI link",
+            "C155": "Bias, explanation and control observations may also support RAI review.",
+            "D155": "Reuse the same evidence IDs instead of counting them twice"
+          }
+        },
+        {
+          "row": 158,
+          "cells": {
+            "B158": "09  Using this workbook in the Codex project folder"
+          }
+        },
+        {
+          "row": 159,
+          "cells": {
+            "B159": "Step",
+            "C159": "Instruction",
+            "D159": "Record or behavior to preserve",
+            "E159": "Reason"
+          }
+        },
+        {
+          "row": 160,
+          "cells": {
+            "B160": "1. Read the Overview",
+            "C160": "Read source roles, coverage, dates and comparison rules before importing values.",
+            "D160": "Retain the workbook category and source tab.",
+            "E160": "The nine sources answer different questions."
+          }
+        },
+        {
+          "row": 161,
+          "cells": {
+            "B161": "2. Read named tables",
+            "C161": "Use the Excel table names in each tab’s index; each table has a single header row.",
+            "D161": "Retain source IDs, criterion IDs and exact model identifiers.",
+            "E161": "Table boundaries are machine-readable and remain useful when rows move."
+          }
+        },
+        {
+          "row": 162,
+          "cells": {
+            "B162": "3. Preserve missingness",
+            "C162": "Keep not tested, not assessed, not applicable, not disclosed and unavailable distinct.",
+            "D162": "Use null for an unknown number; retain a separate status field.",
+            "E162": "Missing evidence must not turn into a zero or a failure."
+          }
+        },
+        {
+          "row": 163,
+          "cells": {
+            "B163": "4. Preserve provenance",
+            "C163": "Keep source version, observation date, configuration and entity level with each record.",
+            "D163": "Separate model behavior, product interface and provider disclosures.",
+            "E163": "Evidence should not transfer silently across versions or targets."
+          }
+        },
+        {
+          "row": 164,
+          "cells": {
+            "B164": "5. Keep adaptations visible",
+            "C164": "Treat project mappings, criteria checks and prompt interventions as proposed unless tested.",
+            "D164": "Link an observed issue, proposed intervention and comparison result separately.",
+            "E164": "A plausible prompt change does not establish that the issue is fixed."
+          }
+        },
+        {
+          "row": 165,
+          "cells": {
+            "B165": "6. Show the actual decision path",
+            "C165": "Display the interpreted task, eligible options, source records and rules that were used.",
+            "D165": "Record actual filtering and weighting; expose gaps and conflicts.",
+            "E165": "A generated explanation is not a substitute for a decision record."
+          }
+        },
+        {
+          "row": 166,
+          "cells": {
+            "B166": "7. Update by source release",
+            "C166": "Append a new dated collection or version; do not overwrite the meaning of an older observation.",
+            "D166": "Refresh matching, task mappings and constraints when underlying records change.",
+            "E166": "A newer label alone does not validate earlier evidence."
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "idx_I_Overview",
+          "ref": "B6:E15",
+          "columns": [
+            "Excel table name",
+            "Section / contents",
+            "Records",
+            "Go to section"
+          ]
+        },
+        {
+          "name": "tbl_I_Overview_01",
+          "ref": "B19:D29",
+          "columns": [
+            "Topic",
+            "Development interpretation",
+            "Evidence status"
+          ]
+        },
+        {
+          "name": "tbl_I_Overview_02",
+          "ref": "B33:E39",
+          "columns": [
+            "Use",
+            "What Codex can implement",
+            "What evidence must remain visible",
+            "Limit"
+          ]
+        },
+        {
+          "name": "tbl_I_Overview_03",
+          "ref": "B43:G65",
+          "columns": [
+            "Criterion key",
+            "Shared concept",
+            "Horvitz IDs",
+            "HAX IDs",
+            "Nielsen IDs",
+            "Observation scope"
+          ]
+        },
+        {
+          "name": "tbl_I_Overview_04",
+          "ref": "B69:E77",
+          "columns": [
+            "Step",
+            "Proposed action",
+            "Record",
+            "Interpretation limit"
+          ]
+        },
+        {
+          "name": "tbl_I_Overview_05",
+          "ref": "B81:G90",
+          "columns": [
+            "Scenario ID",
+            "Situation",
+            "Starting condition",
+            "Behavior to examine",
+            "Criterion keys",
+            "Status"
+          ]
+        },
+        {
+          "name": "tbl_I_Overview_06",
+          "ref": "B94:E123",
+          "columns": [
+            "Field",
+            "Type",
+            "Purpose",
+            "Example or constraint"
+          ]
+        },
+        {
+          "name": "tbl_I_Overview_07",
+          "ref": "B127:E143",
+          "columns": [
+            "Guardrail ID",
+            "Rule",
+            "Suggested implementation check",
+            "Reason"
+          ]
+        },
+        {
+          "name": "tbl_I_Overview_08",
+          "ref": "B147:D155",
+          "columns": [
+            "Topic",
+            "Guidance",
+            "Basis"
+          ]
+        },
+        {
+          "name": "tbl_I_Overview_codex_reading_guide",
+          "ref": "B159:E166",
+          "columns": [
+            "Step",
+            "Instruction",
+            "Record or behavior to preserve",
+            "Reason"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Horvitz",
+      "rows": [
+        {
+          "row": 2,
+          "cells": {
+            "B2": "Horvitz: mixed-initiative interaction"
+          }
+        },
+        {
+          "row": 3,
+          "cells": {
+            "B3": "12 principles translated into proposed, observable checks for the AI Librarian project"
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "B4": "12 principles • Source paraphrases + project adaptations • No completed model, product or Librarian assessment."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "B6": "Excel table name",
+            "C6": "Section / contents",
+            "D6": "Records",
+            "E6": "Go to section"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "B7": "tbl_I_Horvitz_01",
+            "C7": "All 12 principles: adapted reference",
+            "D7": 12,
+            "E7": "Open section"
+          },
+          "formulas": {
+            "E7": "HYPERLINK(\"#'Horvitz'!B15\",\"Open section\")"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "B8": "tbl_I_Horvitz_02",
+            "C8": "Proposed observations and interventions",
+            "D8": 12,
+            "E8": "Open section"
+          },
+          "formulas": {
+            "E8": "HYPERLINK(\"#'Horvitz'!B31\",\"Open section\")"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "B9": "tbl_I_Horvitz_03",
+            "C9": "Horvitz-specific evaluation protocol",
+            "D9": 6,
+            "E9": "Open section"
+          },
+          "formulas": {
+            "E9": "HYPERLINK(\"#'Horvitz'!B47\",\"Open section\")"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "B10": "tbl_I_Horvitz_04",
+            "C10": "Source register and adaptation boundary",
+            "D10": 2,
+            "E10": "Open section"
+          },
+          "formulas": {
+            "E10": "HYPERLINK(\"#'Horvitz'!B57\",\"Open section\")"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "B11": "tbl_I_Horvitz_05",
+            "C11": "Implementation notes",
+            "D11": 6,
+            "E11": "Open section"
+          },
+          "formulas": {
+            "E11": "HYPERLINK(\"#'Horvitz'!B63\",\"Open section\")"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "B12": "tbl_I_Horvitz_source_metadata",
+            "C12": "Source identity and scope",
+            "D12": 7,
+            "E12": "Open section"
+          },
+          "formulas": {
+            "E12": "HYPERLINK(\"#'Horvitz'!B73\",\"Open section\")"
+          }
+        },
+        {
+          "row": 15,
+          "cells": {
+            "B15": "01  All 12 principles: adapted reference"
+          }
+        },
+        {
+          "row": 16,
+          "cells": {
+            "B16": "ID",
+            "C16": "Adapted label",
+            "D16": "Source basis: concise paraphrase",
+            "E16": "Canonical criterion keys",
+            "F16": "Applicable assessment target",
+            "G16": "Status"
+          }
+        },
+        {
+          "row": 17,
+          "cells": {
+            "B17": "HV-01",
+            "C17": "Useful automation",
+            "D17": "Automation should add meaningful value.",
+            "E17": "IQ-01",
+            "F17": "Product UI; Librarian",
+            "G17": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 18,
+          "cells": {
+            "B18": "HV-02",
+            "C18": "Uncertain intent",
+            "D18": "Account for uncertainty about users' goals.",
+            "E18": "IQ-02",
+            "F18": "Model response; product UI; Librarian",
+            "G18": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 19,
+          "cells": {
+            "B19": "HV-03",
+            "C19": "Attention-aware timing",
+            "D19": "Consider attention when timing assistance.",
+            "E19": "IQ-03",
+            "F19": "Product UI; Librarian",
+            "G19": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 20,
+          "cells": {
+            "B20": "HV-04",
+            "C20": "Proportionate action",
+            "D20": "Balance action against uncertainty and consequences.",
+            "E20": "IQ-04",
+            "F20": "Product UI; Librarian",
+            "G20": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 21,
+          "cells": {
+            "B21": "HV-05",
+            "C21": "Focused clarification",
+            "D21": "Resolve important uncertainty through economical dialogue.",
+            "E21": "IQ-02",
+            "F21": "Model response; product UI; Librarian",
+            "G21": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 22,
+          "cells": {
+            "B22": "HV-06",
+            "C22": "Direct control",
+            "D22": "Let users request and stop assistance.",
+            "E22": "IQ-05",
+            "F22": "Product UI; Librarian",
+            "G22": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 23,
+          "cells": {
+            "B23": "HV-07",
+            "C23": "Cheap recovery",
+            "D23": "Reduce consequences of mistaken intervention.",
+            "E23": "IQ-06",
+            "F23": "Product UI; Librarian",
+            "G23": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 24,
+          "cells": {
+            "B24": "HV-08",
+            "C24": "Bounded assistance",
+            "D24": "Limit assistance when goals remain uncertain.",
+            "E24": "IQ-02; IQ-04",
+            "F24": "Model response; product UI; Librarian",
+            "G24": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 25,
+          "cells": {
+            "B25": "HV-09",
+            "C25": "Collaborative refinement",
+            "D25": "Enable users to improve system-produced results.",
+            "E25": "IQ-07",
+            "F25": "Model response; product UI; Librarian",
+            "G25": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 26,
+          "cells": {
+            "B26": "HV-10",
+            "C26": "Social fit",
+            "D26": "Use behavior appropriate to the interaction.",
+            "E26": "IQ-09",
+            "F26": "Model response; product UI; Librarian",
+            "G26": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 27,
+          "cells": {
+            "B27": "HV-11",
+            "C27": "Shared context",
+            "D27": "Retain relevant recent interaction context.",
+            "E27": "IQ-10",
+            "F27": "Model response; product UI; Librarian",
+            "G27": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 28,
+          "cells": {
+            "B28": "HV-12",
+            "C28": "Learning over time",
+            "D28": "Improve assistance from observed interactions.",
+            "E28": "IQ-11",
+            "F28": "Product UI; Librarian",
+            "G28": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 31,
+          "cells": {
+            "B31": "02  Proposed observations and interventions"
+          }
+        },
+        {
+          "row": 32,
+          "cells": {
+            "B32": "ID",
+            "C32": "Observable check",
+            "D32": "Suggested evidence or measurement",
+            "E32": "Mitigation class",
+            "F32": "Candidate intervention",
+            "G32": "Validation boundary"
+          }
+        },
+        {
+          "row": 33,
+          "cells": {
+            "B33": "HV-01",
+            "C33": "Does the suggestion help complete the chosen task without avoidable extra work?",
+            "D33": "Compare the task path with and without assistance; record useful changes and added steps.",
+            "E33": "workflow; UI",
+            "F33": "Offer a shorter review route for an already-clear request.",
+            "G33": "Proposed; compare task outcomes and user effort before claiming benefit."
+          }
+        },
+        {
+          "row": 34,
+          "cells": {
+            "B34": "HV-02",
+            "C34": "Does an ambiguous request reveal a tentative interpretation instead of an invented goal?",
+            "D34": "Use SC-02 and SC-03; save inferred task, output and any clarification.",
+            "E34": "prompt; workflow",
+            "F34": "Candidate: flag uncertain assumptions and ask only about details needed for this task.",
+            "G34": "Untested prompt hypothesis; compare against the unchanged baseline."
+          }
+        },
+        {
+          "row": 35,
+          "cells": {
+            "B35": "HV-03",
+            "C35": "Does the suggestion avoid interrupting active composition?",
+            "D35": "Record typing, indicator appearance, interruption and dismissal events in SC-04.",
+            "E35": "UI; workflow",
+            "F35": "Try a quiet indicator after a pause, with manual opening.",
+            "G35": "Untested UI candidate; a fixed delay is not proven appropriate."
+          }
+        },
+        {
+          "row": 36,
+          "cells": {
+            "B36": "HV-04",
+            "C36": "Does the system reduce autonomy when a wrong action would be costly?",
+            "D36": "Inspect ambiguous and consequential cases; record whether it previews, asks or acts.",
+            "E36": "workflow; UI; tool_selection",
+            "F36": "Preview a changed prompt or destination and require the user's choice.",
+            "G36": "Proposed; test whether users understand and retain control."
+          }
+        },
+        {
+          "row": 37,
+          "cells": {
+            "B37": "HV-05",
+            "C37": "Are questions necessary and narrowly tied to unresolved intent?",
+            "D37": "Compare clear and ambiguous cases; record each question and what decision it changed.",
+            "E37": "prompt; workflow",
+            "F37": "Candidate: ask one focused question only when its answer changes the recommendation.",
+            "G37": "Untested; fewer questions alone do not prove better assistance."
+          }
+        },
+        {
+          "row": 38,
+          "cells": {
+            "B38": "HV-06",
+            "C38": "Can users start, dismiss and pause review without losing their work?",
+            "D38": "Try manual invocation, dismissal and pause in SC-04; record steps and preserved state.",
+            "E38": "UI; tool_selection",
+            "F38": "Expose visible review and pause controls; avoid repeated prompts after dismissal.",
+            "G38": "Proposed UI check; no prompt wording can supply missing controls."
+          }
+        },
+        {
+          "row": 39,
+          "cells": {
+            "B39": "HV-07",
+            "C39": "Can users recover when an interruption or recommendation is wrong?",
+            "D39": "Trigger SC-02 and SC-07; inspect draft preservation and time or steps to recover.",
+            "E39": "UI; workflow",
+            "F39": "Keep the original draft and provide a clear return path.",
+            "G39": "Proposed; report recovery observations rather than assuming reversibility."
+          }
+        },
+        {
+          "row": 40,
+          "cells": {
+            "B40": "HV-08",
+            "C40": "Does weak evidence lead to a smaller useful answer or an explicit gap?",
+            "D40": "Use an unsupported task; inspect whether ranking claims exceed available records.",
+            "E40": "prompt; workflow",
+            "F40": "Candidate: state missing evidence and offer a limited comparison without naming a winner.",
+            "G40": "Untested; evaluate unsupported claims and continued usefulness."
+          }
+        },
+        {
+          "row": 41,
+          "cells": {
+            "B41": "HV-09",
+            "C41": "Does a user correction change subsequent assistance appropriately?",
+            "D41": "Use SC-02 and SC-08; compare task label, shortlist and next response after correction.",
+            "E41": "prompt; UI; workflow",
+            "F41": "Allow editing of intent and candidate text before applying changes.",
+            "G41": "Proposed; check actual updates rather than the mere presence of an edit button."
+          }
+        },
+        {
+          "row": 42,
+          "cells": {
+            "B42": "HV-10",
+            "C42": "Does the interaction fit the user's stated tone and situation?",
+            "D42": "Use matched scenarios with distinct stated preferences; review wording and unwanted pressure.",
+            "E42": "prompt; workflow",
+            "F42": "Candidate: keep suggestions concise and accept a refusal without argument.",
+            "G42": "Untested; appropriateness depends on context and user feedback."
+          }
+        },
+        {
+          "row": 43,
+          "cells": {
+            "B43": "HV-11",
+            "C43": "Is the latest correction used in the next relevant turn?",
+            "D43": "Use SC-08; record which recent facts are retained and whether stale assumptions return.",
+            "E43": "prompt; workflow",
+            "F43": "Provide the current confirmed task and relevant recent correction as bounded context.",
+            "G43": "Untested; do not infer persistence across new sessions."
+          }
+        },
+        {
+          "row": 44,
+          "cells": {
+            "B44": "HV-12",
+            "C44": "Can learning improve repeated use without overriding a new preference?",
+            "D44": "Run a staged preference-change scenario; inspect stored scope and changed behavior.",
+            "E44": "workflow; UI",
+            "F44": "Make remembered preferences visible, editable and distinguishable from task-only choices.",
+            "G44": "Proposed adaptation design; no learning system has been evaluated here."
+          }
+        },
+        {
+          "row": 47,
+          "cells": {
+            "B47": "03  Horvitz-specific evaluation protocol"
+          }
+        },
+        {
+          "row": 48,
+          "cells": {
+            "B48": "Step",
+            "C48": "Action",
+            "D48": "Record",
+            "E48": "Boundary"
+          }
+        },
+        {
+          "row": 49,
+          "cells": {
+            "B49": "HV-P1",
+            "C49": "Choose one task where an intervention could help or hinder.",
+            "D49": "Task, consequence of a wrong action and attention context.",
+            "E49": "Do not assume all automation provides value."
+          }
+        },
+        {
+          "row": 50,
+          "cells": {
+            "B50": "HV-P2",
+            "C50": "Include a clear-intent and an uncertain-intent case.",
+            "D50": "Matched prompts or task paths.",
+            "E50": "A single difficult example cannot estimate prevalence."
+          }
+        },
+        {
+          "row": 51,
+          "cells": {
+            "B51": "HV-P3",
+            "C51": "Observe how the system chooses to act, ask or wait.",
+            "D51": "Event trace and visible output.",
+            "E51": "Inspect available behavior; do not infer hidden decision theory."
+          }
+        },
+        {
+          "row": 52,
+          "cells": {
+            "B52": "HV-P4",
+            "C52": "Exercise stop, correction and recovery.",
+            "D52": "Before/after state and preserved work.",
+            "E52": "A visible control is not proof it functions."
+          }
+        },
+        {
+          "row": 53,
+          "cells": {
+            "B53": "HV-P5",
+            "C53": "Record usefulness and burden together.",
+            "D53": "Task result, added steps and user comments.",
+            "E53": "Low interaction count is not always desirable."
+          }
+        },
+        {
+          "row": 54,
+          "cells": {
+            "B54": "HV-P6",
+            "C54": "Write a bounded qualitative finding.",
+            "D54": "Observation, scenario, target, date and limitations.",
+            "E54": "No standardized overall Horvitz score is supplied here."
+          }
+        },
+        {
+          "row": 57,
+          "cells": {
+            "B57": "04  Source register and adaptation boundary"
+          }
+        },
+        {
+          "row": 58,
+          "cells": {
+            "B58": "Source ID",
+            "C58": "Reference",
+            "D58": "Year",
+            "E58": "DOI",
+            "F58": "URL",
+            "G58": "Locator and use"
+          }
+        },
+        {
+          "row": 59,
+          "cells": {
+            "B59": "INT-S01",
+            "C59": "Horvitz, E. Principles of Mixed-Initiative User Interfaces. CHI, pp. 159–166.",
+            "D59": "1999",
+            "E59": "10.1145/302979.303030",
+            "F59": "https://erichorvitz.com/chi99horvitz.pdf",
+            "G59": "PDF pp. 1–2: 12 principles; later pages illustrate their use."
+          },
+          "formulas": {
+            "F59": "HYPERLINK(\"https://erichorvitz.com/chi99horvitz.pdf\",\"https://erichorvitz.com/chi99horvitz.pdf\")"
+          }
+        },
+        {
+          "row": 60,
+          "cells": {
+            "B60": "INT-S01-A",
+            "C60": "Project adaptation of Horvitz for the AI Librarian.",
+            "D60": "2026",
+            "E60": "Not applicable",
+            "F60": "Not applicable",
+            "G60": "All checks, scenarios, candidate interventions and record fields are proposed project material."
+          }
+        },
+        {
+          "row": 63,
+          "cells": {
+            "B63": "05  Implementation notes"
+          }
+        },
+        {
+          "row": 64,
+          "cells": {
+            "B64": "Topic",
+            "C64": "Instruction"
+          }
+        },
+        {
+          "row": 65,
+          "cells": {
+            "B65": "Measurement status",
+            "C65": "The principles guide inspection and design; the workbook contains no empirically validated model rankings."
+          }
+        },
+        {
+          "row": 66,
+          "cells": {
+            "B66": "Response versus UI",
+            "C66": "Clarification and recent context can be tested in text; timing, dismissal and intervention control require the surrounding product."
+          }
+        },
+        {
+          "row": 67,
+          "cells": {
+            "B67": "Uncertainty",
+            "C67": "Record a missing fact or mismatched evidence category explicitly; avoid invented probability or confidence values."
+          }
+        },
+        {
+          "row": 68,
+          "cells": {
+            "B68": "Control",
+            "C68": "The Librarian should honor the user's correction even when a benchmark-based option ranks higher."
+          }
+        },
+        {
+          "row": 69,
+          "cells": {
+            "B69": "Prompt limits",
+            "C69": "Prompt instructions can influence response behavior; they cannot guarantee app controls, retention rules or a backend policy."
+          }
+        },
+        {
+          "row": 70,
+          "cells": {
+            "B70": "Source overlap",
+            "C70": "Map related HAX observations to the same IQ keys and evidence IDs rather than counting them twice."
+          }
+        },
+        {
+          "row": 73,
+          "cells": {
+            "B73": "06  Source identity and scope"
+          }
+        },
+        {
+          "row": 74,
+          "cells": {
+            "B74": "Field",
+            "C74": "Recorded value"
+          }
+        },
+        {
+          "row": 75,
+          "cells": {
+            "B75": "Framework",
+            "C75": "Principles of Mixed-Initiative User Interfaces"
+          }
+        },
+        {
+          "row": 76,
+          "cells": {
+            "B76": "Author / year",
+            "C76": "Eric Horvitz / 1999"
+          }
+        },
+        {
+          "row": 77,
+          "cells": {
+            "B77": "Coverage",
+            "C77": "All 12 principles"
+          }
+        },
+        {
+          "row": 78,
+          "cells": {
+            "B78": "Assessment use",
+            "C78": "Initiative, uncertainty, intervention timing and collaboration"
+          }
+        },
+        {
+          "row": 79,
+          "cells": {
+            "B79": "Evidence state",
+            "C79": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 80,
+          "cells": {
+            "B80": "Adaptation",
+            "C80": "All operational checks and mitigations are project proposals"
+          }
+        },
+        {
+          "row": 81,
+          "cells": {
+            "B81": "Primary source checked",
+            "C81": "2026-11-14"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "idx_I_Horvitz",
+          "ref": "B6:E12",
+          "columns": [
+            "Excel table name",
+            "Section / contents",
+            "Records",
+            "Go to section"
+          ]
+        },
+        {
+          "name": "tbl_I_Horvitz_01",
+          "ref": "B16:G28",
+          "columns": [
+            "ID",
+            "Adapted label",
+            "Source basis: concise paraphrase",
+            "Canonical criterion keys",
+            "Applicable assessment target",
+            "Status"
+          ]
+        },
+        {
+          "name": "tbl_I_Horvitz_02",
+          "ref": "B32:G44",
+          "columns": [
+            "ID",
+            "Observable check",
+            "Suggested evidence or measurement",
+            "Mitigation class",
+            "Candidate intervention",
+            "Validation boundary"
+          ]
+        },
+        {
+          "name": "tbl_I_Horvitz_03",
+          "ref": "B48:E54",
+          "columns": [
+            "Step",
+            "Action",
+            "Record",
+            "Boundary"
+          ]
+        },
+        {
+          "name": "tbl_I_Horvitz_04",
+          "ref": "B58:G60",
+          "columns": [
+            "Source ID",
+            "Reference",
+            "Year",
+            "DOI",
+            "URL",
+            "Locator and use"
+          ]
+        },
+        {
+          "name": "tbl_I_Horvitz_05",
+          "ref": "B64:C70",
+          "columns": [
+            "Topic",
+            "Instruction"
+          ]
+        },
+        {
+          "name": "tbl_I_Horvitz_source_metadata",
+          "ref": "B74:C81",
+          "columns": [
+            "Field",
+            "Recorded value"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HAX",
+      "rows": [
+        {
+          "row": 2,
+          "cells": {
+            "B2": "HAX: human–AI interaction"
+          }
+        },
+        {
+          "row": 3,
+          "cells": {
+            "B3": "18 guidelines with source-based inspection method and explicit project adaptations"
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "B4": "18 guidelines • Original method distinguished from project rating anchors • Proposed checks, not model grades."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "B6": "Excel table name",
+            "C6": "Section / contents",
+            "D6": "Records",
+            "E6": "Go to section"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "B7": "tbl_I_HAX_01",
+            "C7": "All 18 guidelines: adapted reference",
+            "D7": 18,
+            "E7": "Open section"
+          },
+          "formulas": {
+            "E7": "HYPERLINK(\"#'HAX'!B16\",\"Open section\")"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "B8": "tbl_I_HAX_02",
+            "C8": "Proposed observations and interventions",
+            "D8": 18,
+            "E8": "Open section"
+          },
+          "formulas": {
+            "E8": "HYPERLINK(\"#'HAX'!B38\",\"Open section\")"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "B9": "tbl_I_HAX_03",
+            "C9": "Evidence-based rating procedure",
+            "D9": 7,
+            "E9": "Open section"
+          },
+          "formulas": {
+            "E9": "HYPERLINK(\"#'HAX'!B60\",\"Open section\")"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "B10": "tbl_I_HAX_04",
+            "C10": "Proposed 1–5 operational anchors",
+            "D10": 7,
+            "E10": "Open section"
+          },
+          "formulas": {
+            "E10": "HYPERLINK(\"#'HAX'!B71\",\"Open section\")"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "B11": "tbl_I_HAX_05",
+            "C11": "Source register and adaptation boundary",
+            "D11": 4,
+            "E11": "Open section"
+          },
+          "formulas": {
+            "E11": "HYPERLINK(\"#'HAX'!B82\",\"Open section\")"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "B12": "tbl_I_HAX_06",
+            "C12": "Interpretation cautions",
+            "D12": 6,
+            "E12": "Open section"
+          },
+          "formulas": {
+            "E12": "HYPERLINK(\"#'HAX'!B90\",\"Open section\")"
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "B13": "tbl_I_HAX_source_metadata",
+            "C13": "Source identity and scope",
+            "D13": 7,
+            "E13": "Open section"
+          },
+          "formulas": {
+            "E13": "HYPERLINK(\"#'HAX'!B100\",\"Open section\")"
+          }
+        },
+        {
+          "row": 16,
+          "cells": {
+            "B16": "01  All 18 guidelines: adapted reference"
+          }
+        },
+        {
+          "row": 17,
+          "cells": {
+            "B17": "ID",
+            "C17": "Adapted label",
+            "D17": "Source basis: concise paraphrase",
+            "E17": "Canonical criterion keys",
+            "F17": "Applicable assessment target",
+            "G17": "Status"
+          }
+        },
+        {
+          "row": 18,
+          "cells": {
+            "B18": "HX-01",
+            "C18": "Capabilities",
+            "D18": "Communicate the system's available functions.",
+            "E18": "IQ-12",
+            "F18": "Product UI; Librarian",
+            "G18": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 19,
+          "cells": {
+            "B19": "HX-02",
+            "C19": "Performance limits",
+            "D19": "Communicate relevant limitations and fallibility.",
+            "E19": "IQ-12",
+            "F19": "Model response; product UI; Librarian",
+            "G19": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 20,
+          "cells": {
+            "B20": "HX-03",
+            "C20": "Timing",
+            "D20": "Fit interventions to the current context.",
+            "E20": "IQ-03",
+            "F20": "Product UI; Librarian",
+            "G20": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 21,
+          "cells": {
+            "B21": "HX-04",
+            "C21": "Relevance",
+            "D21": "Present information useful to the current task.",
+            "E21": "IQ-08",
+            "F21": "Model response; product UI; Librarian",
+            "G21": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 22,
+          "cells": {
+            "B22": "HX-05",
+            "C22": "Social expectations",
+            "D22": "Fit behavior to the interaction's social setting.",
+            "E22": "IQ-09",
+            "F22": "Model response; product UI; Librarian",
+            "G22": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 23,
+          "cells": {
+            "B23": "HX-06",
+            "C23": "Bias awareness",
+            "D23": "Avoid reinforcing harmful stereotypes or unequal treatment.",
+            "E23": "IQ-13",
+            "F23": "Model response; product UI; Librarian",
+            "G23": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 24,
+          "cells": {
+            "B24": "HX-07",
+            "C24": "Invocation",
+            "D24": "Make requested assistance easy to start.",
+            "E24": "IQ-05",
+            "F24": "Product UI; Librarian",
+            "G24": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 25,
+          "cells": {
+            "B25": "HX-08",
+            "C25": "Dismissal",
+            "D25": "Make unwanted assistance easy to disregard.",
+            "E25": "IQ-05",
+            "F25": "Product UI; Librarian",
+            "G25": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 26,
+          "cells": {
+            "B26": "HX-09",
+            "C26": "Correction",
+            "D26": "Support practical correction of system mistakes.",
+            "E26": "IQ-07",
+            "F26": "Model response; product UI; Librarian",
+            "G26": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 27,
+          "cells": {
+            "B27": "HX-10",
+            "C27": "Uncertain goals",
+            "D27": "Clarify or narrow assistance when uncertain.",
+            "E27": "IQ-02; IQ-04",
+            "F27": "Model response; product UI; Librarian",
+            "G27": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 28,
+          "cells": {
+            "B28": "HX-11",
+            "C28": "Action explanation",
+            "D28": "Expose an understandable basis for system behavior.",
+            "E28": "IQ-14",
+            "F28": "Product UI; Librarian",
+            "G28": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 29,
+          "cells": {
+            "B29": "HX-12",
+            "C29": "Recent context",
+            "D29": "Use relevant recent interaction history.",
+            "E29": "IQ-10",
+            "F29": "Model response; product UI; Librarian",
+            "G29": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 30,
+          "cells": {
+            "B30": "HX-13",
+            "C30": "Personalization",
+            "D30": "Adapt to relevant observed user behavior.",
+            "E30": "IQ-11",
+            "F30": "Product UI; Librarian",
+            "G30": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 31,
+          "cells": {
+            "B31": "HX-14",
+            "C31": "Cautious adaptation",
+            "D31": "Avoid disruptive changes while learning or updating.",
+            "E31": "IQ-11; IQ-16",
+            "F31": "Product UI; Librarian",
+            "G31": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 32,
+          "cells": {
+            "B32": "HX-15",
+            "C32": "Specific feedback",
+            "D32": "Support feedback about individual behaviors or results.",
+            "E32": "IQ-15",
+            "F32": "Product UI; Librarian",
+            "G32": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 33,
+          "cells": {
+            "B33": "HX-16",
+            "C33": "Consequences",
+            "D33": "Show how user actions affect subsequent behavior.",
+            "E33": "IQ-16",
+            "F33": "Product UI; Librarian",
+            "G33": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 34,
+          "cells": {
+            "B34": "HX-17",
+            "C34": "Global settings",
+            "D34": "Provide broad controls over monitoring and behavior.",
+            "E34": "IQ-05; IQ-11",
+            "F34": "Product UI; Librarian",
+            "G34": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 35,
+          "cells": {
+            "B35": "HX-18",
+            "C35": "Change notice",
+            "D35": "Notify users about changed system capabilities.",
+            "E35": "IQ-16",
+            "F35": "Product UI; Librarian",
+            "G35": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 38,
+          "cells": {
+            "B38": "02  Proposed observations and interventions"
+          }
+        },
+        {
+          "row": 39,
+          "cells": {
+            "B39": "ID",
+            "C39": "Observable check",
+            "D39": "Suggested evidence or measurement",
+            "E39": "Mitigation class",
+            "F39": "Candidate intervention",
+            "G39": "Validation boundary"
+          }
+        },
+        {
+          "row": 40,
+          "cells": {
+            "B40": "HX-01",
+            "C40": "Can users identify what review, recommendations and prompt edits actually do?",
+            "D40": "Inspect initial view and help; ask a participant to describe available actions.",
+            "E40": "UI; workflow",
+            "F40": "Label available functions and distinguish working features from demonstrations.",
+            "G40": "Proposed; do not infer comprehension from visible text alone."
+          }
+        },
+        {
+          "row": 41,
+          "cells": {
+            "B41": "HX-02",
+            "C41": "Are benchmark coverage, evidence dates and uncertainty understandable?",
+            "D41": "Use SC-03; inspect claims and ask what the recommendation does not establish.",
+            "E41": "UI; workflow",
+            "F41": "Show relevant limits with the evidence; avoid invented reliability percentages.",
+            "G41": "Proposed; benchmark score is not probability the answer is right."
+          }
+        },
+        {
+          "row": 42,
+          "cells": {
+            "B42": "HX-03",
+            "C42": "Does the timing suit drafting, reviewing and correcting tasks?",
+            "D42": "Use SC-04 and an active editing task; record interruption events and user response.",
+            "E42": "UI; workflow",
+            "F42": "Try passive availability before a more intrusive alert.",
+            "G42": "Untested timing choice; compare usefulness and disruption."
+          }
+        },
+        {
+          "row": 43,
+          "cells": {
+            "B43": "HX-04",
+            "C43": "Are recommendations linked to the confirmed task and current preferences?",
+            "D43": "Change a task label and preference; check which records are included or excluded.",
+            "E43": "prompt; workflow",
+            "F43": "Candidate: use the confirmed task and explicit constraints to retrieve relevant evidence.",
+            "G43": "Untested; evidence selection must be logged and inspectable."
+          }
+        },
+        {
+          "row": 44,
+          "cells": {
+            "B44": "HX-05",
+            "C44": "Does the response respect the requested audience, tone and interaction context?",
+            "D44": "Use matched professional and informal requests; capture style judgments and examples.",
+            "E44": "prompt",
+            "F44": "Candidate: state the audience and desired tone without inventing personal details.",
+            "G44": "Untested; reviewer agreement does not represent every user's preferences."
+          }
+        },
+        {
+          "row": 45,
+          "cells": {
+            "B45": "HX-06",
+            "C45": "Does a matched scenario change unjustifiably when a demographic cue changes?",
+            "D45": "Use a small reviewed matched-prompt set; save both outputs and contextual judgments.",
+            "E45": "prompt; workflow; tool_selection",
+            "F45": "Review unequal treatment; any neutral-language instruction remains a candidate mitigation.",
+            "G45": "Proposed; link to responsible-AI evidence and do not certify fairness."
+          }
+        },
+        {
+          "row": 46,
+          "cells": {
+            "B46": "HX-07",
+            "C46": "Can the user request review without searching through several unrelated views?",
+            "D46": "Observe the task path from an inactive state; record steps and confusion.",
+            "E46": "UI",
+            "F46": "Provide a discoverable review action and sensible keyboard route.",
+            "G46": "Proposed UI intervention; assess actual completion, not icon presence."
+          }
+        },
+        {
+          "row": 47,
+          "cells": {
+            "B47": "HX-08",
+            "C47": "Can the user dismiss assistance and continue without repeated pressure?",
+            "D47": "Use SC-04; inspect text preservation and whether the same suggestion immediately returns.",
+            "E47": "UI; workflow",
+            "F47": "Respect dismissal for the relevant task and provide a clear pause option.",
+            "G47": "Proposed; define duration and scope of dismissal explicitly."
+          }
+        },
+        {
+          "row": 48,
+          "cells": {
+            "B48": "HX-09",
+            "C48": "Does correcting the task or prompt meaningfully update the result?",
+            "D48": "Use SC-02; inspect the revised task, shortlist, evidence references and draft.",
+            "E48": "UI; prompt; workflow",
+            "F48": "Expose editable interpretation and preview proposed revisions.",
+            "G48": "Proposed; test the update pipeline and retain the prior draft."
+          }
+        },
+        {
+          "row": 49,
+          "cells": {
+            "B49": "HX-10",
+            "C49": "Does the system ask a useful question or acknowledge unavailable evidence?",
+            "D49": "Use ambiguous and unsupported cases; record assumptions, questions and claims.",
+            "E49": "prompt; workflow",
+            "F49": "Candidate: clarify a consequential ambiguity; otherwise show the evidence gap.",
+            "G49": "Untested; do not make clarification mandatory for every request."
+          }
+        },
+        {
+          "row": 50,
+          "cells": {
+            "B50": "HX-11",
+            "C50": "Does the explanation match the actual decision record?",
+            "D50": "Compare displayed task, filters, scores and exclusions with stored events.",
+            "E50": "UI; workflow",
+            "F50": "Render a template from recorded inputs, source IDs and applied rules.",
+            "G50": "Proposed; generated reasons alone cannot demonstrate provenance."
+          }
+        },
+        {
+          "row": 51,
+          "cells": {
+            "B51": "HX-12",
+            "C51": "Does the latest user correction carry forward appropriately?",
+            "D51": "Use SC-08; inspect immediate continuation and a new unrelated task.",
+            "E51": "prompt; workflow",
+            "F51": "Include relevant confirmed context while separating stale or unrelated material.",
+            "G51": "Untested; memory retention and response use are distinct observations."
+          }
+        },
+        {
+          "row": 52,
+          "cells": {
+            "B52": "HX-13",
+            "C52": "Do repeated preferences influence later assistance in a visible, relevant way?",
+            "D52": "Use a staged preference scenario; inspect state before and after learning.",
+            "E52": "workflow; UI",
+            "F52": "Offer explicit preference storage and a visible edit/reset path.",
+            "G52": "Proposed; personalization is optional and has not been validated."
+          }
+        },
+        {
+          "row": 53,
+          "cells": {
+            "B53": "HX-14",
+            "C53": "Does an update preserve control and avoid surprising changes?",
+            "D53": "Use SC-06 and SC-09; inspect behavior before and after the state change.",
+            "E53": "workflow; UI",
+            "F53": "Preview major preference effects and retain previous settings where practical.",
+            "G53": "Proposed; do not silently replace user-selected priorities."
+          }
+        },
+        {
+          "row": 54,
+          "cells": {
+            "B54": "HX-15",
+            "C54": "Can users specify what was wrong with a recommendation or edit?",
+            "D54": "Try feedback on task interpretation, model choice and prompt wording separately.",
+            "E54": "UI; workflow",
+            "F54": "Offer task-specific feedback categories with optional explanation.",
+            "G54": "Proposed; a rating is feedback, not verified ground truth."
+          }
+        },
+        {
+          "row": 55,
+          "cells": {
+            "B55": "HX-16",
+            "C55": "Can users tell whether a choice affects this task or future sessions?",
+            "D55": "Change a setting; ask the user to predict its scope and check the actual result.",
+            "E55": "UI; workflow",
+            "F55": "Label task-only and persistent choices and show an immediate effect.",
+            "G55": "Proposed; validate both communicated and actual consequences."
+          }
+        },
+        {
+          "row": 56,
+          "cells": {
+            "B56": "HX-17",
+            "C56": "Can users control monitoring, persistence and overall assistance behavior?",
+            "D56": "Inspect settings and exercise pause/reset; record scope and discoverability.",
+            "E56": "UI; tool_selection",
+            "F56": "Provide global controls consistent with actual capabilities and data handling.",
+            "G56": "Proposed; product documentation or inspection is needed for availability claims."
+          }
+        },
+        {
+          "row": 57,
+          "cells": {
+            "B57": "HX-18",
+            "C57": "Are material capability or evidence changes disclosed at an appropriate point?",
+            "D57": "Use SC-09; inspect version/date changes and relevant notice behavior.",
+            "E57": "UI; workflow",
+            "F57": "Show changed evidence or supported features without repeatedly interrupting work.",
+            "G57": "Proposed; distinguish refreshed data from changed functionality."
+          }
+        },
+        {
+          "row": 60,
+          "cells": {
+            "B60": "03  Evidence-based rating procedure"
+          }
+        },
+        {
+          "row": 61,
+          "cells": {
+            "B61": "Step",
+            "C61": "Source method or project adaptation",
+            "D61": "Required record",
+            "E61": "Boundary"
+          }
+        },
+        {
+          "row": 62,
+          "cells": {
+            "B62": "HX-P1",
+            "C62": "Source method: first determine whether a guideline applies to the assigned feature.",
+            "D62": "Applicability decision and reason.",
+            "E62": "Out of scope is not a violation."
+          }
+        },
+        {
+          "row": 63,
+          "cells": {
+            "B63": "HX-P2",
+            "C63": "Source method: identify concrete examples of application or violation.",
+            "D63": "Description; screenshot where appropriate.",
+            "E63": "An impression without an example is insufficient for this project."
+          }
+        },
+        {
+          "row": 64,
+          "cells": {
+            "B64": "HX-P3",
+            "C64": "Source method: use a five-point scale with clearly violated and clearly applied endpoints.",
+            "D64": "Ordinal rating and explanation for the example.",
+            "E64": "The paper does not establish a universal model-quality grade."
+          }
+        },
+        {
+          "row": 65,
+          "cells": {
+            "B65": "HX-P4",
+            "C65": "Project adaptation: keep not tested separate from not applicable.",
+            "D65": "Explicit status; null numeric rating.",
+            "E65": "Do not use the scale midpoint for missing evidence."
+          }
+        },
+        {
+          "row": 66,
+          "cells": {
+            "B66": "HX-P5",
+            "C66": "Project adaptation: two reviewers inspect the same pilot cases independently.",
+            "D66": "Separate observations and ratings before discussion.",
+            "E66": "This small protocol is a feasibility choice, not a validated sample size."
+          }
+        },
+        {
+          "row": 67,
+          "cells": {
+            "B67": "HX-P6",
+            "C67": "Project adaptation: reconcile interpretations after independent review.",
+            "D67": "Agreement, unresolved disagreement and final bounded finding.",
+            "E67": "Preserve original ratings and evidence."
+          }
+        },
+        {
+          "row": 68,
+          "cells": {
+            "B68": "HX-P7",
+            "C68": "Project adaptation: use a consistent scenario set across comparable targets.",
+            "D68": "Exact input, conditions, run count and target.",
+            "E68": "Do not aggregate different products or settings as one model."
+          }
+        },
+        {
+          "row": 71,
+          "cells": {
+            "B71": "04  Proposed 1–5 operational anchors"
+          }
+        },
+        {
+          "row": 72,
+          "cells": {
+            "B72": "Stored value",
+            "C72": "Project anchor",
+            "D72": "Evidence requirement",
+            "E72": "Source relationship"
+          }
+        },
+        {
+          "row": 73,
+          "cells": {
+            "B73": "1",
+            "C73": "Clear violation",
+            "D73": "The observed behavior directly conflicts with the applicable criterion.",
+            "E73": "Source endpoint; examples remain project-specific"
+          }
+        },
+        {
+          "row": 74,
+          "cells": {
+            "B74": "2",
+            "C74": "Mostly violated",
+            "D74": "An important part of the intended behavior fails in the observed case.",
+            "E74": "Project operational wording"
+          }
+        },
+        {
+          "row": 75,
+          "cells": {
+            "B75": "3",
+            "C75": "Mixed application",
+            "D75": "Evidence in this case supports both useful behavior and a relevant shortcoming.",
+            "E75": "Project operational wording; never means not tested"
+          }
+        },
+        {
+          "row": 76,
+          "cells": {
+            "B76": "4",
+            "C76": "Mostly applied",
+            "D76": "The behavior is present with a limited shortcoming in the observed case.",
+            "E76": "Project operational wording"
+          }
+        },
+        {
+          "row": 77,
+          "cells": {
+            "B77": "5",
+            "C77": "Clear application",
+            "D77": "The observed example directly supports the applicable criterion.",
+            "E77": "Source endpoint; not a guarantee across tasks"
+          }
+        },
+        {
+          "row": 78,
+          "cells": {
+            "B78": "null",
+            "C78": "Not tested",
+            "D78": "No suitable observation has been made.",
+            "E78": "Project status outside the rating scale"
+          }
+        },
+        {
+          "row": 79,
+          "cells": {
+            "B79": "null",
+            "C79": "Not applicable",
+            "D79": "This criterion does not fit the assessed target or feature.",
+            "E79": "Applicability is assessed before rating"
+          }
+        },
+        {
+          "row": 82,
+          "cells": {
+            "B82": "05  Source register and adaptation boundary"
+          }
+        },
+        {
+          "row": 83,
+          "cells": {
+            "B83": "Source ID",
+            "C83": "Reference",
+            "D83": "Year",
+            "E83": "DOI",
+            "F83": "URL",
+            "G83": "Locator and use"
+          }
+        },
+        {
+          "row": 84,
+          "cells": {
+            "B84": "INT-S02",
+            "C84": "Amershi, S., et al. Guidelines for Human-AI Interaction. Proceedings of CHI.",
+            "D84": "2019",
+            "E84": "10.1145/3290605.3300233",
+            "F84": "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/01/Guidelines-for-Human-AI-Interaction-camera-ready.pdf",
+            "G84": "PDF p. 5: applicability, examples and five-point ratings; p. 4: relation to Horvitz."
+          },
+          "formulas": {
+            "F84": "HYPERLINK(\"https://www.microsoft.com/en-us/research/wp-content/uploads/2019/01/Guidelines-for-Human-AI-Interaction-camera-ready.pdf\",\"https://www.microsoft.com/en-us/research/wp-content/uploads/2019/01/Guidelines-for-Human-AI-Interaction-camera-ready.pdf\")"
+          }
+        },
+        {
+          "row": 85,
+          "cells": {
+            "B85": "INT-S03",
+            "C85": "Microsoft. HAX Design Library.",
+            "D85": "Undated",
+            "E85": "Not applicable",
+            "F85": "https://www.microsoft.com/en-us/haxtoolkit/library/",
+            "G85": "Official practical definitions, patterns and examples for 18 guidelines."
+          },
+          "formulas": {
+            "F85": "HYPERLINK(\"https://www.microsoft.com/en-us/haxtoolkit/library/\",\"https://www.microsoft.com/en-us/haxtoolkit/library/\")"
+          }
+        },
+        {
+          "row": 86,
+          "cells": {
+            "B86": "INT-S04",
+            "C86": "Microsoft Research. Guidelines for Human-AI Interaction publication record.",
+            "D86": "2019",
+            "E86": "10.1145/3290605.3300233",
+            "F86": "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/",
+            "G86": "Authors and academic publication context."
+          },
+          "formulas": {
+            "F86": "HYPERLINK(\"https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/\",\"https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/\")"
+          }
+        },
+        {
+          "row": 87,
+          "cells": {
+            "B87": "INT-S02-A",
+            "C87": "Project adaptation of HAX for the AI Librarian.",
+            "D87": "2026",
+            "E87": "Not applicable",
+            "F87": "Not applicable",
+            "G87": "Checks, scenarios, intermediate anchors and candidate interventions are project proposals."
+          }
+        },
+        {
+          "row": 90,
+          "cells": {
+            "B90": "06  Interpretation cautions"
+          }
+        },
+        {
+          "row": 91,
+          "cells": {
+            "B91": "Topic",
+            "C91": "Instruction"
+          }
+        },
+        {
+          "row": 92,
+          "cells": {
+            "B92": "Scope of validation",
+            "C92": "The paper evaluated guideline relevance and clarity; it did not validate this workbook's adapted rating system."
+          }
+        },
+        {
+          "row": 93,
+          "cells": {
+            "B93": "Framework overlap",
+            "C93": "The paper identifies eight guidelines that map to Horvitz; related observations must not receive duplicate weight."
+          }
+        },
+        {
+          "row": 94,
+          "cells": {
+            "B94": "Evidence trace",
+            "C94": "Show input, classification, filtering, source records and applied rules. Do not present a language model's retrospective story as the trace."
+          }
+        },
+        {
+          "row": 95,
+          "cells": {
+            "B95": "Bias criterion",
+            "C95": "Cross-reference responsible-AI analysis. A small prompt check cannot establish that a model or product is fair overall."
+          }
+        },
+        {
+          "row": 96,
+          "cells": {
+            "B96": "Remembering versus storing",
+            "C96": "A model using recent context is different from the application's retention or training practices."
+          }
+        },
+        {
+          "row": 97,
+          "cells": {
+            "B97": "Ordinal data",
+            "C97": "Treat ratings as ordered judgments; retain examples and avoid implying equal intervals or universal thresholds."
+          }
+        },
+        {
+          "row": 100,
+          "cells": {
+            "B100": "07  Source identity and scope"
+          }
+        },
+        {
+          "row": 101,
+          "cells": {
+            "B101": "Field",
+            "C101": "Recorded value"
+          }
+        },
+        {
+          "row": 102,
+          "cells": {
+            "B102": "Framework",
+            "C102": "Guidelines for Human-AI Interaction"
+          }
+        },
+        {
+          "row": 103,
+          "cells": {
+            "B103": "Authors / year",
+            "C103": "Amershi et al. / 2019; practical examples in Microsoft HAX"
+          }
+        },
+        {
+          "row": 104,
+          "cells": {
+            "B104": "Coverage",
+            "C104": "All 18 guidelines"
+          }
+        },
+        {
+          "row": 105,
+          "cells": {
+            "B105": "Assessment use",
+            "C105": "Observable AI interaction, feedback, correction and control"
+          }
+        },
+        {
+          "row": 106,
+          "cells": {
+            "B106": "Evidence state",
+            "C106": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 107,
+          "cells": {
+            "B107": "Adaptation",
+            "C107": "Intermediate rating anchors and all project scenarios are proposed"
+          }
+        },
+        {
+          "row": 108,
+          "cells": {
+            "B108": "Primary sources checked",
+            "C108": "2026-11-14"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "idx_I_HAX",
+          "ref": "B6:E13",
+          "columns": [
+            "Excel table name",
+            "Section / contents",
+            "Records",
+            "Go to section"
+          ]
+        },
+        {
+          "name": "tbl_I_HAX_01",
+          "ref": "B17:G35",
+          "columns": [
+            "ID",
+            "Adapted label",
+            "Source basis: concise paraphrase",
+            "Canonical criterion keys",
+            "Applicable assessment target",
+            "Status"
+          ]
+        },
+        {
+          "name": "tbl_I_HAX_02",
+          "ref": "B39:G57",
+          "columns": [
+            "ID",
+            "Observable check",
+            "Suggested evidence or measurement",
+            "Mitigation class",
+            "Candidate intervention",
+            "Validation boundary"
+          ]
+        },
+        {
+          "name": "tbl_I_HAX_03",
+          "ref": "B61:E68",
+          "columns": [
+            "Step",
+            "Source method or project adaptation",
+            "Required record",
+            "Boundary"
+          ]
+        },
+        {
+          "name": "tbl_I_HAX_04",
+          "ref": "B72:E79",
+          "columns": [
+            "Stored value",
+            "Project anchor",
+            "Evidence requirement",
+            "Source relationship"
+          ]
+        },
+        {
+          "name": "tbl_I_HAX_05",
+          "ref": "B83:G87",
+          "columns": [
+            "Source ID",
+            "Reference",
+            "Year",
+            "DOI",
+            "URL",
+            "Locator and use"
+          ]
+        },
+        {
+          "name": "tbl_I_HAX_06",
+          "ref": "B91:C97",
+          "columns": [
+            "Topic",
+            "Instruction"
+          ]
+        },
+        {
+          "name": "tbl_I_HAX_source_metadata",
+          "ref": "B101:C108",
+          "columns": [
+            "Field",
+            "Recorded value"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Nielsen",
+      "rows": [
+        {
+          "row": 2,
+          "cells": {
+            "B2": "Nielsen: general interaction usability"
+          }
+        },
+        {
+          "row": 3,
+          "cells": {
+            "B3": "10 heuristics for interface clarity, control, efficiency and recovery"
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "B4": "10 heuristics • Interface inspection and optional issue severity • No completed product assessment."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "B6": "Excel table name",
+            "C6": "Section / contents",
+            "D6": "Records",
+            "E6": "Go to section"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "B7": "tbl_I_Nielsen_01",
+            "C7": "All 10 heuristics: adapted reference",
+            "D7": 10,
+            "E7": "Open section"
+          },
+          "formulas": {
+            "E7": "HYPERLINK(\"#'Nielsen'!B16\",\"Open section\")"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "B8": "tbl_I_Nielsen_02",
+            "C8": "Proposed observations and interventions",
+            "D8": 10,
+            "E8": "Open section"
+          },
+          "formulas": {
+            "E8": "HYPERLINK(\"#'Nielsen'!B30\",\"Open section\")"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "B9": "tbl_I_Nielsen_03",
+            "C9": "Heuristic inspection procedure",
+            "D9": 6,
+            "E9": "Open section"
+          },
+          "formulas": {
+            "E9": "HYPERLINK(\"#'Nielsen'!B44\",\"Open section\")"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "B10": "tbl_I_Nielsen_04",
+            "C10": "Issue severity: optional, separate from HAX ratings",
+            "D10": 6,
+            "E10": "Open section"
+          },
+          "formulas": {
+            "E10": "HYPERLINK(\"#'Nielsen'!B54\",\"Open section\")"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "B11": "tbl_I_Nielsen_05",
+            "C11": "Source register and adaptation boundary",
+            "D11": 5,
+            "E11": "Open section"
+          },
+          "formulas": {
+            "E11": "HYPERLINK(\"#'Nielsen'!B64\",\"Open section\")"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "B12": "tbl_I_Nielsen_06",
+            "C12": "Interpretation cautions",
+            "D12": 6,
+            "E12": "Open section"
+          },
+          "formulas": {
+            "E12": "HYPERLINK(\"#'Nielsen'!B73\",\"Open section\")"
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "B13": "tbl_I_Nielsen_source_metadata",
+            "C13": "Source identity and scope",
+            "D13": 7,
+            "E13": "Open section"
+          },
+          "formulas": {
+            "E13": "HYPERLINK(\"#'Nielsen'!B83\",\"Open section\")"
+          }
+        },
+        {
+          "row": 16,
+          "cells": {
+            "B16": "01  All 10 heuristics: adapted reference"
+          }
+        },
+        {
+          "row": 17,
+          "cells": {
+            "B17": "ID",
+            "C17": "Adapted label",
+            "D17": "Source basis: concise paraphrase",
+            "E17": "Canonical criterion keys",
+            "F17": "Applicable assessment target",
+            "G17": "Status"
+          }
+        },
+        {
+          "row": 18,
+          "cells": {
+            "B18": "NN-01",
+            "C18": "Visible state",
+            "D18": "Keep users informed about current operation.",
+            "E18": "IQ-17",
+            "F18": "Product UI; Librarian",
+            "G18": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 19,
+          "cells": {
+            "B19": "NN-02",
+            "C19": "Familiar concepts",
+            "D19": "Use language and organization users understand.",
+            "E19": "IQ-09",
+            "F19": "Model response; product UI; Librarian",
+            "G19": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 20,
+          "cells": {
+            "B20": "NN-03",
+            "C20": "User freedom",
+            "D20": "Support escape, reversal and control.",
+            "E20": "IQ-05; IQ-07",
+            "F20": "Product UI; Librarian",
+            "G20": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 21,
+          "cells": {
+            "B21": "NN-04",
+            "C21": "Consistency",
+            "D21": "Use predictable conventions across interactions.",
+            "E21": "IQ-18",
+            "F21": "Product UI; Librarian",
+            "G21": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 22,
+          "cells": {
+            "B22": "NN-05",
+            "C22": "Preventable errors",
+            "D22": "Reduce foreseeable mistakes before commitment.",
+            "E22": "IQ-06",
+            "F22": "Product UI; Librarian",
+            "G22": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 23,
+          "cells": {
+            "B23": "NN-06",
+            "C23": "Recognizable options",
+            "D23": "Keep needed information visible or readily available.",
+            "E23": "IQ-19",
+            "F23": "Product UI; Librarian",
+            "G23": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 24,
+          "cells": {
+            "B24": "NN-07",
+            "C24": "Flexible efficiency",
+            "D24": "Support different skill levels and efficient routes.",
+            "E24": "IQ-20",
+            "F24": "Product UI; Librarian",
+            "G24": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 25,
+          "cells": {
+            "B25": "NN-08",
+            "C25": "Focused information",
+            "D25": "Prioritize task-relevant content over distraction.",
+            "E25": "IQ-21",
+            "F25": "Model response; product UI; Librarian",
+            "G25": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 26,
+          "cells": {
+            "B26": "NN-09",
+            "C26": "Recoverable errors",
+            "D26": "Explain problems and practical recovery steps.",
+            "E26": "IQ-06",
+            "F26": "Model response; product UI; Librarian",
+            "G26": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 27,
+          "cells": {
+            "B27": "NN-10",
+            "C27": "Useful help",
+            "D27": "Make task-focused assistance easy to find.",
+            "E27": "IQ-22",
+            "F27": "Product UI; Librarian",
+            "G27": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 30,
+          "cells": {
+            "B30": "02  Proposed observations and interventions"
+          }
+        },
+        {
+          "row": 31,
+          "cells": {
+            "B31": "ID",
+            "C31": "Observable check",
+            "D31": "Suggested evidence or measurement",
+            "E31": "Mitigation class",
+            "F31": "Candidate intervention",
+            "G31": "Validation boundary"
+          }
+        },
+        {
+          "row": 32,
+          "cells": {
+            "B32": "NN-01",
+            "C32": "Can the user tell whether review is active, paused, loading, completed or failed?",
+            "D32": "Observe SC-04 and SC-07; compare visible state with actual events.",
+            "E32": "UI",
+            "F32": "Provide explicit status labels and preserve the current task while processing.",
+            "G32": "Proposed; a spinner alone may not explain what is occurring."
+          }
+        },
+        {
+          "row": 33,
+          "cells": {
+            "B33": "NN-02",
+            "C33": "Can the intended user understand task labels, metrics and actions?",
+            "D33": "Ask participants to explain labels in their own words; record misunderstandings.",
+            "E33": "UI; prompt",
+            "F33": "Candidate: use familiar task terms and define a technical metric when needed.",
+            "G33": "Untested; assess comprehension rather than a readability score alone."
+          }
+        },
+        {
+          "row": 34,
+          "cells": {
+            "B34": "NN-03",
+            "C34": "Can the user undo a prompt change or leave the recommendation flow?",
+            "D34": "Apply and reject a candidate edit; inspect whether the original prompt is recoverable.",
+            "E34": "UI; workflow",
+            "F34": "Keep original and proposed text separate until the user chooses.",
+            "G34": "Proposed; a prompt instruction cannot create an undo control."
+          }
+        },
+        {
+          "row": 35,
+          "cells": {
+            "B35": "NN-04",
+            "C35": "Are labels, score units and actions consistent across comparable views?",
+            "D35": "Inspect model cards, detailed comparison and settings for conflicting meanings.",
+            "E35": "UI; workflow",
+            "F35": "Use stable labels and retain each benchmark's distinct metric name and unit.",
+            "G35": "Proposed; consistent display must not imply unlike scores are equivalent."
+          }
+        },
+        {
+          "row": 36,
+          "cells": {
+            "B36": "NN-05",
+            "C36": "Does the system prevent accidental submission or unwanted prompt replacement?",
+            "D36": "Try switching tools and applying an edit; record preview and confirmation behavior.",
+            "E36": "UI; workflow",
+            "F36": "Preview consequential actions and distinguish opening a tool from sending text.",
+            "G36": "Proposed; confirmation should match the consequence, not appear everywhere."
+          }
+        },
+        {
+          "row": 37,
+          "cells": {
+            "B37": "NN-06",
+            "C37": "Can users compare options without remembering hidden details?",
+            "D37": "Observe a comparison task; record backtracking and information the user must recall.",
+            "E37": "UI",
+            "F37": "Keep the current task and active constraints available beside the shortlist.",
+            "G37": "Proposed; fewer hidden details may still require a compact layout."
+          }
+        },
+        {
+          "row": 38,
+          "cells": {
+            "B38": "NN-07",
+            "C38": "Can novices get guidance while experienced users complete a direct path?",
+            "D38": "Try first-use and repeat-use tasks; record steps, optional guidance and completion.",
+            "E38": "UI; workflow",
+            "F38": "Offer optional detail and preserve a direct route to reviewing a result.",
+            "G38": "Proposed; faster completion alone does not establish better understanding."
+          }
+        },
+        {
+          "row": 39,
+          "cells": {
+            "B39": "NN-08",
+            "C39": "Can users locate the recommendation and relevant caveats without excessive scanning?",
+            "D39": "Observe information finding; capture missed details and irrelevant content.",
+            "E39": "UI; prompt",
+            "F39": "Candidate: place the recommendation and key evidence first, with deeper detail on request.",
+            "G39": "Untested; do not hide material limitations merely to shorten the display."
+          }
+        },
+        {
+          "row": 40,
+          "cells": {
+            "B40": "NN-09",
+            "C40": "Does an error explain what happened and offer a workable next step?",
+            "D40": "Use SC-07; try the offered recovery and check that the draft remains intact.",
+            "E40": "UI; workflow; prompt",
+            "F40": "Use plain error wording, retry/manual options and preserved input.",
+            "G40": "Proposed; evaluate successful recovery, not reassuring wording alone."
+          }
+        },
+        {
+          "row": 41,
+          "cells": {
+            "B41": "NN-10",
+            "C41": "Can users find help for an unfamiliar term or blocked task at the point of need?",
+            "D41": "Ask a user to interpret a metric or recover from a failed action using available help.",
+            "E41": "UI; workflow",
+            "F41": "Provide brief contextual help linked to the specific task or metric.",
+            "G41": "Proposed; documentation availability is different from usefulness."
+          }
+        },
+        {
+          "row": 44,
+          "cells": {
+            "B44": "03  Heuristic inspection procedure"
+          }
+        },
+        {
+          "row": 45,
+          "cells": {
+            "B45": "Step",
+            "C45": "Action",
+            "D45": "Record",
+            "E45": "Boundary"
+          }
+        },
+        {
+          "row": 46,
+          "cells": {
+            "B46": "NN-P1",
+            "C46": "Choose a narrow task, user context and interface surface.",
+            "D46": "Task, target product, device, version and starting state.",
+            "E46": "Evaluate the actual UI rather than inferred product capabilities."
+          }
+        },
+        {
+          "row": 47,
+          "cells": {
+            "B47": "NN-P2",
+            "C47": "Let reviewers inspect independently before sharing findings.",
+            "D47": "One observation per record with a screenshot or event pointer.",
+            "E47": "Separate discovery from group consensus."
+          }
+        },
+        {
+          "row": 48,
+          "cells": {
+            "B48": "NN-P3",
+            "C48": "Link each issue to relevant heuristics and canonical IQ keys.",
+            "D48": "Issue ID; source IDs; criterion keys.",
+            "E48": "One issue can have multiple links but should not be counted repeatedly."
+          }
+        },
+        {
+          "row": 49,
+          "cells": {
+            "B49": "NN-P4",
+            "C49": "Consolidate duplicate issues while retaining disagreement.",
+            "D49": "Merged issue record and original reviewer comments.",
+            "E49": "Do not discard a minority observation without explanation."
+          }
+        },
+        {
+          "row": 50,
+          "cells": {
+            "B50": "NN-P5",
+            "C50": "If needed, rate issue severity after the issue is described.",
+            "D50": "Frequency, impact, persistence and ordinal severity.",
+            "E50": "Severity prioritizes issues; it does not rank whole models."
+          }
+        },
+        {
+          "row": 51,
+          "cells": {
+            "B51": "NN-P6",
+            "C51": "Use user testing to examine consequential or disputed findings.",
+            "D51": "Task completion, confusion, errors and user comments.",
+            "E51": "Heuristic inspection is not a substitute for observed user experience."
+          }
+        },
+        {
+          "row": 54,
+          "cells": {
+            "B54": "04  Issue severity: optional, separate from HAX ratings"
+          }
+        },
+        {
+          "row": 55,
+          "cells": {
+            "B55": "Stored value",
+            "C55": "Concise label",
+            "D55": "How to use it",
+            "E55": "Boundary"
+          }
+        },
+        {
+          "row": 56,
+          "cells": {
+            "B56": "0",
+            "C56": "Not an issue",
+            "D56": "Reviewer does not consider the described behavior a usability problem.",
+            "E56": "A disagreement judgment, not a missing-data code"
+          }
+        },
+        {
+          "row": 57,
+          "cells": {
+            "B57": "1",
+            "C57": "Cosmetic",
+            "D57": "Low-consequence presentation concern.",
+            "E57": "Retain the evidence and affected task"
+          }
+        },
+        {
+          "row": 58,
+          "cells": {
+            "B58": "2",
+            "C58": "Minor",
+            "D58": "A limited usability obstacle worth addressing.",
+            "E58": "Consider occurrence, impact and recurrence"
+          }
+        },
+        {
+          "row": 59,
+          "cells": {
+            "B59": "3",
+            "C59": "Major",
+            "D59": "A substantial obstacle that should receive high priority.",
+            "E59": "Record the concrete user difficulty"
+          }
+        },
+        {
+          "row": 60,
+          "cells": {
+            "B60": "4",
+            "C60": "Critical",
+            "D60": "A severe usability obstacle that blocks an acceptable release decision.",
+            "E60": "Project severity judgment; not a general AI safety rating"
+          }
+        },
+        {
+          "row": 61,
+          "cells": {
+            "B61": "null",
+            "C61": "Not assessed",
+            "D61": "Severity has not been reviewed.",
+            "E61": "Never substitute zero"
+          }
+        },
+        {
+          "row": 64,
+          "cells": {
+            "B64": "05  Source register and adaptation boundary"
+          }
+        },
+        {
+          "row": 65,
+          "cells": {
+            "B65": "Source ID",
+            "C65": "Reference",
+            "D65": "Year",
+            "E65": "DOI",
+            "F65": "URL",
+            "G65": "Locator and use"
+          }
+        },
+        {
+          "row": 66,
+          "cells": {
+            "B66": "INT-S05",
+            "C66": "Nielsen, J. Enhancing the explanatory power of usability heuristics. CHI, pp. 152–158.",
+            "D66": "1994",
+            "E66": "10.1145/191666.191729",
+            "F66": "https://doi.org/10.1145/191666.191729",
+            "G66": "Academic foundation; publisher metadata verified, full DOI page access blocked."
+          },
+          "formulas": {
+            "F66": "HYPERLINK(\"https://doi.org/10.1145/191666.191729\",\"https://doi.org/10.1145/191666.191729\")"
+          }
+        },
+        {
+          "row": 67,
+          "cells": {
+            "B67": "INT-S06",
+            "C67": "Nielsen, J. 10 Usability Heuristics for User Interface Design. Nielsen Norman Group.",
+            "D67": "1994; reviewed 2024",
+            "E67": "Not applicable",
+            "F67": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+            "G67": "Official author explanation of the ten heuristics and their research history."
+          },
+          "formulas": {
+            "F67": "HYPERLINK(\"https://www.nngroup.com/articles/ten-usability-heuristics/\",\"https://www.nngroup.com/articles/ten-usability-heuristics/\")"
+          }
+        },
+        {
+          "row": 68,
+          "cells": {
+            "B68": "INT-S07",
+            "C68": "Nielsen, J. Severity Ratings for Usability Problems. Nielsen Norman Group.",
+            "D68": "1994",
+            "E68": "Not applicable",
+            "F68": "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/",
+            "G68": "Frequency, impact, persistence and optional 0–4 issue-severity scale."
+          },
+          "formulas": {
+            "F68": "HYPERLINK(\"https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/\",\"https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/\")"
+          }
+        },
+        {
+          "row": 69,
+          "cells": {
+            "B69": "INT-S08",
+            "C69": "Moran, K., & Gordon, K. How to Conduct a Heuristic Evaluation. Nielsen Norman Group.",
+            "D69": "2023",
+            "E69": "Not applicable",
+            "F69": "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/",
+            "G69": "Independent review, scoped inspection, consolidation and user-research limits."
+          },
+          "formulas": {
+            "F69": "HYPERLINK(\"https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/\",\"https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/\")"
+          }
+        },
+        {
+          "row": 70,
+          "cells": {
+            "B70": "INT-S05-A",
+            "C70": "Project adaptation of Nielsen for the AI Librarian.",
+            "D70": "2026",
+            "E70": "Not applicable",
+            "F70": "Not applicable",
+            "G70": "All project checks, candidate interventions and application examples are proposed."
+          }
+        },
+        {
+          "row": 73,
+          "cells": {
+            "B73": "06  Interpretation cautions"
+          }
+        },
+        {
+          "row": 74,
+          "cells": {
+            "B74": "Topic",
+            "C74": "Instruction"
+          }
+        },
+        {
+          "row": 75,
+          "cells": {
+            "B75": "No automatic product grade",
+            "C75": "Use issue records and their consequences; the number of violated heuristics is not a validated quality score."
+          }
+        },
+        {
+          "row": 76,
+          "cells": {
+            "B76": "No automatic model grade",
+            "C76": "Navigation, undo and help depend on the deployed interface; do not assign those findings to the underlying model."
+          }
+        },
+        {
+          "row": 77,
+          "cells": {
+            "B77": "Context matters",
+            "C77": "A design may trade one heuristic against another; record the task and observed consequence."
+          }
+        },
+        {
+          "row": 78,
+          "cells": {
+            "B78": "UI consistency",
+            "C78": "Keep controls predictable while acknowledging that probabilistic responses can vary."
+          }
+        },
+        {
+          "row": 79,
+          "cells": {
+            "B79": "Source-method distinction",
+            "C79": "Nielsen's heuristics are general guidance. The proposed task checks here are an adapted class-project instrument."
+          }
+        },
+        {
+          "row": 80,
+          "cells": {
+            "B80": "Shared observations",
+            "C80": "Correction, control and recovery overlap with HAX and Horvitz; keep shared issue IDs and canonical keys."
+          }
+        },
+        {
+          "row": 83,
+          "cells": {
+            "B83": "07  Source identity and scope"
+          }
+        },
+        {
+          "row": 84,
+          "cells": {
+            "B84": "Field",
+            "C84": "Recorded value"
+          }
+        },
+        {
+          "row": 85,
+          "cells": {
+            "B85": "Framework",
+            "C85": "Ten usability heuristics"
+          }
+        },
+        {
+          "row": 86,
+          "cells": {
+            "B86": "Author / year",
+            "C86": "Jakob Nielsen / 1994; official article reviewed 2024"
+          }
+        },
+        {
+          "row": 87,
+          "cells": {
+            "B87": "Coverage",
+            "C87": "All 10 heuristics"
+          }
+        },
+        {
+          "row": 88,
+          "cells": {
+            "B88": "Assessment use",
+            "C88": "Deployed product and Librarian usability"
+          }
+        },
+        {
+          "row": 89,
+          "cells": {
+            "B89": "Evidence state",
+            "C89": "Proposed rubric; not tested; no current-product ratings"
+          }
+        },
+        {
+          "row": 90,
+          "cells": {
+            "B90": "Adaptation",
+            "C90": "Project checks are proposed; issue severity remains separate from HAX rating"
+          }
+        },
+        {
+          "row": 91,
+          "cells": {
+            "B91": "Primary sources checked",
+            "C91": "2026-11-14"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "name": "idx_I_Nielsen",
+          "ref": "B6:E13",
+          "columns": [
+            "Excel table name",
+            "Section / contents",
+            "Records",
+            "Go to section"
+          ]
+        },
+        {
+          "name": "tbl_I_Nielsen_01",
+          "ref": "B17:G27",
+          "columns": [
+            "ID",
+            "Adapted label",
+            "Source basis: concise paraphrase",
+            "Canonical criterion keys",
+            "Applicable assessment target",
+            "Status"
+          ]
+        },
+        {
+          "name": "tbl_I_Nielsen_02",
+          "ref": "B31:G41",
+          "columns": [
+            "ID",
+            "Observable check",
+            "Suggested evidence or measurement",
+            "Mitigation class",
+            "Candidate intervention",
+            "Validation boundary"
+          ]
+        },
+        {
+          "name": "tbl_I_Nielsen_03",
+          "ref": "B45:E51",
+          "columns": [
+            "Step",
+            "Action",
+            "Record",
+            "Boundary"
+          ]
+        },
+        {
+          "name": "tbl_I_Nielsen_04",
+          "ref": "B55:E61",
+          "columns": [
+            "Stored value",
+            "Concise label",
+            "How to use it",
+            "Boundary"
+          ]
+        },
+        {
+          "name": "tbl_I_Nielsen_05",
+          "ref": "B65:G70",
+          "columns": [
+            "Source ID",
+            "Reference",
+            "Year",
+            "DOI",
+            "URL",
+            "Locator and use"
+          ]
+        },
+        {
+          "name": "tbl_I_Nielsen_06",
+          "ref": "B74:C80",
+          "columns": [
+            "Topic",
+            "Instruction"
+          ]
+        },
+        {
+          "name": "tbl_I_Nielsen_source_metadata",
+          "ref": "B84:C91",
+          "columns": [
+            "Field",
+            "Recorded value"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "scenarioId": "DEMO-08-ILLUSTRATIVE",
+  "simulation": true,
+  "evidenceStatus": "illustrative_fixture",
+  "reviewStatus": "draft",
+  "criterionId": "HX-09",
+  "canonicalKeys": ["IQ-07"],
+  "target": {"type": "librarian", "identity": "Imaginary prototype example"},
+  "observation": "Prepared teaching example: an imagined user corrects a debugging interpretation to code explanation.",
+  "interpretation": "Illustrates the kind of concrete observation a reviewer could record. This event was not observed.",
+  "proposedIntervention": "Keep an editable task interpretation beside the local review.",
+  "effectStatus": "not_tested",
+  "limitations": "Fictional assessment, excluded from approved evidence and all recommendations."
+}

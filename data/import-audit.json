@@ -1,0 +1,151 @@
+{
+  "snapshotId": "ai-librarian-reference-2026-11-15-v1",
+  "sourceFiles": [
+    {
+      "file": "01_Performance_Benchmarks.xlsx",
+      "sha256": "c7eda18c242ed37b2164f59b782b368238b3b6db2aca71fcd5ff2d88c8f65db7"
+    },
+    {
+      "file": "02_Interaction_Quality.xlsx",
+      "sha256": "6faf9abe305ec653dac0dba7160b963088b796e2800c3077e53de1b78557b636"
+    },
+    {
+      "file": "03_Responsible_AI.xlsx",
+      "sha256": "17e637a853ce284bf94e9161816ba8fff558ee967ed8279bb2b9ec312fc73c5e"
+    },
+    {
+      "file": "AI_Librarian_LiveBench_Reference.xlsx",
+      "sha256": "e1c1b430f33a58af0035f617209555e761605bc23d47f95ca5368664d9744f15"
+    },
+    {
+      "file": "AI_Librarian_LiveBench_Reference.json",
+      "sha256": "9b4b6286de40510aa08c828836666ca3d4d8045f86705eecd0536cc32a6797bc"
+    }
+  ],
+  "counts": {
+    "models": 20,
+    "performance": 140,
+    "arena": 54,
+    "criteria": 167,
+    "fmtIRatings": 1300
+  },
+  "workbooks": [
+    {
+      "file": "01_Performance_Benchmarks.xlsx",
+      "tabs": [
+        {
+          "name": "Overview",
+          "tables": 7,
+          "nonemptyRows": 69
+        },
+        {
+          "name": "LiveBench",
+          "tables": 16,
+          "nonemptyRows": 336
+        },
+        {
+          "name": "Artificial Analysis",
+          "tables": 10,
+          "nonemptyRows": 105
+        },
+        {
+          "name": "Arena",
+          "tables": 13,
+          "nonemptyRows": 178
+        }
+      ]
+    },
+    {
+      "file": "02_Interaction_Quality.xlsx",
+      "tabs": [
+        {
+          "name": "Overview",
+          "tables": 10,
+          "nonemptyRows": 146
+        },
+        {
+          "name": "Horvitz",
+          "tables": 7,
+          "nonemptyRows": 67
+        },
+        {
+          "name": "HAX",
+          "tables": 8,
+          "nonemptyRows": 92
+        },
+        {
+          "name": "Nielsen",
+          "tables": 8,
+          "nonemptyRows": 75
+        }
+      ]
+    },
+    {
+      "file": "03_Responsible_AI.xlsx",
+      "tabs": [
+        {
+          "name": "Overview",
+          "tables": 7,
+          "nonemptyRows": 60
+        },
+        {
+          "name": "NIST AI RMF",
+          "tables": 6,
+          "nonemptyRows": 58
+        },
+        {
+          "name": "TrustLLM",
+          "tables": 8,
+          "nonemptyRows": 120
+        },
+        {
+          "name": "FMTI",
+          "tables": 8,
+          "nonemptyRows": 1472
+        }
+      ]
+    },
+    {
+      "file": "AI_Librarian_LiveBench_Reference.xlsx",
+      "tabs": [
+        {
+          "name": "Families",
+          "tables": 0,
+          "nonemptyRows": 16
+        },
+        {
+          "name": "Task shortlists",
+          "tables": 1,
+          "nonemptyRows": 29
+        },
+        {
+          "name": "Models",
+          "tables": 1,
+          "nonemptyRows": 34
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "All workbook tabs and named table boundaries extracted",
+    "All 140 LiveBench scores equal consolidated workbook, duplicate JSON and duplicate XLSX",
+    "All 20 overall values independently recalculated from raw scores/release weights",
+    "All 54 Arena ratings lie in their published confidence intervals",
+    "All 1300 FMTI binary values preserved; 13 developers and 100 indicators",
+    "All 167 framework/criterion definitions kept separate from observations",
+    "Duplicate LiveBench representations counted once"
+  ],
+  "limitations": [
+    "Task mappings and shortlists are project hypotheses based on benchmark proxies, not tested recommendations from this group.",
+    "Family labels simplify display. Always retain the exact tested model and effort behind a recommendation.",
+    "One run per suite does not measure repeated-run variability. Small score gaps do not establish a dependable superiority.",
+    "Only compare scores within the same category and release; category scores are not interchangeable measures of capability.",
+    "These model IDs are leaderboard identifiers, not verified API call identifiers.",
+    "Consumer-chat availability, subscription costs, privacy, response speed and tool access have not been checked.",
+    "No group experiments, new model calls or LLM judging were performed for this snapshot.",
+    "notes.json says suites are equally weighted. This snapshot follows categories.json and the deployed leaderboard calculation: Agentic 2; Coding 1.5; Design 1.5; others 1.",
+    "Arena views reuse one publisher's observations. All harness matches remain unverified; no Arena numerical blending or mixed-evidence judgment is inferred.",
+    "Framework criteria are not current-product ratings; Artificial Analysis contributes no model values.",
+    "FMTI records assess December 2025 developer disclosures, not current-model safety or performance."
+  ]
+}

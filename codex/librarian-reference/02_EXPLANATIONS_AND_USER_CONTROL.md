@@ -1,0 +1,60 @@
+# Explanations and user control
+
+Implementation context for explanations that help a person inspect and correct the wizard's work. Read the [package overview](README.md), [source register](SOURCE_REGISTER.md) and [user benefit evaluation protocol](01_USER_BENEFIT_AND_EVALUATION.md). Requirement IDs are stable implementation references. Proposed behaviors below are design hypotheses, not completed application changes or observed usability results.
+
+## Current behavior to preserve
+
+The **0.8.0** baseline uses local rules and bundled references: 47 scoped checks across 13 profiles. Up to three primary issue/answer cards appear first; more findings and up to eight optional additions remain available. Questions use supplied details; placeholder answers are examples, never inserted facts. Review and Build are explicit actions. Immediate edited-preview validation checks availability; changing composition inputs can instead make a proposal stale.
+
+Existing explanations include matched wording, criterion/source links, task interpretation, source-to-proposal changes and preview recovery messages. Model comparisons are optional and belong to the last Review. The current model can remain unknown; keeping it is explicitly valid. Missing evidence receives no invented score. Source inspection establishes these implementation hooks, not installed focus behavior or user comprehension. Keep historical 0.7.2 [testing guidance](../PROMPT_WIZARD_TESTING_GUIDE.md) versioned when adapting its cases.
+
+Amershi et al. recommend making capabilities/limits clear, allowing dismissal and correction, and explaining behavior ([R02](SOURCE_REGISTER.md#r02-amershi-2019), PDF p. 3, G1-2 and G7-11). Horvitz emphasizes direct invocation, efficient termination, limited service under uncertainty and collaborative refinement ([R01](SOURCE_REGISTER.md#r01-horvitz-1999), PDF pp. 1-2). These are design principles; they do not authorize background review, persistent prompt history or additional settings.
+
+## Proposed requirements
+
+**EXPL-01 - Explain the current decision from the actual record.** Each finding should retain a short issue, relevant current excerpt when available, consequence for the user's task and a next action. Use recorded findings, statuses, origins and changes; explanation rendering must not infer extra findings or alter scores. Example: "You requested hints only and also requested corrected code. Choose the help level or edit one instruction." Cite both active instructions. Preserve sensitive-value redaction across every explanation. A source guideline explains the design rationale; it is not proof that the prompt or model failed a measured test.
+
+**EXPL-02 - Keep ordinary explanations small and optional depth reachable.** Reuse each card's existing details and source disclosures. Keep the three-card primary limit and one editable answer home. Explain the useful next step before framework terminology or workbook IDs. Detailed method/configuration information remains inspectable, without forcing it into the main flow. Do not add a question or setting solely because a source contains another concept. Liao et al. discuss actionable limits and different needs for detail ([R03](SOURCE_REGISTER.md#r03-liao-2020), PDF p. 8); this exact presentation is an applied design hypothesis.
+
+**EXPL-03 - Distinguish wording, supplied facts and observed evidence.** State when a check detected a cue, did not apply, found no cue, or lacks evidence. A user answer supplies context; the wizard does not verify its truth. A selected instruction is proposed guidance, not a measured improvement. "No matching wording found by these rules" must not become "complete" or "safe." Fit bands remain provisional benchmark interpretations, not confidence probabilities. Explain unknown model identity/access/configuration as unknown; do not estimate certainty or add numerical confidence.
+
+**EXPL-04 - Support why and why-not questions within available evidence.** A finding's "why" uses its recorded cue and explanation. A model option's explanation uses exact version, category result, exclusions, source date and configuration. "Why not my current choice?" must distinguish excluded by settings, absent matching evidence, unmatched identity and a lower comparable result. Never convert these into the same low-quality judgment. If the record cannot explain a difference, say what is missing. Do not generate persuasive reasons for ranking first or infer consumer availability from a destination link.
+
+**EXPL-05 - Make what-if inspection deliberate and truthful.** A person may change one answer, constraint or selected addition and invoke Build, then inspect the real changed findings/proposal. A comparison-related change requires Review to obtain an updated shortlist. Show actual before/after differences when retained in session; do not predict that an unexecuted edit will remove a finding or improve an answer. Preserve immediate preview conflict validation: that existing behavior is distinct from rerunning a review. This extends existing correction actions; it requires no automatic reviews, simulations, API or extra settings.
+
+**EXPL-06 - Offer optional comparison without privileging acceptance.** Consider a later, closed side-by-side view of the original and current proposal, with changes drawn from the composition record and user edits clearly identified. Preserve the editable preview as the sole proposal editor. Keep Use, Copy, Discard, current-draft copy and Undo/Restore meanings distinct. A user may keep the original or write an alternative; rejection is a legitimate outcome. Do not add mandatory selection steps or automatically apply a seemingly better option.
+
+**EXPL-07 - Keep alternative model inspection optional and evidence-bounded.** If a compact side-by-side model view is later useful, compare the current choice and a user-selected reference option using existing facts: exact identity, task mapping, recorded metric/configuration, exclusions and evidence limits. Leave unknown fields empty or explicitly unknown. Keep the current model valid even when excluded from the shortlist. Do not add a blended rank, invented counterevidence, cost/speed estimate or new preference control. The existing comparison formula, fit policy, ties and source separation remain unchanged.
+
+**EXPL-08 - Refresh explanations with state, preserving recovery semantics.** When a current preview edit resolves a conflict, remove obsolete blocking text and excerpts immediately. Reintroducing a genuine conflict restores the current explanation. Empty preview, missing task and changed source inputs retain their distinct recovery messages and existing safeguards. Optional depth findings remain advisory. Mark the last Review's comparison stale when appropriate rather than presenting Build's newer prompt feedback as newer model evidence. Undo should restore the relevant draft/context/proposal state and its explanation together.
+
+**EXPL-09 - Evaluate calibrated reliance through teach-back.** Use the companion protocol to check whether people can locate the cause of a finding, describe a recorded change and name a remaining limitation. Include both correct findings and negative controls. A successful explanation may appropriately decrease reliance; increased acceptance is not the target. Liao et al. explicitly distinguish appropriate trust from increased trust ([R03](SOURCE_REGISTER.md#r03-liao-2020), PDF p. 6). Kim et al. identify learning/collaboration needs and warn about misleading explanations ([R10](SOURCE_REGISTER.md#r10-kim-2023), PDF pp. 8, 12-13). Do not make teach-back a mandatory product quiz.
+
+**EXPL-10 - Present evidence for alternatives without claiming a proven benefit.** Miller's conceptual Evaluative AI framework proposes human-controlled hypotheses and evidence supporting and refuting options ([R04](SOURCE_REGISTER.md#r04-miller-2023), PDF pp. 6-7); p. 9 acknowledges effort and research limitations. Apply this as a hypothesis: inspect actual trade-offs and let users choose. Do not invent balanced evidence where the reference package has only a benchmark result or an evidence gap. Verify comprehension and preserved intent before describing a new comparison view as an improvement.
+
+## Acceptance matrix
+
+All proposed checks start **Not evaluated**. Code inspection and automated checks cannot establish human comprehension or installed accessibility.
+
+| Requirement | Scenario | Expected behavior/evidence |
+| --- | --- | --- |
+| EXPL-01, 03 | Current hints-only instruction plus current corrected-code request. | Both excerpts support the explanation; a rationale about one's own solution alone creates no false conflict. |
+| EXPL-02 | Several depth findings plus retained answers. | At most three primary cards; additional details reachable; no duplicate editor or mandatory source reading. |
+| EXPL-03, 04 | Unsupported task or unknown exact model. | Unknown/unranked remains distinct from poor measured performance; no invented confidence or access claim. |
+| EXPL-04, 07 | Current exact version is excluded by settings. | Explain the actual filter; keeping the current choice remains available and valid. |
+| EXPL-05 | Change one context answer, Build; then change a model filter. | Actual refinement changes are shown; comparisons retain last-Review provenance until explicit Review. |
+| EXPL-06 | Edit proposal, compare original, then Copy, Use or Discard separately. | Exact edited text is consumed only by the chosen action; original and recovery remain available. |
+| EXPL-08 | Remove/reintroduce a conflict; blank the preview; change source inputs. | Current, state-specific notices replace obsolete explanations; existing guards retain distinct reasons. |
+| EXPL-09, 10 | Reviewer explains a useful warning and rejects an unnecessary one. | Record comprehension and decision quality, not agreement with the wizard or rank one. |
+
+## Verified implementation touchpoints
+
+[explain.js](../../extension/core/explain.js) contains `explainAnalysis`, `explainRevision`, `explainReview` and `explainCandidate`; keep these faithful views of records. [refinement-view.js](../../extension/core/refinement-view.js) owns card planning; [ui/refinement.js](../../extension/ui/refinement.js) renders cards. [preview-state.js](../../extension/core/preview-state.js) explains current availability; [revision-session.js](../../extension/core/revision-session.js) tracks preview validation and source staleness. [compose.js](../../extension/core/compose.js) supplies source/change records. [review.js](../../extension/core/review.js) retains comparison results, exclusions and current-model identity.
+
+[wizard.js](../../extension/wizard.js) connects `renderAnalysis`, `renderRefinementFlow`, `renderRanking`, `renderEvidence`, `generateRevision` and `updateRevisionState`. [wizard.html](../../extension/wizard.html) holds existing disclosures and status regions; [wizard.css](../../extension/wizard.css) is the presentation hook. Relevant future checks already have homes in [explain.test.mjs](../../tests/explain.test.mjs), [preview-state.test.mjs](../../tests/preview-state.test.mjs), [refinement-view.test.mjs](../../tests/refinement-view.test.mjs) and [ui-browser.mjs](../../tests/ui-browser.mjs). These paths identify touchpoints, not executed tests.
+
+## Delivery sequence and limits
+
+**Now:** audit existing text against EXPL-01 through EXPL-04 and EXPL-08; validate current state/provenance wording. Reuse disclosures and run reviewer-owned teach-back from the companion protocol when deliberately scheduled. Preserve local operation, privacy, explicit actions and all existing recovery routes.
+
+**Later:** prototype optional side-by-side inspection only if observed confusion justifies it. Evaluate whether it clarifies changes/trade-offs without increasing burden or harmful acceptance. No phase introduces persistent prompts, automatic reviews, remote explanation generation, new blockers or ranking changes. The documents supply implementation context; they are not application code or proof of benefit.

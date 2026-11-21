@@ -1,0 +1,15 @@
+Reference validation passed: 20 models, 140 suite scores, 54 Arena rows, 167 definitions, 1300 FMTI ratings. Duplicate representations counted once.
+
+test_changed_content_requires_new_snapshot_id (test_reference.ReferenceTests.test_changed_content_requires_new_snapshot_id) ... ok
+test_disclosure_zero_is_real_and_availability_is_unknown (test_reference.ReferenceTests.test_disclosure_zero_is_real_and_availability_is_unknown) ... ok
+test_draft_not_exported_and_approval_requires_submission (test_reference.ReferenceTests.test_draft_not_exported_and_approval_requires_submission) ... ok
+test_duplicate_representations_count_once_and_sources_unchanged (test_reference.ReferenceTests.test_duplicate_representations_count_once_and_sources_unchanged) ... ok
+test_invalid_score_and_duplicate_rejected (test_reference.ReferenceTests.test_invalid_score_and_duplicate_rejected) ... ok
+test_mutation_after_review_invalidates_approval (test_reference.ReferenceTests.test_mutation_after_review_invalidates_approval) ... ok
+test_new_snapshot_id_archives_exact_previous_bytes (test_reference.ReferenceTests.test_new_snapshot_id_archives_exact_previous_bytes) ... ok
+test_simulation_and_missing_artifact_rejected (test_reference.ReferenceTests.test_simulation_and_missing_artifact_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.296s
+
+OK
