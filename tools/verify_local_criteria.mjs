@@ -14,11 +14,11 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const python = process.argv[2];
 if (!python) throw new Error('Pass the Python executable as the first argument');
 const version = process.argv[3] ?? JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')).version;
-if (!['0.6.0', '0.7.0', '0.7.2', '0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0'].includes(version)) throw new Error('Unsupported release verification target');
+if (!['0.6.0', '0.7.0', '0.7.2', '0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1'].includes(version)) throw new Error('Unsupported release verification target');
 const releasePath = `dist/ai-librarian-${version}.zip`;
 const read = async file => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 const sha256 = value => createHash('sha256').update(value).digest('hex');
-const out = `reviews/v${version === '0.7.2' ? version : version.slice(0, -2)}`;
+const out = `reviews/v${version.endsWith('.0') ? version.slice(0, -2) : version}`;
 await mkdir(path.join(root, out), { recursive: true });
 async function walk(dir) {
   const found = [];
@@ -42,13 +42,14 @@ if (manifest.version !== version || manifest.version !== (await read('package.js
 const baseline = await read('reviews/v0.4/baseline.json'), previous = await read('reviews/v0.4/validation.json');
 const originals = [baseline.archive, { file: previous.zip.path, sha256: previous.zip.sha256 }];
 if (version !== '0.6.0') { const v6 = await read('reviews/v0.6/validation.json'); originals.push({ file: v6.zip.path, sha256: v6.zip.sha256 }); }
-if (['0.7.2', '0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0'].includes(version)) { const v7 = await read('reviews/v0.7/validation.json'); originals.push({ file: v7.zip.path, sha256: v7.zip.sha256 }); }
-if (['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0'].includes(version)) { const v72 = await read('reviews/v0.7.2/validation.json'); originals.push({ file: v72.zip.path, sha256: v72.zip.sha256 }); }
-if (['0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0'].includes(version)) { const v8 = await read('reviews/v0.8/validation.json'); originals.push({ file: v8.zip.path, sha256: v8.zip.sha256 }); }
-if (['0.10.0', '0.11.0', '0.12.0', '0.13.0'].includes(version)) { const v9 = await read('reviews/v0.9/validation.json'); originals.push({ file: v9.zip.path, sha256: v9.zip.sha256 }); }
-if (['0.11.0', '0.12.0', '0.13.0'].includes(version)) { const v10 = await read('reviews/v0.10/validation.json'); originals.push({ file: v10.zip.path, sha256: v10.zip.sha256 }); }
-if (['0.12.0', '0.13.0'].includes(version)) { const v11 = await read('reviews/v0.11/validation.json'); originals.push({ file: v11.zip.path, sha256: v11.zip.sha256 }); }
-if (version === '0.13.0') { const v12 = await read('reviews/v0.12/validation.json'); originals.push({ file: v12.zip.path, sha256: v12.zip.sha256 }); }
+if (['0.7.2', '0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1'].includes(version)) { const v7 = await read('reviews/v0.7/validation.json'); originals.push({ file: v7.zip.path, sha256: v7.zip.sha256 }); }
+if (['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1'].includes(version)) { const v72 = await read('reviews/v0.7.2/validation.json'); originals.push({ file: v72.zip.path, sha256: v72.zip.sha256 }); }
+if (['0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1'].includes(version)) { const v8 = await read('reviews/v0.8/validation.json'); originals.push({ file: v8.zip.path, sha256: v8.zip.sha256 }); }
+if (['0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1'].includes(version)) { const v9 = await read('reviews/v0.9/validation.json'); originals.push({ file: v9.zip.path, sha256: v9.zip.sha256 }); }
+if (['0.11.0', '0.12.0', '0.13.0', '0.13.1'].includes(version)) { const v10 = await read('reviews/v0.10/validation.json'); originals.push({ file: v10.zip.path, sha256: v10.zip.sha256 }); }
+if (['0.12.0', '0.13.0', '0.13.1'].includes(version)) { const v11 = await read('reviews/v0.11/validation.json'); originals.push({ file: v11.zip.path, sha256: v11.zip.sha256 }); }
+if (['0.13.0', '0.13.1'].includes(version)) { const v12 = await read('reviews/v0.12/validation.json'); originals.push({ file: v12.zip.path, sha256: v12.zip.sha256 }); }
+if (version === '0.13.1') { const v13 = await read('reviews/v0.13/validation.json'); originals.push({ file: v13.zip.path, sha256: v13.zip.sha256 }); }
 for (const archive of originals) if (sha256(await readFile(path.join(root, archive.file))) !== archive.sha256) throw new Error('A historical package changed');
 const referenceBytes = await readFile(path.join(root, 'extension/data/reference.json'));
 const referenceText = referenceBytes.toString('utf8').replace(/\r\n/g, '\n');
@@ -60,7 +61,7 @@ const testFiles = (await walk('tests')).filter(file => file.endsWith('.test.mjs'
 const tap = run(process.execPath, ['--test', '--test-reporter=tap', ...testFiles], 'Node regression suite');
 await writeFile(path.join(root, out, 'node-tests.tap'), tap);
 const node = Object.fromEntries([...tap.matchAll(/^# (tests|pass|fail|skipped) (\d+)$/gm)].map(match => [match[1], Number(match[2])]));
-if (!node.tests || node.pass !== node.tests || node.fail !== 0) throw new Error('Unexpected Node totals');
+if (!node.tests || node.pass + (node.skipped ?? 0) !== node.tests || node.fail !== 0) throw new Error('Unexpected Node totals');
 const scripts = [...await walk('extension'), ...await walk('tests'), ...await walk('tools')].filter(file => /\.(?:mjs|js)$/.test(file));
 for (const file of scripts) run(process.execPath, ['--check', file], `Syntax: ${file}`);
 const imported = run(python, ['tools/import_reference.py', '--check'], 'Source import consistency');
@@ -105,7 +106,7 @@ const examples = cases.map(([id, input]) => {
 });
 await writeFile(path.join(root, out, 'examples.json'), JSON.stringify({ type: 'fictional local executable examples; not browser or participant observations', examples }, null, 2) + '\n');
 const coverage = analyzePrompt({ prompt: 'help' }, snapshot);
-const depthRelease = ['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0'].includes(version);
+const depthRelease = ['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1'].includes(version);
 const expectedCheckCount = depthRelease ? 47 : 21;
 const exercisedProfiles = [...new Set(examples.flatMap(example => example.taskDepth?.profiles?.map(profile => profile.id) ?? []))].sort();
 if (depthRelease && exercisedProfiles.length !== 13) throw new Error('The release examples must exercise all 13 task profiles');

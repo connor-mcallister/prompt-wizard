@@ -6,7 +6,7 @@
 
 Spot missing details, untangle conflicting instructions, and shape a prompt you can review, edit and copy. The wizard guides you through one point at a time. You decide what stays.
 
-**Chrome extension** · **Works offline** · **No API key needed** · **Class prototype v0.13.0**
+**Chrome extension** · **Works offline** · **No API key needed** · **Class prototype v0.13.1**
 
 [Get started](#get-started) · [Try the demo](#try-the-demo) · [Review with your group](#review-with-your-group)
 
@@ -16,13 +16,13 @@ Spot missing details, untangle conflicting instructions, and shape a prompt you 
 
 ## Get started
 
-All you need is Chrome and the project folder.
+All you need is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.13.1.zip) includes the extension, optional model installers and a short INSTALL.txt guide.
 
 1. **Download the project.** Extract it first if you received a ZIP.
 2. **Open Chrome's extensions page:** `chrome://extensions`.
 3. Turn on **Developer mode**, choose **Load unpacked**, and select the project's **`extension` folder**—the one containing `manifest.json`.
 4. Open **AI Librarian · Prompt Wizard** from Chrome's extensions menu. Pin it for easy access.
-5. Check that the sidebar shows **PROTOTYPE 0.13.0**.
+5. Check that the sidebar shows **PROTOTYPE 0.13.1**.
 
 No coding setup or API account is required. For an extension-only ZIP from `dist/`, select its extracted folder containing `manifest.json` instead.
 
@@ -30,7 +30,11 @@ No coding setup or API account is required. For an extension-only ZIP from `dist
 
 ### Optional local models
 
-The ordinary review works immediately. Two optional models add a task-category suggestion and a separate **Suggest better wording** proposal. They need a one-time download; after installation they run locally. You choose whether to run them and whether to accept a suggestion. No API key is needed. Follow the [model setup guide](docs/LOCAL_CLASSIFIER_SETUP.md). Real writing-model quality is still unverified; always read its proposal.
+The ordinary review works immediately. Two optional models add a task-category suggestion and a separate **Suggest better wording** proposal. After a one-time download, they run locally.
+
+**On Windows:** extract the whole project ZIP first, then double-click **Install model (Windows).cmd** in the project folder to download the small task model (about 23 MB). No Node, Python or administrator setup is needed. Reload the extension at `chrome://extensions`, open a fresh wizard tab and tick **Also suggest the task with the local model** before reviewing.
+
+For the optional writing feature, use **Install writing model (Windows).cmd** instead (about 0.5 GB). These helpers download model files; load the Chrome extension using **Get started** above if it is not installed yet. You choose whether to run a model and accept its suggestion. Follow the [model setup guide](docs/LOCAL_CLASSIFIER_SETUP.md) for Mac instructions and more detail. Real writing-model quality is still unverified; always read its proposal.
 
 ## Try the demo
 
@@ -101,6 +105,6 @@ Local wording rules and model suggestions can miss or misread a request; a quiet
 Looking for more detail?
 
 - [Technical guide](docs/TECHNICAL_GUIDE.md) — development, capture, preferences and evidence.
-- [Release notes](docs/REVISION_0.13.0.md) — current changes and manual checks.
+- [Release notes](docs/REVISION_0.13.1.md) — current changes and manual checks.
 - [Build status](docs/BUILD_STATUS.md) — what has been checked and what remains unverified.
 - [BERT and API plan](docs/CLASSIFIER_AND_API_PLAN.md) — the proposed next stage.

@@ -1,6 +1,6 @@
 # Optional local task classifier (BERT-family) · setup and limits
 
-Status: **optional local integrations; real-model behavior has not been revalidated for v0.13.** Aishwarya's supplied notes report a Chrome classifier trial on November 24, 2026, including a suggestion for "my python script crashes with a keyerror" and a 40-request evaluation. The historical results below use different thresholds from the current code. The test requests and example wordings were written by the same author, so those results are provisional. Current automated checks use simulated embeddings and writing outputs; they do not establish model accuracy or speed.
+Status: **optional local integrations; real-model behavior has not been revalidated for v0.13.1.** Aishwarya's supplied notes report a Chrome classifier trial on November 24, 2026, including a suggestion for "my python script crashes with a keyerror" and a 40-request evaluation. The historical results below use different thresholds from the current code. The test requests and example wordings were written by the same author, so those results are provisional. Current automated checks use simulated embeddings and writing outputs; they do not establish model accuracy or speed.
 
 ## What it does
 
@@ -14,12 +14,23 @@ After the person presses **Review** (and only if they ticked **Also suggest the 
 
 ## One-time setup
 
-The runtime (Transformers.js + ONNX Runtime WebAssembly) is already bundled in `extension/vendor/`. Only the model files (about 23 MB) must be downloaded once, because they are not stored in the repository:
+The runtime (Transformers.js + ONNX Runtime WebAssembly) is bundled in `extension/vendor/`. The small task model needs a one-time download of about 23 MB; it is not stored in the repository.
 
-- **Mac, easiest:** double-click `Install model (Mac).command` in the project folder (if macOS blocks it, right-click → Open). It uses the built-in `curl`; no Node needed.
+### Windows
+
+1. **Extract the whole project ZIP** if needed. Keep the installer files, `tools` and `extension` folders together.
+2. Double-click **Install model (Windows).cmd** in the project folder. It uses Windows PowerShell and `curl`; no Node, Python or administrator setup is needed. Internet is needed for this download.
+3. Open `chrome://extensions`. If the extension is already loaded from this project, click **Reload**. Otherwise turn on **Developer mode**, choose **Load unpacked** and select this project's **`extension` folder** containing `manifest.json`.
+4. Open a fresh wizard tab, tick **Also suggest the task with the local model**, and press **Review**.
+
+The helper installs model files into this project; Chrome's **Load unpacked** step installs the extension. The optional writing model has its own **Install writing model (Windows).cmd** helper and a larger download (about 0.5 GB). You can start with only the small task model.
+
+### Mac or Node
+
+- **Mac:** double-click `Install model (Mac).command` in the project folder (if macOS blocks it, right-click → Open). It uses the built-in `curl`; no Node needed.
 - **Any OS with Node 20+:** `npm run setup:model`.
 
-Both place the files in `extension/models/all-MiniLM-L6-v2/` (git-ignored). Then in `chrome://extensions` click **Reload** on the extension, open a fresh wizard tab, tick the checkbox and press Review.
+All routes place the task-model files in `extension/models/all-MiniLM-L6-v2/` (git-ignored). Reload the extension, open a fresh wizard tab, tick the checkbox and press Review.
 
 ## Manifest change
 
@@ -56,10 +67,10 @@ Forty requests is a smoke test, not proof. Add more requests, written by other p
 ## Optional: "Suggest better wording" (local writing model)
 
 - Model: Qwen2.5-0.5B-Instruct, 8-bit ONNX (about 0.5 GB), run offline with WebAssembly. Verify the model license before redistributing it.
-- Install: `bash "Install writing model (Mac).command"` or `npm run setup:model -- --writing`, then reload the extension.
+- Install on Windows: double-click **Install writing model (Windows).cmd** in the extracted project folder. No Node or Python is needed. On Mac, use `bash "Install writing model (Mac).command"`; with Node 20+, use `npm run setup:model -- --writing`. Reload the extension and open a fresh wizard tab afterward.
 - Use: Review, build the preview, open "Suggest better wording", click the button. Expect 15-60 seconds on a laptop CPU.
 - Checks: output is a proposal only. The validator compares fenced code, quoted text, number occurrences and supported numeric limits/ranges, and checks the recognized help boundary. It is not a general proof that meaning is preserved. Copy and Apply require the current source preview. Always read the suggestion before using it.
 - Input limit: previews longer than 2,400 characters are refused before the writing model is loaded. Nothing is silently truncated; shorten the preview or edit it manually.
 - Status: logic and UI are covered by mock-generator tests. Generation with the real model has NOT been verified yet; a 0.5B model may still word things badly.
 
-Model downloads use the upstream repository's current `main` revision and are not checksum-pinned. An interrupted download may need to be removed and installed again. Reproducible, verified model downloads remain a follow-up; no model download was performed for this revision.
+The Windows installers use fixed upstream revisions and check the ONNX weight files against published SHA256 values. They stage downloads before replacing files and recheck existing files against a local receipt. Source details: [MiniLM weights](https://huggingface.co/Xenova/all-MiniLM-L6-v2/blob/main/onnx/model_quantized.onnx), [Qwen weights](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/blob/516c8d04add8a80c5228f32102b57953b8d421a9/onnx/model_quantized.onnx). The older Mac and Node helpers still use upstream `main` URLs and nonempty-file checks; interrupted downloads there may need removal and reinstallation. No live model download was performed for this revision.

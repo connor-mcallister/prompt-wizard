@@ -1,0 +1,113 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { deflateRawSync } from 'node:zlib';
+
+// A minimal Windows distribution: extension + model installers + readable steps.
+// Model weights and the rest of the working project are deliberately not copied.
+const base = fileURLToPath(new URL('../', import.meta.url));
+const extension = path.join(base, 'extension');
+const { version } = JSON.parse(await fs.readFile(path.join(base, 'package.json'), 'utf8'));
+if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('A numeric semantic package version is required');
+const manifest = JSON.parse(await fs.readFile(path.join(extension, 'manifest.json'), 'utf8'));
+if (manifest.version !== version) throw new Error('Package and extension versions must match');
+
+const installerFiles = [
+  'Install model (Windows).cmd',
+  'Install writing model (Windows).cmd',
+  'tools/install_models_windows.ps1',
+];
+const runtimeFiles = [
+  'extension/vendor/transformers.min.js',
+  'extension/vendor/ort-wasm-simd-threaded.asyncify.mjs',
+  'extension/vendor/ort-wasm-simd-threaded.asyncify.wasm',
+];
+for (const name of [...installerFiles, ...runtimeFiles, 'extension/data/reference.json']) {
+  let stat;
+  try { stat = await fs.lstat(path.join(base, name)); } catch {}
+  if (!stat?.isFile() || stat.isSymbolicLink() || !stat.size) throw new Error(`Required Windows bundle file is missing or empty: ${name}`);
+}
+
+const excludedNames = new Set([
+  '.git', '.svn', 'node_modules', 'output', '__pycache__', '.cache', '.pytest_cache',
+  '__macosx', '.ds_store', 'thumbs.db', '.npmrc', '.netrc', '.pypirc', '.ssh', '.aws',
+  'credentials', 'credentials.json', 'secrets.json',
+]);
+function exclude(name, atExtensionRoot) {
+  const lower = name.toLowerCase();
+  return (atExtensionRoot && lower === 'models') || excludedNames.has(lower)
+    || lower.startsWith('._') || lower.startsWith('~$') || lower === '.env' || lower.startsWith('.env.')
+    || /\.(?:pyc|pem|key|p12|pfx)$/.test(lower);
+}
+
+const entries = [];
+async function collect(dir, relative = 'extension') {
+  for (const item of await fs.readdir(dir, { withFileTypes: true })) {
+    if (exclude(item.name, dir === extension) || item.isSymbolicLink()) continue;
+    const full = path.join(dir, item.name), name = `${relative}/${item.name}`;
+    if (item.isDirectory()) await collect(full, name);
+    else if (item.isFile()) entries.push({ name, body: await fs.readFile(full) });
+  }
+}
+await collect(extension);
+const includedExtensionFiles = new Set(entries.map(entry => entry.name));
+for (const name of [...runtimeFiles, 'extension/data/reference.json', 'extension/manifest.json']) {
+  if (!includedExtensionFiles.has(name)) throw new Error(`Required Windows bundle file was excluded or linked: ${name}`);
+}
+for (const name of installerFiles) entries.push({ name, body: await fs.readFile(path.join(base, name)) });
+entries.push({ name: 'INSTALL.txt', body: Buffer.from(`PROMPT WIZARD ${version} - WINDOWS\r\n\r\n`
+  + 'Extract this entire ZIP into a folder you will keep. Do not run the installers inside the ZIP.\r\n\r\n'
+  + 'START USING THE EXTENSION\r\n'
+  + '1. Open Chrome and enter chrome://extensions in its address bar.\r\n'
+  + '2. Turn on Developer mode. Choose Load unpacked.\r\n'
+  + '3. Select the extension folder inside this extracted download.\r\n'
+  + `4. Open AI Librarian / Prompt Wizard and check PROTOTYPE ${version}.\r\n`
+  + 'The ordinary review works without installing any models. Keep the extracted folder: Chrome reads its files.\r\n\r\n'
+  + 'OPTIONAL LOCAL MODELS\r\n'
+  + 'For task suggestions, double-click Install model (Windows).cmd (about 23 MB).\r\n'
+  + 'For Suggest better wording, double-click Install writing model (Windows).cmd (about 0.5 GB).\r\n'
+  + 'Internet is needed for these downloads. Afterward the optional models run locally.\r\n'
+  + 'These helpers use Windows PowerShell and curl.exe; no Node, Python, API key or administrator installation is needed.\r\n'
+  + 'When installation finishes, return to chrome://extensions, click Reload on Prompt Wizard, and open a fresh wizard tab.\r\n'
+  + 'Enable Also suggest the task with the local model before Review for classification.\r\n'
+  + 'For writing, build a current valid preview first, then open Suggest better wording.\r\n\r\n'
+  + 'The model helpers download model files; Chrome extension installation remains the manual Load unpacked step above.\r\n'
+  + 'Read model suggestions before using them. Real model quality and speed are still being evaluated.\r\n') });
+entries.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (const b of buf) { c ^= b; for (let bit = 0; bit < 8; bit++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1)); }
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+// Fixed timestamps and ordered names make the archive repeatable for the same inputs.
+const blocks = [], directoryEntries = [];
+let offset = 0;
+for (const { name: entryName, body } of entries) {
+  const name = Buffer.from(entryName), compressed = deflateRawSync(body), crc = crc32(body);
+  const local = Buffer.alloc(30);
+  local.writeUInt32LE(0x04034b50); local.writeUInt16LE(20, 4); local.writeUInt16LE(0x0800, 6); local.writeUInt16LE(8, 8);
+  local.writeUInt16LE(0x21, 12); local.writeUInt32LE(crc, 14); local.writeUInt32LE(compressed.length, 18);
+  local.writeUInt32LE(body.length, 22); local.writeUInt16LE(name.length, 26);
+  blocks.push(local, name, compressed);
+  const central = Buffer.alloc(46);
+  central.writeUInt32LE(0x02014b50); central.writeUInt16LE(20, 4); central.writeUInt16LE(20, 6);
+  central.writeUInt16LE(0x0800, 8); central.writeUInt16LE(8, 10); central.writeUInt16LE(0x21, 14);
+  central.writeUInt32LE(crc, 16); central.writeUInt32LE(compressed.length, 20); central.writeUInt32LE(body.length, 24);
+  central.writeUInt16LE(name.length, 28); central.writeUInt32LE(offset, 42);
+  directoryEntries.push(central, name); offset += local.length + name.length + compressed.length;
+}
+const directory = Buffer.concat(directoryEntries), end = Buffer.alloc(22);
+end.writeUInt32LE(0x06054b50); end.writeUInt16LE(entries.length, 8); end.writeUInt16LE(entries.length, 10);
+end.writeUInt32LE(directory.length, 12); end.writeUInt32LE(offset, 16);
+const archiveName = `prompt-wizard-windows-${version}.zip`;
+const dist = path.join(base, 'dist'), temporary = path.join(dist, `.${archiveName}.${process.pid}.tmp`);
+await fs.mkdir(dist, { recursive: true });
+try {
+  await fs.writeFile(temporary, Buffer.concat([...blocks, directory, end]), { flag: 'wx' });
+  await fs.rename(temporary, path.join(dist, archiveName));
+} finally {
+  await fs.unlink(temporary).catch(error => { if (error.code !== 'ENOENT') throw error; });
+}
+process.stdout.write(`Packaged ${entries.length} files in dist/${archiveName}; optional models are installed separately.\n`);
