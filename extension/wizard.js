@@ -19,6 +19,10 @@ import { applyGuidanceLevel, normalizeGuidanceLevel } from './ui/experience.js';
 import { EXAMPLE_GROUPS } from './core/examples.js';
 import { proposeConflictEdit } from './core/conflict-guidance.js';
 import { composePrompt } from './core/compose.js';
+import { createTaskClassifier, planSuggestion } from './core/classifier.js';
+import { loadLocalEmbedder } from './core/embedder.js';
+import { loadLocalGenerator } from './core/generator.js';
+import { requestRewrite } from './core/rewriter.js';
 
 const $ = id => document.getElementById(id);
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -597,8 +601,40 @@ function setVisible(visible) {
   if (!visible) { $('draft-panel').open = true; setStep('draft'); }
   refreshJourney();
 }
+/** Optional local-model task suggestion. Runs only after a deliberate Review and never changes the review itself. */
+const taskLabels = Object.fromEntries(TASKS.map(task => [task.id, task.label]));
+let taskClassifier = null, suggestedTask = null;
+function classifierStatus(text) { $('classifier-status').textContent = text; $('classifier-note').textContent = text ? text : ''; $('classifier-note').hidden = !text; }
+function hideTaskSuggestion() { suggestedTask = null; $('task-suggestion').hidden = true; $('task-suggestion-text').textContent = ''; }
+async function suggestTaskWithModel(token, prompt, interpretation) {
+  if (!$('use-local-model').checked) { classifierStatus(''); return; }
+  classifierStatus('Loading the local model…');
+  const loaded = await loadLocalEmbedder();
+  if (token !== generation) return;
+  if (!loaded.ok) { classifierStatus(loaded.detail ? `${loaded.message} Detail: ${loaded.detail}` : loaded.message); return; }
+  try {
+    taskClassifier ??= createTaskClassifier({ embed: loaded.embed });
+    const classification = await taskClassifier.classify(prompt);
+    if (token !== generation) return;
+    const plan = planSuggestion(interpretation, classification, taskLabels);
+    if (!plan.show) {
+      classifierStatus(classification.status === 'abstain' ? 'The local model was not sure, so it made no suggestion.' : plan.reason === 'agrees_with_rules' ? 'The local model agrees with the current reading.' : '');
+      return;
+    }
+    suggestedTask = { id: plan.taskId, label: plan.label };
+    $('task-suggestion-text').textContent = plan.rulesFoundNoCue
+      ? `The wording rules found no clear task. The local model suggests “${plan.label}”. This is only a suggestion; you decide.`
+      : `The wording rules read this as “${plan.rulesLabel}”. The local model suggests “${plan.label}” instead. This is only a suggestion; you decide.`;
+    $('task-suggestion').hidden = false; classifierStatus('');
+  } catch { if (token === generation) classifierStatus('The local model could not finish. Rules-only review is unchanged.'); }
+}
+$('use-suggested-task').addEventListener('click', () => {
+  if (!suggestedTask) return;
+  taskCorrection = { id: suggestedTask.id, description: suggestedTask.label }; hideTaskSuggestion(); runReview();
+});
+$('dismiss-suggested-task').addEventListener('click', () => { hideTaskSuggestion(); status('Kept the current task reading.'); });
 async function runReview() {
-  tools.close(false);
+  tools.close(false); hideTaskSuggestion(); classifierStatus('');
   const prompt = $('prompt').value;
   const requestedAnalysisInput = analysisInput();
   const requestedComparison = comparisonSignature(comparisonInputs());
@@ -622,6 +658,7 @@ async function runReview() {
     showPoint(null);
     $('draft-panel').open = false; $('refinement-workspace').hidden = false;
     status('Review ready. Work through one point at a time, or build a preview when ready.');
+    void suggestTaskWithModel(token, prompt, next.interpretation);
     goTo('review-area', 'review-heading');
   } catch (error) { status(`Review could not finish: ${error.message}. Your draft is intact.`, true); }
   finally { $('review').disabled = !snapshot || !$('prompt').value.trim(); }
@@ -806,7 +843,7 @@ function resetSession(announce = true) {
   returnExampleFocus = false; returnProblemFocus = false;
   if ($('examples-dialog').open) $('examples-dialog').close();
   clearProblem();
-  generation++; result = null; original = null; history = []; revision = 0; capturedContext = null; taskCorrection = null;
+  clearRewrite(); hideTaskSuggestion(); generation++; result = null; original = null; history = []; revision = 0; capturedContext = null; taskCorrection = null;
   revisionSession.reset();
   promptBuilderState = sanitizePromptBuilder();
   $('technical-details').open = false; $('technical-record').textContent = ''; $('review-overview').replaceChildren(); $('revision-availability').textContent = '';
@@ -848,6 +885,48 @@ $('problem-dialog').addEventListener('close', () => { if (returnProblemFocus && 
 $('open-prompt-builder').addEventListener('click', () => openTools('details', $('open-prompt-builder')));
 $('go-to-help-choice').addEventListener('click', () => { const card = refinementCards.find(item => item.question?.id === 'help-boundary' || item.finding?.id === 'help-boundary-conflict'); if (guidanceLevel === 'beginner' && card) { showProblem(card, 'draft', true); return; } if (card) showPoint(card.id); goTo('review-area', 'help-level'); });
 $('back-to-answers').addEventListener('click', () => { $('refinement-workspace').hidden = false; goTo('review-area', 'review-heading'); showPoint(currentPointId, true); });
+
+// ---- Optional local "Suggest better wording" (proposal only; nothing applies without a click) ----
+let rewriteController = null, rewriteSource = '';
+function rewriteStatus(text) { $('rewrite-status').textContent = text; }
+function clearRewrite() {
+  rewriteController?.abort(); rewriteController = null; rewriteSource = '';
+  $('rewrite-result').hidden = true; $('rewrite-proposal').value = ''; $('rewrite-warnings').replaceChildren();
+  $('cancel-rewording').hidden = true; $('suggest-rewording').disabled = false; rewriteStatus('');
+}
+$('suggest-rewording').addEventListener('click', async () => {
+  if (!revisionSession.canUse(compositionInput())) { rewriteStatus('Build a valid, current preview first, then ask for better wording.'); return; }
+  const source = $('revised-prompt').value;
+  if (!source.trim()) { rewriteStatus('The preview is empty.'); return; }
+  clearRewrite(); rewriteSource = source;
+  const controller = rewriteController = new AbortController();
+  $('suggest-rewording').disabled = true; $('cancel-rewording').hidden = false;
+  rewriteStatus('Loading the local writing model… the first time can take a minute.');
+  const loaded = await loadLocalGenerator();
+  if (controller.signal.aborted) return;
+  if (!loaded.ok) { rewriteStatus(loaded.detail ? `${loaded.message} Detail: ${loaded.detail}` : loaded.message); $('cancel-rewording').hidden = true; $('suggest-rewording').disabled = false; return; }
+  rewriteStatus('Writing… this can take 15–60 seconds. Your draft is not changed.');
+  const outcome = await requestRewrite({ generate: loaded.generate, text: source, taskLabel: taskCorrection?.description ?? result?.interpretation?.label, signal: controller.signal });
+  if (controller !== rewriteController) return;
+  $('cancel-rewording').hidden = true; $('suggest-rewording').disabled = false; rewriteController = null;
+  rewriteStatus(outcome.status === 'proposal' ? 'Here is a suggestion. Read it, then choose what to do.' : outcome.message);
+  if (outcome.status !== 'proposal') return;
+  $('rewrite-proposal').value = outcome.text;
+  $('rewrite-warnings').replaceChildren(...outcome.warnings.map(w => { const li = document.createElement('li'); li.textContent = w; return li; }));
+  $('rewrite-result').hidden = false;
+});
+$('cancel-rewording').addEventListener('click', () => { rewriteController?.abort(); rewriteController = null; $('cancel-rewording').hidden = true; $('suggest-rewording').disabled = false; rewriteStatus('Stopped. Nothing was changed.'); });
+$('use-rewrite').addEventListener('click', () => {
+  if ($('revised-prompt').value !== rewriteSource || !revisionSession.canUse(compositionInput())) { rewriteStatus('The preview changed since this suggestion was made, so it was not applied. Ask again.'); return; }
+  $('revised-prompt').value = $('rewrite-proposal').value;
+  $('revised-prompt').dispatchEvent(new Event('input', { bubbles: true }));
+  clearRewrite(); rewriteStatus('Put in the preview. You can still edit it, and nothing has been submitted.');
+});
+$('copy-rewrite').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('rewrite-proposal').value); rewriteStatus('Copied the suggestion. Your preview is unchanged.'); }
+  catch { $('rewrite-proposal').select(); rewriteStatus('Clipboard access was unavailable. The text is selected; use Ctrl+C.'); }
+});
+$('dismiss-rewrite').addEventListener('click', clearRewrite);
 $('revised-prompt').addEventListener('input', () => {
   const candidate = revisionSession.editCandidate($('revised-prompt').value);
   $('revision-record').replaceChildren(renderSection(explainRevision(candidate, candidate.text)));

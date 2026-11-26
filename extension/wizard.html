@@ -34,6 +34,7 @@
           <div class="input-meta"><span id="char-count">0 characters</span><span>Only this draft is reviewed</span></div>
           
           <div class="action-row"><button id="review" class="primary" disabled>Review my prompt <span aria-hidden="true">→</span></button><button id="example" class="text-button">Try an example</button></div>
+          <p class="helper small"><label><input type="checkbox" id="use-local-model"> Also suggest the task with the local model <span class="tag">Optional · offline</span></label><br>Runs on this computer after you press Review. Nothing is sent anywhere. <span id="classifier-status"></span></p>
           
         </section>
         
@@ -44,6 +45,8 @@
         <div id="refinement-workspace" class="refinement-workspace">
         <section id="prompt-analysis" aria-label="Issues and clarifications">
           <p id="analysis-summary" class="helper" role="status" aria-live="polite"></p>
+          <p id="classifier-note" class="helper small" role="status" hidden></p>
+          <div id="task-suggestion" class="notice" role="status" hidden><p id="task-suggestion-text"></p><div class="action-row"><button id="use-suggested-task" class="secondary" type="button">Use this task</button><button id="dismiss-suggested-task" class="quiet" type="button">Keep the current reading</button></div></div>
           <div id="analysis-stale" class="notice warning" hidden>Your details changed. Build your revised prompt to check them again.</div>
           <div id="guided-progress"><p id="point-counter" class="point-counter" role="status" aria-live="polite"></p></div>
           <div id="refinement-cards"></div>
@@ -63,6 +66,16 @@
           <div id="revision-clarification" class="notice warning" hidden></div>
           <label for="revised-prompt">Full revised prompt</label><textarea id="revised-prompt" autocomplete="off" spellcheck="true"></textarea>
           <p id="revision-availability" class="helper" role="status" aria-live="polite"></p><div class="action-row"><button id="use-revision" class="primary" aria-describedby="revision-availability">Use this revision</button><button id="copy-revision" class="secondary" aria-describedby="revision-availability">Copy revision</button><button id="discard-revision" class="quiet">Discard proposal</button></div>
+          <details id="rewrite-panel"><summary>Suggest better wording (optional, runs on this computer)</summary>
+            <p class="helper">A small offline writing model reads the preview above and proposes clearer wording. It can make mistakes, so you decide. Nothing is sent anywhere.</p>
+            <div class="action-row"><button id="suggest-rewording" class="secondary" type="button">Suggest better wording</button><button id="cancel-rewording" class="quiet" type="button" hidden>Stop</button></div>
+            <p id="rewrite-status" class="helper" role="status" aria-live="polite"></p>
+            <div id="rewrite-result" hidden>
+              <label for="rewrite-proposal">Suggested wording</label><textarea id="rewrite-proposal" readonly></textarea>
+              <ul id="rewrite-warnings" class="helper"></ul>
+              <div class="action-row"><button id="use-rewrite" class="primary" type="button">Put this in the preview</button><button id="copy-rewrite" class="secondary" type="button">Copy</button><button id="dismiss-rewrite" class="quiet" type="button">Dismiss</button></div>
+            </div>
+          </details>
           <details><summary>What changed, and why?</summary><div id="revision-notes" class="helper"></div><div id="revision-record"></div><p class="helper small">Use replaces the draft and supports Undo. Copy uses this exact preview. Neither submits a prompt.</p></details>
         </section>
         <div class="action-row draft-alternatives"><button id="copy" class="quiet">Copy current draft instead</button><button id="keep-original" class="quiet">Keep original wording</button></div>

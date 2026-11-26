@@ -7,7 +7,11 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "preview": "node tools/preview.mjs",
-    "package": "node tools/package.mjs"
+    "package": "node tools/package.mjs",
+    "setup:model": "node tools/setup_model.mjs",
+    "evaluate:classifier": "node tools/evaluate_classifier.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

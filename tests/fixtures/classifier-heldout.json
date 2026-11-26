@@ -1,0 +1,165 @@
+{
+ "note": "Fictional held-out requests, written separately from core/task-examples.js. 'general' means the classifier should abstain. Add more cases before trusting any threshold.",
+ "items": [
+  {
+   "expected": "debugging",
+   "prompt": "my python script keeps throwing a keyerror when i read the config, cant figure out why"
+  },
+  {
+   "expected": "debugging",
+   "prompt": "The unit test for parseDate fails on leap years, find the defect"
+  },
+  {
+   "expected": "debugging",
+   "prompt": "app crashes on startup after I updated the library"
+  },
+  {
+   "expected": "coding",
+   "prompt": "can you make me a little program that converts celsius to fahrenheit"
+  },
+  {
+   "expected": "coding",
+   "prompt": "I need a SQL query that lists customers who ordered twice in March"
+  },
+  {
+   "expected": "coding",
+   "prompt": "Add dark mode toggle to my React navbar"
+  },
+  {
+   "expected": "explain_code",
+   "prompt": "what is this regex doing? /^\\d{3}-\\d{4}$/"
+  },
+  {
+   "expected": "explain_code",
+   "prompt": "Help me understand how recursion works in this snippet, don't change it"
+  },
+  {
+   "expected": "writing",
+   "prompt": "write a thank you note to my landlord for fixing the heater"
+  },
+  {
+   "expected": "writing",
+   "prompt": "make this paragraph sound less robotic"
+  },
+  {
+   "expected": "writing",
+   "prompt": "I need a short bio for my portfolio site"
+  },
+  {
+   "expected": "summarization",
+   "prompt": "tl;dr this long email thread for me"
+  },
+  {
+   "expected": "summarization",
+   "prompt": "Give me the key takeaways from this research paper"
+  },
+  {
+   "expected": "reasoning",
+   "prompt": "if a train leaves at 3pm going 60mph and another leaves at 4pm going 80mph when do they meet"
+  },
+  {
+   "expected": "reasoning",
+   "prompt": "Is this argument logically valid? All birds fly, penguins are birds, so penguins fly"
+  },
+  {
+   "expected": "data_analysis",
+   "prompt": "here is my sales spreadsheet, which month did we do best and why"
+  },
+  {
+   "expected": "data_analysis",
+   "prompt": "plot the relationship between age and income in this survey data"
+  },
+  {
+   "expected": "research",
+   "prompt": "What does the evidence say about intermittent fasting and cholesterol"
+  },
+  {
+   "expected": "research",
+   "prompt": "find me credible sources on the causes of the 2008 financial crisis"
+  },
+  {
+   "expected": "design",
+   "prompt": "I want a modern homepage layout for my photography business"
+  },
+  {
+   "expected": "design",
+   "prompt": "sketch the user flow and screens for a food delivery app"
+  },
+  {
+   "expected": "browser",
+   "prompt": "go to my university portal and register me for the open section of CS 101"
+  },
+  {
+   "expected": "browser",
+   "prompt": "fill in this job application form on the company website using my resume"
+  },
+  {
+   "expected": "agentic",
+   "prompt": "research competitors, build a comparison table, write the summary and email it to my team"
+  },
+  {
+   "expected": "agentic",
+   "prompt": "manage the whole onboarding project for me from kickoff to final report"
+  },
+  {
+   "expected": "prompt_drafting",
+   "prompt": "write me a prompt that makes ChatGPT act like a patient math tutor"
+  },
+  {
+   "expected": "prompt_drafting",
+   "prompt": "I want a better way to ask an AI to debug my Python code, can you rewrite my prompt"
+  },
+  {
+   "expected": "prompt_drafting",
+   "prompt": "improve this prompt: tell me about dogs"
+  },
+  {
+   "expected": "general",
+   "prompt": "hi"
+  },
+  {
+   "expected": "general",
+   "prompt": "what do you think about this"
+  },
+  {
+   "expected": "general",
+   "prompt": "can you help me with something"
+  },
+  {
+   "expected": "general",
+   "prompt": "I have a question"
+  },
+  {
+   "expected": "general",
+   "prompt": "Tell me something interesting"
+  },
+  {
+   "expected": "general",
+   "prompt": "Plan a birthday party for my sister"
+  },
+  {
+   "expected": "general",
+   "prompt": "What should I cook for dinner tonight"
+  },
+  {
+   "expected": "general",
+   "prompt": "Translate this sentence into Spanish"
+  },
+  {
+   "expected": "writing",
+   "prompt": "Help with my essay"
+  },
+  {
+   "expected": "coding",
+   "prompt": "code for a calculator"
+  },
+  {
+   "expected": "summarization",
+   "prompt": "Shorten this"
+  },
+  {
+   "expected": "debugging",
+   "prompt": "it doesn't work"
+  }
+ ]
+}

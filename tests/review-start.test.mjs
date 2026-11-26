@@ -56,6 +56,7 @@ function controller(prompt, previousPrompt = null, initialPointId = null) {
     renderRanking() {}, renderEvidence() {}, setVisible() {}, refreshComparisonState() {},
     updateRevisionState() {}, refreshTechnicalData() {}, showCandidate() {}, rememberWizardChange() {},
     captureWorkspace: () => ({ revision: context.revisionSession.capture(), currentPointId: context.currentPointId }),
+    clearRewrite() {}, hideTaskSuggestion() {}, suggestTaskWithModel() {}, classifierStatus() {}, // optional local-model boundary, off in these workflow checks
     status: message => statuses.push(message), goTo() {},
     showPoint(id) {
       const state = guidedCardState(context.refinementCards, id);

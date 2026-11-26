@@ -8,6 +8,6 @@
   "action": { "default_title": "Open AI Librarian" },
   "background": { "service_worker": "background.js", "type": "module" },
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self'"
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self'"
   }
 }
