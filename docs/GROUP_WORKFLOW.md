@@ -4,6 +4,16 @@ Each person keeps a copy on their own computer. GitHub stores the shared version
 
 [Run the extension](../README.md#get-started) · [First upload](#owner-first-upload-only) · [Make a change](#make-a-change) · [Receive updates](#receive-updates)
 
+## Working Draft on this computer
+
+The development folder **Working Draft** is connected to the existing repository on the separate **working-draft** branch. The original GitHub clone remains on **main**. These are two working folders with shared Git history, not two online repositories. **First Draft** and **Aishwarya Edit** are preserved source copies.
+
+In GitHub Desktop, select `prompt-wizard`, then use the **Worktree** dropdown to select Working Draft. If the dropdown has not appeared, focus the Desktop window again. Check that the branch says **working-draft** before sharing changes. GitHub documents [switching between connected working folders](https://docs.github.com/en/desktop/making-changes-in-a-branch/managing-worktrees-in-github-desktop).
+
+The branch stays local until you choose **Publish branch**. Publishing sends its saved commits to the existing repository; a pull request can then propose them into main. Ordinary main-branch instructions below apply to the original clone or teammates' own clones. Avoid switching the same branch into two folders simultaneously.
+
+Use [Save a dated draft](SAVING_DRAFTS.md) for extra manual copies. It removes the Git link from the saved copy, while Working Draft retains the connection for future edits.
+
 ## Set up once
 
 1. Install [GitHub Desktop](https://desktop.github.com/) and sign in with your own GitHub account.

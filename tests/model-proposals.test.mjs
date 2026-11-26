@@ -1,0 +1,232 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+import { RevisionSession } from '../extension/core/revision-session.js';
+import { explainPreviewState } from '../extension/core/preview-state.js';
+import { planSuggestion } from '../extension/core/classifier.js';
+
+const source = await readFile(new URL('../extension/wizard.js', import.meta.url), 'utf8');
+
+// Run the actual controller functions and event handlers. The model and DOM are
+// controlled boundaries; preview validity and input freshness use the real session.
+function functionSource(name) {
+  const match = source.match(new RegExp(`^(?:async )?function ${name}\\([^\\n]*}\\r?$`, 'm'))
+    ?? source.match(new RegExp(`^(?:async )?function ${name}\\([^]*?^}`, 'm'));
+  assert.ok(match, `Missing controller function: ${name}`);
+  return match[0];
+}
+function listenerSource(id, event) {
+  const start = source.indexOf(`$('${id}').addEventListener('${event}',`);
+  assert.notEqual(start, -1, `Missing ${event} listener: ${id}`);
+  const rest = source.slice(start);
+  const line = rest.split('\n')[0];
+  if (line.trimEnd().endsWith('});')) return line;
+  const match = rest.match(/^[^]*?^\}\);/m);
+  assert.ok(match, `Unterminated listener: ${id}`);
+  return match[0];
+}
+function deferred() {
+  let resolve;
+  const promise = new Promise(done => { resolve = done; });
+  return { promise, resolve };
+}
+
+function fixture({ classify, loadWriter, rewrite } = {}) {
+  const fields = new Map(), statuses = [], copied = [];
+  let loadCalls = 0, rewriteCalls = 0, reviews = 0, context;
+  const field = id => {
+    if (!fields.has(id)) {
+      const handlers = new Map();
+      fields.set(id, {
+        value: '', textContent: '', hidden: true, disabled: false, checked: false,
+        addEventListener(event, handler) { const list = handlers.get(event) ?? []; list.push(handler); handlers.set(event, list); },
+        async fire(event) { for (const handler of handlers.get(event) ?? []) await handler(new Event(event)); },
+        dispatchEvent(event) { for (const handler of handlers.get(event.type) ?? []) handler(event); },
+        replaceChildren() {}, append() {}, select() {},
+      });
+    }
+    return fields.get(id);
+  };
+  field('prompt').value = 'Explain photosynthesis to a beginner.';
+  field('use-local-model').checked = true;
+  const session = new RevisionSession();
+  const compositionInput = () => ({ prompt: field('prompt').value, context: field('added-context').value,
+    task: context?.taskCorrection ? { ...context.taskCorrection } : null });
+  session.generate(compositionInput());
+  field('revised-prompt').value = session.candidate.text;
+  const scope = {
+    $: field, document: { querySelectorAll: () => [], createElement: () => ({ textContent: '' }) },
+    navigator: { clipboard: { writeText: async text => { copied.push(text); } } },
+    Event, AbortController,
+    snapshot: {}, history: [], result: { interpretation: { taskId: 'general', label: 'General request' } },
+    revision: 0, generation: 1, taskCorrection: null, taskClassifier: null, suggestedTask: null, taskModelSource: null,
+    rewriteController: null, rewriteSource: '', MAX_REWRITE_INPUT_CHARS: 2400,
+    analysisRecord: null, previewConflictKey: '', promptBuilderState: {},
+    revisionSession: session, compositionInput,
+    analysisSignature: () => JSON.stringify({ ...compositionInput(), answers: session.getAnswers() }),
+    taskLabels: { debugging: 'Debug code' }, planSuggestion,
+    loadLocalEmbedder: async () => ({ ok: true, embed() {} }),
+    createTaskClassifier: () => ({ classify: classify ?? (async () => ({ status: 'suggestion', taskId: 'debugging' })) }),
+    loadLocalGenerator: async () => { loadCalls++; return loadWriter ? loadWriter() : { ok: true, generate() {} }; },
+    requestRewrite: async options => { rewriteCalls++; return rewrite ? rewrite(options) : { status: 'proposal', text: 'Explain how photosynthesis works, using beginner-friendly language.', warnings: [] }; },
+    runReview() { reviews++; }, status: message => statuses.push(message), updatePresetState() {},
+    describeNextAdditions: () => ({ text: '' }), describeBuiltAdditions: () => '', explainPreviewState,
+    refreshComparisonState() {}, refreshJourney() {}, refreshTechnicalData() {},
+    node: () => ({}), renderSection: () => ({}), explainRevision: () => ({}),
+  };
+  context = vm.createContext(scope);
+  const functions = ['classifierStatus', 'hideTaskSuggestion', 'taskModelIsCurrent', 'refreshModelProposals', 'suggestTaskWithModel',
+    'rewriteStatus', 'rewriteIsCurrent', 'clearRewrite', 'updateRevisionState', 'stale', 'promptEdited'];
+  const listeners = [['use-suggested-task', 'click'], ['use-local-model', 'change'], ['suggest-rewording', 'click'],
+    ['use-rewrite', 'click'], ['copy-rewrite', 'click'], ['revised-prompt', 'input']];
+  vm.runInContext([...functions.map(functionSource), ...listeners.map(([id, event]) => listenerSource(id, event))].join('\n'), context);
+  return { context, field, session, statuses, copied, counts: () => ({ loadCalls, rewriteCalls, reviews }),
+    suggestTask: () => context.suggestTaskWithModel(context.generation, field('prompt').value, context.result.interpretation),
+    rewrite: () => field('suggest-rewording').fire('click'),
+    editPreview(text) { field('revised-prompt').value = text; field('revised-prompt').dispatchEvent(new Event('input')); },
+  };
+}
+
+test('editing the draft removes an already displayed model task and prevents applying it', async () => {
+  const f = fixture();
+  await f.suggestTask();
+  assert.equal(f.field('task-suggestion').hidden, false);
+  f.field('prompt').value = 'Write an invitation to a school event.';
+  f.context.promptEdited();
+  assert.equal(f.field('task-suggestion').hidden, true);
+  await f.field('use-suggested-task').fire('click');
+  assert.equal(f.context.taskCorrection, null);
+  assert.equal(f.counts().reviews, 0);
+});
+
+test('accepting a task checks the current snapshot even if an input event was missed', async () => {
+  const f = fixture();
+  await f.suggestTask();
+  f.field('prompt').value = 'Write an invitation to a school event.';
+  await f.field('use-suggested-task').fire('click');
+  assert.equal(f.context.taskCorrection, null);
+  assert.equal(f.counts().reviews, 0);
+  assert.match(f.statuses.at(-1), /changed.*Review again/);
+});
+
+test('changed added context invalidates displayed and pending task suggestions without a new generation', async () => {
+  const shown = fixture();
+  await shown.suggestTask();
+  const originalGeneration = shown.context.generation;
+  shown.field('added-context').value = 'The actual request is to plan a lesson.';
+  shown.context.updateRevisionState();
+  assert.equal(shown.context.generation, originalGeneration);
+  assert.equal(shown.field('task-suggestion').hidden, true);
+  await shown.field('use-suggested-task').fire('click');
+  assert.equal(shown.counts().reviews, 0);
+
+  const gate = deferred(), started = deferred();
+  const pending = fixture({ classify: () => { started.resolve(); return gate.promise; } });
+  const work = pending.suggestTask();
+  await started.promise;
+  pending.field('added-context').value = 'A new goal while the model is running.';
+  pending.context.updateRevisionState();
+  gate.resolve({ status: 'suggestion', taskId: 'debugging' });
+  await work;
+  assert.equal(pending.field('task-suggestion').hidden, true);
+  assert.equal(pending.field('classifier-status').textContent, '');
+});
+
+test('turning the model off cancels a pending suggestion until another deliberate Review', async () => {
+  const gate = deferred(), started = deferred();
+  const f = fixture({ classify: () => { started.resolve(); return gate.promise; } });
+  const work = f.suggestTask();
+  await started.promise;
+  f.field('use-local-model').checked = false;
+  await f.field('use-local-model').fire('change');
+  f.field('use-local-model').checked = true;
+  await f.field('use-local-model').fire('change');
+  gate.resolve({ status: 'suggestion', taskId: 'debugging' });
+  await work;
+  assert.equal(f.field('task-suggestion').hidden, true);
+  assert.equal(f.counts().reviews, 0);
+});
+
+test('an unchanged model task remains explicitly acceptable', async () => {
+  const f = fixture();
+  await f.suggestTask();
+  await f.field('use-suggested-task').fire('click');
+  assert.equal(f.context.taskCorrection.id, 'debugging');
+  assert.equal(f.counts().reviews, 1);
+  assert.equal(f.field('task-suggestion').hidden, true);
+});
+
+test('editing a preview clears its model proposal while preserving the manual edit', async () => {
+  const f = fixture();
+  await f.rewrite();
+  assert.equal(f.field('rewrite-result').hidden, false);
+  f.editPreview('Explain photosynthesis in a short paragraph for a beginner.');
+  assert.equal(f.field('rewrite-result').hidden, true);
+  assert.equal(f.field('rewrite-proposal').value, '');
+  await f.field('copy-rewrite').fire('click');
+  assert.deepEqual(f.copied, []);
+  assert.equal(f.session.candidate.text, 'Explain photosynthesis in a short paragraph for a beginner.');
+});
+
+test('Copy and Apply both reject a rewrite after source details change, even without an input event', async () => {
+  for (const button of ['copy-rewrite', 'use-rewrite']) {
+    const f = fixture();
+    await f.rewrite();
+    const preview = f.field('revised-prompt').value;
+    f.field('added-context').value = 'Use an example from gardening.';
+    await f.field(button).fire('click');
+    assert.deepEqual(f.copied, []);
+    assert.equal(f.field('revised-prompt').value, preview);
+    assert.match(f.field('rewrite-status').textContent, /changed.*not (?:copied|applied)/);
+  }
+});
+
+test('an in-flight rewrite cannot restore a proposal after a manual preview edit', async () => {
+  const gate = deferred(), started = deferred();
+  const f = fixture({ rewrite: () => { started.resolve(); return gate.promise; } });
+  const work = f.rewrite();
+  await started.promise;
+  assert.equal(f.counts().rewriteCalls, 1);
+  f.editPreview('Explain photosynthesis with an example I can try myself.');
+  gate.resolve({ status: 'proposal', text: 'An old model response.', warnings: [] });
+  await work;
+  assert.equal(f.field('rewrite-result').hidden, true);
+  assert.equal(f.field('rewrite-proposal').value, '');
+  assert.equal(f.field('revised-prompt').value, 'Explain photosynthesis with an example I can try myself.');
+});
+
+test('changing the preview during model loading prevents generation', async () => {
+  const gate = deferred(), f = fixture({ loadWriter: () => gate.promise });
+  const work = f.rewrite();
+  f.editPreview('Explain photosynthesis using a diagram description.');
+  gate.resolve({ ok: true, generate() {} });
+  await work;
+  assert.equal(f.counts().rewriteCalls, 0);
+  assert.equal(f.field('rewrite-result').hidden, true);
+});
+
+test('a current rewrite can be copied or applied without replacing the original draft', async () => {
+  const f = fixture();
+  const original = f.field('prompt').value;
+  await f.rewrite();
+  const proposal = f.field('rewrite-proposal').value;
+  await f.field('copy-rewrite').fire('click');
+  assert.deepEqual(f.copied, [proposal]);
+  assert.equal(f.field('prompt').value, original);
+  await f.field('use-rewrite').fire('click');
+  assert.equal(f.field('revised-prompt').value, proposal);
+  assert.equal(f.session.candidate.text, proposal);
+  assert.equal(f.field('prompt').value, original);
+});
+
+test('an oversized preview is rejected before loading the writing model', async () => {
+  const f = fixture();
+  const long = 'Explain photosynthesis clearly. '.repeat(90);
+  f.editPreview(long);
+  await f.rewrite();
+  assert.equal(f.counts().loadCalls, 0);
+  assert.equal(f.counts().rewriteCalls, 0);
+  assert.equal(f.field('revised-prompt').value, long);
+  assert.match(f.field('rewrite-status').textContent, /2,?400 characters.*Shorten/);
+});

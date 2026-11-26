@@ -9,6 +9,8 @@ output/
 ~$*
 Thumbs.db
 .DS_Store
+__MACOSX/
+._*
 
 # Local credentials/configuration; safe examples can be committed explicitly
 .env

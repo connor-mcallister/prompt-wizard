@@ -6,7 +6,7 @@
 
 Spot missing details, untangle conflicting instructions, and shape a prompt you can review, edit and copy. The wizard guides you through one point at a time. You decide what stays.
 
-**Chrome extension** · **Works offline** · **No API key needed** · **Class prototype v0.12.0**
+**Chrome extension** · **Works offline** · **No API key needed** · **Class prototype v0.13.0**
 
 [Get started](#get-started) · [Try the demo](#try-the-demo) · [Review with your group](#review-with-your-group)
 
@@ -22,11 +22,15 @@ All you need is Chrome and the project folder.
 2. **Open Chrome's extensions page:** `chrome://extensions`.
 3. Turn on **Developer mode**, choose **Load unpacked**, and select the project's **`extension` folder**—the one containing `manifest.json`.
 4. Open **AI Librarian · Prompt Wizard** from Chrome's extensions menu. Pin it for easy access.
-5. Check that the sidebar shows **PROTOTYPE 0.12.0**.
+5. Check that the sidebar shows **PROTOTYPE 0.13.0**.
 
 No coding setup or API account is required. For an extension-only ZIP from `dist/`, select its extracted folder containing `manifest.json` instead.
 
 > **Start simple.** Choose **Beginner**. **Intermediate** and **Experienced** add explanation; the checks stay the same. **Why this point?** and **More tools and references** are always available.
+
+### Optional local models
+
+The ordinary review works immediately. Two optional models add a task-category suggestion and a separate **Suggest better wording** proposal. They need a one-time download; after installation they run locally. You choose whether to run them and whether to accept a suggestion. No API key is needed. Follow the [model setup guide](docs/LOCAL_CLASSIFIER_SETUP.md). Real writing-model quality is still unverified; always read its proposal.
 
 ## Try the demo
 
@@ -82,6 +86,8 @@ Rehearse on the presentation computer. Check the version, text size and copying.
 
 ## Share the project
 
+**Working on this draft?** Make changes in **Working Draft**. Keep **First Draft** and **Aishwarya Edit** as the supplied originals. [Save a dated draft](docs/SAVING_DRAFTS.md) before experimenting; the saved copy excludes the Git connection and downloaded models.
+
 **Working on it together?** Use [GitHub Desktop](https://desktop.github.com/) to keep the folders intact and share changes. Each person clones the repository once, then pulls updates and commits and pushes their own changes. The [group workflow](docs/GROUP_WORKFLOW.md) walks through setup, the first upload and working on separate changes.
 
 The project already includes a `.gitignore` for local output, temporary files and local credentials. Keep `extension/` intact, including its bundled `data/` folder. It contains everything Chrome needs to run the prototype.
@@ -90,11 +96,11 @@ The project already includes a `.gitignore` for local output, temporary files an
 
 ## A few things to know
 
-Local wording rules can miss or misread a request; a quiet review is not a quality or safety grade. BERT and live LLM/API assistance are **planned, not connected**. No keys are collected.
+Local wording rules and model suggestions can miss or misread a request; a quiet review is not a quality or safety grade. Optional MiniLM task classification and Qwen writing assistance are connected locally when their model files are installed. Remote LLM/API assistance is still planned. No API keys are collected.
 
 Looking for more detail?
 
 - [Technical guide](docs/TECHNICAL_GUIDE.md) — development, capture, preferences and evidence.
-- [Release notes](docs/REVISION_0.12.0.md) — current changes and manual checks.
+- [Release notes](docs/REVISION_0.13.0.md) — current changes and manual checks.
 - [Build status](docs/BUILD_STATUS.md) — what has been checked and what remains unverified.
 - [BERT and API plan](docs/CLASSIFIER_AND_API_PLAN.md) — the proposed next stage.

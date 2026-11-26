@@ -2,7 +2,7 @@
 
 For the short setup and class demo, start with the [main README](../README.md). Run development commands below from the project root.
 
-Working local-first Chrome extension prototype for INFO 693, version **0.12.0**. Choose how much guidance to see, review a request, work through one point at a time and inspect an editable revised prompt. Optional tools keep extra details and evidence available without expanding the main page. No API account, build step or paid service is required.
+Working local-first Chrome extension prototype for INFO 693, version **0.13.0**. Choose how much guidance to see, review a request, work through one point at a time and inspect an editable revised prompt. Optional tools keep extra details and evidence available without expanding the main page. No API account, build step or paid service is required.
 
 ## Load into Chrome
 
@@ -12,9 +12,9 @@ Working local-first Chrome extension prototype for INFO 693, version **0.12.0**.
 4. Pin **AI Librarian · Prompt Wizard** in the extensions menu if useful.
 5. Click its toolbar icon to open the wizard in its own tab. Opening does **not** read a page draft.
 
-The ready-to-share ZIP is `dist/ai-librarian-0.12.0.zip`. Extract it to a folder before using Load unpacked. This is a developer prototype, not a Chrome Web Store release. Copy any edited preview text before updating, because reloading clears the page session. To update an existing installation, click **Reload** on its extension card and open a fresh wizard tab; already open tabs can retain the previous code. The sidebar should say **PROTOTYPE 0.12.0**. If you loaded an extracted ZIP rather than this workspace's `extension` folder, update that extracted folder first.
+The ready-to-share ZIP is `dist/ai-librarian-0.13.0.zip`. Extract it to a folder before using Load unpacked. This is a developer prototype, not a Chrome Web Store release. Copy any edited preview text before updating, because reloading clears the page session. To update an existing installation, click **Reload** on its extension card and open a fresh wizard tab; already open tabs can retain the previous code. The sidebar should say **PROTOTYPE 0.13.0**. If you loaded an extracted ZIP rather than this workspace's `extension` folder, update that extracted folder first.
 
-Version 0.12 adds session-only **Beginner**, **Intermediate** and **Experienced** explanation views, a seven-category example library and direct conflict actions to show the problem or help resolve it. A fresh page starts with the simpler Beginner view. All levels retain the same **47 scoped checks**, **13 task profiles**, critical warnings and access to deeper information. View changes do not rewrite a prompt or rerun analysis. See [the revision notes and retest](REVISION_0.12.0.md), [the classifier/API design plan](CLASSIFIER_AND_API_PLAN.md) and [all-criteria coverage](LOCAL_CRITERIA_COVERAGE.md). BERT and live API assistance are not connected.
+Version 0.12 adds session-only **Beginner**, **Intermediate** and **Experienced** explanation views, a seven-category example library and direct conflict actions to show the problem or help resolve it. A fresh page starts with the simpler Beginner view. All levels retain the same **47 scoped checks**, **13 task profiles**, critical warnings and access to deeper information. View changes do not rewrite a prompt or rerun analysis. See [the revision notes and retest](REVISION_0.12.0.md), [the classifier/API design plan](CLASSIFIER_AND_API_PLAN.md) and [all-criteria coverage](LOCAL_CRITERIA_COVERAGE.md). Version 0.13 retains that flow and adds the optional local task classifier and separate writing proposal from Aishwarya's edit, with source-freshness and rewrite-preservation fixes. Model files need separate installation; remote API assistance remains unconnected. See the [model setup guide](LOCAL_CLASSIFIER_SETUP.md) and [current revision notes](REVISION_0.13.0.md).
 
 ## Try the complete flow
 
@@ -28,7 +28,7 @@ The current workflow can use the supplied documents without an API. It uses prep
 
 The local coverage policy has 22 criteria primarily supported by prompt checks, 32 by wizard controls and 113 requiring external evidence. Several criteria can explain the same finding; these are not 167 independent tests or a numerical prompt grade. “No cue found” does not establish that a prompt is complete, safe or accurate. The original reference data and historical measurements remain unchanged.
 
-See [0.12.0 changes and retest walkthrough](REVISION_0.12.0.md) and [what the local method can do](LOCAL_METHOD.md). The [0.11.0 optional-tools changes](REVISION_0.11.0.md), [0.10.0 optional form and first-point fix](REVISION_0.10.0.md), [0.9.0 guided stages](REVISION_0.9.0.md), [0.8.0 task-depth additions](REVISION_0.8.0.md), [0.7.2 preview-conflict fix](REVISION_0.7.2.md), [0.7.0 inline flow](REVISION_0.7.0.md), [0.6.0 local refinement](REVISION_0.6.0.md), [0.5.0 recovery](REVISION_0.5.0.md), [0.4.0 readability](REVISION_0.4.0.md), [0.3.0 analysis](REVISION_0.3.0.md) and [0.2.0 composition](REVISION_0.2.0.md) notes remain as history.
+See [0.13.0 fixes and retest walkthrough](REVISION_0.13.0.md), [0.12.0 changes and retest walkthrough](REVISION_0.12.0.md) and [what the local method can do](LOCAL_METHOD.md). The [0.11.0 optional-tools changes](REVISION_0.11.0.md), [0.10.0 optional form and first-point fix](REVISION_0.10.0.md), [0.9.0 guided stages](REVISION_0.9.0.md), [0.8.0 task-depth additions](REVISION_0.8.0.md), [0.7.2 preview-conflict fix](REVISION_0.7.2.md), [0.7.0 inline flow](REVISION_0.7.0.md), [0.6.0 local refinement](REVISION_0.6.0.md), [0.5.0 recovery](REVISION_0.5.0.md), [0.4.0 readability](REVISION_0.4.0.md), [0.3.0 analysis](REVISION_0.3.0.md) and [0.2.0 composition](REVISION_0.2.0.md) notes remain as history.
 
 For direct capture, first open ChatGPT or Gemini in a normal Chrome tab and put a draft in its composer. Click the extension toolbar icon on **that source tab**, then click **Capture draft** in the wizard. Capture reads the visible composer once, without conversation history. If the tab was closed, access expired, the site changed, or the composer is ambiguous, paste the draft instead. Live-site capture still needs manual verification; see the checklist below.
 
@@ -67,6 +67,7 @@ python tools/import_reference.py --check
 python -m unittest discover -s tests -p 'test_*.py' -v
 npm run preview
 npm run package
+npm run save:draft -- --label before-feedback
 ```
 
 The preview runs at `http://127.0.0.1:4173`. It exercises the same local UI and engine without Chrome APIs; its saved presets use that origin's local storage. Capture requires the installed extension. Browser fixture/UI regression scripts additionally require Playwright and Chrome; use an existing installation or set `CODEX_NODE_MODULES` to the bundled Node package directory. No Playwright dependency is required to install/use the extension.
@@ -76,9 +77,11 @@ node tests/capture-browser.mjs
 node tests/ui-browser.mjs
 ```
 
-Browser test scripts use fictional local fixtures and an isolated headless browser. They do not access a personal browser profile or authenticate to live ChatGPT/Gemini. The current browser smoke runner was maintained and syntax-checked for v0.12, but not executed: this chat uses the connected Chrome, whose policy blocks extension-page inspection. No alternate browser was used. Earlier browser reports/screenshots describe 0.1.0. Node explanation/rendering/structure tests and the proposed manual walkthrough are separate checks; they do not establish installed layout, keyboard or screen-reader behavior. Current execution totals and package checks are retained in [v0.12 validation](../reviews/v0.12/validation.json).
+Browser test scripts use fictional local fixtures and an isolated headless browser. They do not access a personal browser profile or authenticate to live ChatGPT/Gemini. The current browser smoke runner was maintained and syntax-checked for v0.12, but not executed: this chat uses the connected Chrome, whose policy blocks extension-page inspection. No alternate browser was used. Earlier browser reports/screenshots describe 0.1.0. Node explanation/rendering/structure tests and the proposed manual walkthrough are separate checks; they do not establish installed layout, keyboard or screen-reader behavior. Current execution totals and package checks are retained in [v0.13 validation](../reviews/v0.13/validation.json). Model tests use simulated embeddings and writing outputs. Actual model loading and writing quality have not been revalidated; the supplied earlier classifier trial is described separately in the model setup guide.
 
 Reference rebuilding and review workflow: [data notes](../data/README.md), [human-reviewed assessments](../data/assessments/README.md). The importer uses only Python's standard library and preserves the original XLSX files. To rebuild after an intentional reference update: `python tools/import_reference.py`.
+
+The [manual saved-draft guide](SAVING_DRAFTS.md) explains dated copies. The release ZIP includes required reference data and the local inference runtime, but excludes downloaded model weights and Mac metadata. Models can be installed separately from the source project.
 
 ## Manual Chrome integration checklist
 

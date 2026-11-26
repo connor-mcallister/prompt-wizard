@@ -8,10 +8,14 @@ const base = fileURLToPath(new URL('../', import.meta.url));
 const root = path.join(base, 'extension');
 const { version } = JSON.parse(await fs.readFile(path.join(base, 'package.json'), 'utf8'));
 if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('A numeric semantic package version is required');
+const manifest = JSON.parse(await fs.readFile(path.join(root, 'manifest.json'), 'utf8'));
+if (manifest.version !== version) throw new Error('Package and extension versions must match');
 const archiveName = `ai-librarian-${version}.zip`;
 const files = [];
 async function walk(dir) {
   for (const item of await fs.readdir(dir, { withFileTypes: true })) {
+    // Optional weights are installed separately; share the runnable rules and runtime.
+    if ((dir === root && item.name === 'models') || item.name === '.DS_Store' || item.name === '__MACOSX' || item.name.startsWith('._') || item.isSymbolicLink()) continue;
     const full = path.join(dir, item.name);
     if (item.isDirectory()) await walk(full);
     else files.push(full);

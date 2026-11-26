@@ -1,8 +1,16 @@
-# Build status · AI Librarian 0.12.0
+# Build status · AI Librarian 0.13.0
 
 Recorded November 20, 2026. Source snapshot: `ai-librarian-reference-2026-11-15-v1`. Version 0.12 adds variable explanation depth, category examples and more direct conflict guidance to the local workflow. Recommendation quality, prompt-edit benefit and human group evaluation remain **not evaluated**. Implementation checks do not establish those outcomes.
 
-## Revision 0.12.0
+## Revision 0.13.0
+
+Current development lives in Working Draft on the separate working-draft branch. Aishwarya's supplied source is saved as an earlier Git checkpoint; both supplied folders remain preserved.
+
+This revision fixes displayed and pending model-proposal freshness, strengthens common code/numeric rewrite checks, refuses oversized writer input without truncation, adds dated local source snapshots, and identifies/packages the working edition as 0.13.0. Optional model weights are installed separately; model tests use simulated outputs. The core rubric data and ranking policy are unchanged.
+
+Executed for v0.13: **357/357 JavaScript tests and 8/8 Python integrity tests pass**, with 94 script syntax checks and ZIP CRC/exact-file/version verification of all 45 extension files. Historical packages, reference values and the numerical ranking block remain preserved. Executed totals and exact ZIP verification are recorded in [v0.13 validation](../reviews/v0.13/validation.json). [Revision notes](REVISION_0.13.0.md) include a manual retest. Real model quality and installed Chrome/Mac behavior have not been revalidated in this revision. The older results below retain their original scope.
+
+## Revision 0.12.0 (historical)
 
 Executed for v0.12: **314/314 Node tests and 8/8 Python integrity tests pass**, plus 77 script syntax checks and CRC/exact-file/version verification of 35 extension files. Source data, the ranking block and historical packages remain unchanged. Actual controller tests verify candidate-only conflict changes, preserved manual edits and signatures, pre-choice Undo, manual fallback and independent remaining conflicts. Browser execution and human benefit remain unverified.
 
@@ -186,7 +194,7 @@ The reference snapshot uses the supplied records and preserves their dates. No b
 
 ## Remaining work
 
-1. Reload the installed extension to 0.12.0, open a fresh wizard tab and run [REVISION_0.12.0.md](REVISION_0.12.0.md). Check explanation-level changes while typing, category-example replacement, conflict inspection/choice, selected-only composition, keyboard/focus, dialog and recovery behavior. Complete the separate ChatGPT/Gemini live checklist, including origin changes, empty/ambiguous composer and source-tab loss.
+1. Reload the installed extension to 0.13.0, open a fresh wizard tab and run [REVISION_0.13.0.md](REVISION_0.13.0.md). Check explanation-level changes while typing, category-example replacement, conflict inspection/choice, selected-only composition, keyboard/focus, dialog and recovery behavior. Complete the separate ChatGPT/Gemini live checklist, including origin changes, empty/ambiguous composer and source-tab loss.
 2. Run the proposed human group's [heuristic walkthroughs](HEURISTIC_EVALUATION.md) and record participants, observations, disagreements and recommended changes. Keep that evidence separate from the completed AI-assisted v0.4 inspection.
 3. Review/calibrate task mappings and fit-band policy before interpreting labels as recommendation-quality evidence.
 4. Add a provider only after its real protocol, authorization, payload/handling and limits are chosen. The local prototype remains independent of it.

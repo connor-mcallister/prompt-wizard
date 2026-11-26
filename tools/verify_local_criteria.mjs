@@ -14,7 +14,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const python = process.argv[2];
 if (!python) throw new Error('Pass the Python executable as the first argument');
 const version = process.argv[3] ?? JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')).version;
-if (!['0.6.0', '0.7.0', '0.7.2', '0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0'].includes(version)) throw new Error('Unsupported release verification target');
+if (!['0.6.0', '0.7.0', '0.7.2', '0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0'].includes(version)) throw new Error('Unsupported release verification target');
 const releasePath = `dist/ai-librarian-${version}.zip`;
 const read = async file => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 const sha256 = value => createHash('sha256').update(value).digest('hex');
@@ -23,6 +23,7 @@ await mkdir(path.join(root, out), { recursive: true });
 async function walk(dir) {
   const found = [];
   for (const entry of await readdir(path.join(root, dir), { withFileTypes: true })) {
+    if ((dir === 'extension' && entry.name === 'models') || entry.name === '.DS_Store' || entry.name === '__MACOSX' || entry.name.startsWith('._') || entry.isSymbolicLink()) continue;
     const relative = path.posix.join(dir, entry.name);
     found.push(...entry.isDirectory() ? await walk(relative) : [relative]);
   }
@@ -41,14 +42,19 @@ if (manifest.version !== version || manifest.version !== (await read('package.js
 const baseline = await read('reviews/v0.4/baseline.json'), previous = await read('reviews/v0.4/validation.json');
 const originals = [baseline.archive, { file: previous.zip.path, sha256: previous.zip.sha256 }];
 if (version !== '0.6.0') { const v6 = await read('reviews/v0.6/validation.json'); originals.push({ file: v6.zip.path, sha256: v6.zip.sha256 }); }
-if (['0.7.2', '0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0'].includes(version)) { const v7 = await read('reviews/v0.7/validation.json'); originals.push({ file: v7.zip.path, sha256: v7.zip.sha256 }); }
-if (['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0'].includes(version)) { const v72 = await read('reviews/v0.7.2/validation.json'); originals.push({ file: v72.zip.path, sha256: v72.zip.sha256 }); }
-if (['0.9.0', '0.10.0', '0.11.0', '0.12.0'].includes(version)) { const v8 = await read('reviews/v0.8/validation.json'); originals.push({ file: v8.zip.path, sha256: v8.zip.sha256 }); }
-if (['0.10.0', '0.11.0', '0.12.0'].includes(version)) { const v9 = await read('reviews/v0.9/validation.json'); originals.push({ file: v9.zip.path, sha256: v9.zip.sha256 }); }
-if (['0.11.0', '0.12.0'].includes(version)) { const v10 = await read('reviews/v0.10/validation.json'); originals.push({ file: v10.zip.path, sha256: v10.zip.sha256 }); }
-if (version === '0.12.0') { const v11 = await read('reviews/v0.11/validation.json'); originals.push({ file: v11.zip.path, sha256: v11.zip.sha256 }); }
+if (['0.7.2', '0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0'].includes(version)) { const v7 = await read('reviews/v0.7/validation.json'); originals.push({ file: v7.zip.path, sha256: v7.zip.sha256 }); }
+if (['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0'].includes(version)) { const v72 = await read('reviews/v0.7.2/validation.json'); originals.push({ file: v72.zip.path, sha256: v72.zip.sha256 }); }
+if (['0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0'].includes(version)) { const v8 = await read('reviews/v0.8/validation.json'); originals.push({ file: v8.zip.path, sha256: v8.zip.sha256 }); }
+if (['0.10.0', '0.11.0', '0.12.0', '0.13.0'].includes(version)) { const v9 = await read('reviews/v0.9/validation.json'); originals.push({ file: v9.zip.path, sha256: v9.zip.sha256 }); }
+if (['0.11.0', '0.12.0', '0.13.0'].includes(version)) { const v10 = await read('reviews/v0.10/validation.json'); originals.push({ file: v10.zip.path, sha256: v10.zip.sha256 }); }
+if (['0.12.0', '0.13.0'].includes(version)) { const v11 = await read('reviews/v0.11/validation.json'); originals.push({ file: v11.zip.path, sha256: v11.zip.sha256 }); }
+if (version === '0.13.0') { const v12 = await read('reviews/v0.12/validation.json'); originals.push({ file: v12.zip.path, sha256: v12.zip.sha256 }); }
 for (const archive of originals) if (sha256(await readFile(path.join(root, archive.file))) !== archive.sha256) throw new Error('A historical package changed');
-if (sha256(await readFile(path.join(root, 'extension/data/reference.json'))) !== baseline.files.find(file => file.file === 'extension/data/reference.json').sha256) throw new Error('Reference snapshot changed');
+const referenceBytes = await readFile(path.join(root, 'extension/data/reference.json'));
+const referenceText = referenceBytes.toString('utf8').replace(/\r\n/g, '\n');
+// Git checkouts on Windows and Mac can differ only in newline encoding.
+const referenceHashes = [sha256(referenceBytes), sha256(Buffer.from(referenceText)), sha256(Buffer.from(referenceText.replace(/\n/g, '\r\n')))];
+if (!referenceHashes.includes(baseline.files.find(file => file.file === 'extension/data/reference.json').sha256)) throw new Error('Reference snapshot changed beyond line endings');
 checks.push({ name: 'Historical archives and supplied reference snapshot preserved', status: 'pass' });
 const testFiles = (await walk('tests')).filter(file => file.endsWith('.test.mjs'));
 const tap = run(process.execPath, ['--test', '--test-reporter=tap', ...testFiles], 'Node regression suite');
@@ -62,7 +68,7 @@ const pyTests = run(python, ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 
 await writeFile(path.join(root, out, 'reference-tests.txt'), imported + '\n' + pyTests);
 const pyCount = Number(pyTests.match(/Ran (\d+) tests/)?.[1]);
 if (!pyCount) throw new Error('Missing Python totals');
-const zipCheck = `import json,pathlib,zipfile\nr=pathlib.Path.cwd()\nz=zipfile.ZipFile(r/'${releasePath}')\nassert z.testzip() is None\nfiles={p.relative_to(r/'extension').as_posix():p for p in (r/'extension').rglob('*') if p.is_file()}\nassert set(z.namelist())==set(files)\nassert all(z.read(n)==p.read_bytes() for n,p in files.items())\nassert json.loads(z.read('manifest.json'))['version']=='${version}'\nold=zipfile.ZipFile(r/'dist/ai-librarian-0.5.0.zip').read('core/review.js').decode('utf8')\nnew=(r/'extension/core/review.js').read_text(encoding='utf8')\nmarker='  const models = Array.isArray(snapshot.models)'\nassert old[old.index(marker):].replace('\\r\\n','\\n')==new[new.index(marker):].replace('\\r\\n','\\n')\nprint(json.dumps({'files':len(files),'crc':'pass','exactBytes':'pass','manifestVersion':'${version}','rankingBlockUnchanged':True}))`;
+const zipCheck = `import json,pathlib,zipfile\nr=pathlib.Path.cwd()\nz=zipfile.ZipFile(r/'${releasePath}')\nassert z.testzip() is None\nfiles={p.relative_to(r/'extension').as_posix():p for p in (r/'extension').rglob('*') if p.is_file() and not p.is_symlink() and p.relative_to(r/'extension').parts[0]!='models' and not any(part in ('.DS_Store','__MACOSX') or part.startswith('._') for part in p.relative_to(r/'extension').parts)}\nassert set(z.namelist())==set(files)\nassert all(z.read(n)==p.read_bytes() for n,p in files.items())\nassert json.loads(z.read('manifest.json'))['version']=='${version}'\nold=zipfile.ZipFile(r/'dist/ai-librarian-0.5.0.zip').read('core/review.js').decode('utf8')\nnew=(r/'extension/core/review.js').read_text(encoding='utf8')\nmarker='  const models = Array.isArray(snapshot.models)'\nassert old[old.index(marker):].replace('\\r\\n','\\n')==new[new.index(marker):].replace('\\r\\n','\\n')\nprint(json.dumps({'files':len(files),'crc':'pass','exactBytes':'pass','manifestVersion':'${version}','rankingBlockUnchanged':True}))`;
 const zip = JSON.parse(run(python, ['-c', zipCheck], 'ZIP CRC, exact bytes/version and unchanged ranking block').trim());
 
 const cases = [
@@ -99,7 +105,7 @@ const examples = cases.map(([id, input]) => {
 });
 await writeFile(path.join(root, out, 'examples.json'), JSON.stringify({ type: 'fictional local executable examples; not browser or participant observations', examples }, null, 2) + '\n');
 const coverage = analyzePrompt({ prompt: 'help' }, snapshot);
-const depthRelease = ['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0'].includes(version);
+const depthRelease = ['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0'].includes(version);
 const expectedCheckCount = depthRelease ? 47 : 21;
 const exercisedProfiles = [...new Set(examples.flatMap(example => example.taskDepth?.profiles?.map(profile => profile.id) ?? []))].sort();
 if (depthRelease && exercisedProfiles.length !== 13) throw new Error('The release examples must exercise all 13 task profiles');
@@ -113,7 +119,7 @@ const validation = {
   localCheckCount: expectedCheckCount, criteriaCoverage: coverage.coverageSummary, taskProfiles: depthRelease ? exercisedProfiles : [], historicalArchives: originals,
   artifacts: [`${out}/node-tests.tap`, `${out}/reference-tests.txt`, `${out}/examples.json`, `${out}/criteria-coverage.json`],
   browser: { status: 'not_executed', reason: 'The user-requested Chrome connection blocks extension pages. No alternate or headless browser used; maintained runners syntax-checked only.' },
-  limits: ['Local English wording checks can miss or misinterpret requests', 'No source-criterion pass, provider grade or numerical prompt score', 'No installed layout, keyboard, screen-reader or live capture confirmation', 'No human study, recommendation validity or improved-learning/output claim'],
+  limits: ['Local English wording checks and model suggestions can miss or misinterpret requests', 'Model unit tests use simulated embeddings/generation; real model inference and output quality not verified in this run', 'No source-criterion pass, provider grade or numerical prompt score', 'No installed layout, keyboard, screen-reader or live capture confirmation', 'No human study, recommendation validity or improved-learning/output claim'],
   checks, files,
 };
 await writeFile(path.join(root, out, 'validation.json'), JSON.stringify(validation, null, 2) + '\n');
