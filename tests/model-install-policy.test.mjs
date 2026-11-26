@@ -1,0 +1,19 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+
+const manifest = JSON.parse(await fs.readFile(new URL('../extension/manifest.json', import.meta.url), 'utf8'));
+
+test('model downloads request only optional model-source and storage permissions', () => {
+  assert.deepEqual(manifest.permissions, ['activeTab', 'scripting', 'storage']);
+  assert.equal(manifest.host_permissions, undefined);
+  assert.deepEqual(manifest.optional_permissions, ['unlimitedStorage']);
+  assert.deepEqual(manifest.optional_host_permissions, ['https://huggingface.co/*', 'https://*.hf.co/*']);
+});
+
+test('the download allowance does not authorize remote scripts or a localhost service', () => {
+  const directives = Object.fromEntries(manifest.content_security_policy.extension_pages.split(';').map(part => part.trim().split(/\s+/)).map(([name, ...values]) => [name, values]));
+  assert.deepEqual(directives['script-src'], ["'self'", "'wasm-unsafe-eval'"]);
+  assert.deepEqual(directives['connect-src'], ["'self'", 'https://huggingface.co', 'https://*.hf.co']);
+  assert.deepEqual(directives['object-src'], ["'none'"]);
+});

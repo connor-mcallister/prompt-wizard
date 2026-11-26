@@ -24,7 +24,7 @@ The saved copy includes the source, documentation, tests, packaged releases and 
 
 It leaves out Git metadata, local output, caches, Office lock files, common local credential files, Mac ZIP metadata and downloaded models. Linked files and folders are skipped rather than followed. Exclusion rules do not inspect ordinary documents for personal information.
 
-The basic extension works from the saved source. Optional classifier and writing features need their separate model download again; follow the [model setup guide](LOCAL_CLASSIFIER_SETUP.md). This keeps saved copies small and avoids copying a large writing model every time.
+The basic extension works from the saved source. Optional features can be downloaded from Set up optional features on the plugin home page; follow the [model setup guide](LOCAL_CLASSIFIER_SETUP.md). Browser downloads belong to the loaded extension in this Chrome profile, so loading a saved folder as a different extension may require downloading them again. This keeps saved copies small and avoids copying a large writing model every time.
 
 ## Use a saved copy
 

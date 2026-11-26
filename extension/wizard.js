@@ -20,9 +20,12 @@ import { EXAMPLE_GROUPS } from './core/examples.js';
 import { proposeConflictEdit } from './core/conflict-guidance.js';
 import { composePrompt } from './core/compose.js';
 import { createTaskClassifier, planSuggestion } from './core/classifier.js';
-import { loadLocalEmbedder } from './core/embedder.js';
-import { loadLocalGenerator } from './core/generator.js';
+import { loadLocalEmbedder, resetLocalEmbedder } from './core/embedder.js';
+import { loadLocalGenerator, resetLocalGenerator } from './core/generator.js';
 import { requestRewrite, MAX_REWRITE_INPUT_CHARS } from './core/rewriter.js';
+import { browserModels, MODEL_CATALOG } from './core/browser-models.js';
+import { getLocalModelStatus } from './core/runtime.js';
+import { createModelSetup } from './ui/model-setup.js';
 
 const $ = id => document.getElementById(id);
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -1088,6 +1091,38 @@ for (const link of document.querySelectorAll('.nav-item')) link.addEventListener
 setVisible(false);
 renderRefinementFlow();
 updateGuidanceLevel();
+
+function modelAssetsChanged(id, installed) {
+  if (id === 'classifier') {
+    resetLocalEmbedder(); taskClassifier = null; hideTaskSuggestion(); classifierStatus('');
+    $('use-local-model').checked = installed;
+  } else {
+    resetLocalGenerator(); clearRewrite();
+  }
+  status(installed
+    ? id === 'classifier' ? 'Task helper downloaded. Choose Review my prompt when you are ready.' : 'Writing helper downloaded. Build a preview, then choose Suggest better wording.'
+    : 'Browser download removed. Your draft and saved preferences are unchanged.');
+}
+
+// Setup is separate from the review session; opening it never clears or submits a draft.
+try {
+  const setup = createModelSetup({
+    dialog: $('model-setup-dialog'), openButton: $('model-setup-open'),
+    closeButton: $('model-setup-close'), statusSummary: $('model-setup-summary'),
+    models: MODEL_CATALOG, document,
+    manager: {
+      getStatus: id => getLocalModelStatus(id),
+      install: (id, options) => browserModels.install(id, options),
+      remove: id => browserModels.remove(id),
+    },
+    onInstalled: id => modelAssetsChanged(id, true),
+    onRemoved: id => modelAssetsChanged(id, false),
+  });
+  void setup.refresh();
+} catch (error) {
+  $('model-setup-summary').textContent = 'Optional setup is unavailable. Basic review still works.';
+  console.error('Optional model setup could not open:', error);
+}
 
 try {
   const response = await fetch('./data/reference.json');

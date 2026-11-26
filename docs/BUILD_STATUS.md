@@ -1,8 +1,16 @@
-# Build status · AI Librarian 0.13.1
+# Build status · AI Librarian 0.14.0
 
 Recorded November 20, 2026. Source snapshot: `ai-librarian-reference-2026-11-15-v1`. Version 0.12 adds variable explanation depth, category examples and more direct conflict guidance to the local workflow. Recommendation quality, prompt-edit benefit and human group evaluation remain **not evaluated**. Implementation checks do not establish those outcomes.
 
-## Revision 0.13.1
+## Revision 0.14.0
+
+The home page now provides guided optional-feature setup. Models download directly into Chrome storage with progress, cancellation, retry and removal; no server, terminal or OS installer is required. Ordinary review is ready without any download. Optional permissions are requested only from a Download click, and inference remains restricted to local assets or completed managed installations.
+
+The browser downloader uses pinned revisions, streamed weight checksums and an atomic completion marker. Model availability after setup is a file/storage check, not a claim of successful inference. Existing project-folder installations remain supported. Model loader failures can be retried in the same wizard without clearing the draft.
+
+**410/410 JavaScript tests and 8/8 Python integrity tests pass**, with 105 script syntax checks, exact-byte/CRC verification of 48 extension files and the 52-file Windows bundle. [Current validation](../reviews/v0.14/validation.json) and [model setup checks](../reviews/v0.14/model-setup-validation.json) record the executed scope. [Release notes](REVISION_0.14.0.md) include the installed Chrome retest, which remains pending. Real Chrome permission prompts, Cache Storage with full-size models, and model inference/quality have not been independently exercised here. Earlier results retain their historical scope.
+
+## Revision 0.13.1 (historical)
 
 Added double-click Windows helpers for both optional models and a Windows setup ZIP containing the extension, bundled runtime and instructions. The helpers use built-in Windows tools; model files are downloaded separately into the ignored models folder. Chrome Load unpacked or Reload remains a deliberate user step.
 
@@ -200,7 +208,7 @@ The reference snapshot uses the supplied records and preserves their dates. No b
 
 ## Remaining work
 
-1. Reload the installed extension to 0.13.1, open a fresh wizard tab and run [REVISION_0.13.1.md](REVISION_0.13.1.md). Check explanation-level changes while typing, category-example replacement, conflict inspection/choice, selected-only composition, keyboard/focus, dialog and recovery behavior. Complete the separate ChatGPT/Gemini live checklist, including origin changes, empty/ambiguous composer and source-tab loss.
+1. Reload the installed extension to 0.14.0, open a fresh wizard tab and run [REVISION_0.14.0.md](REVISION_0.14.0.md). Check explanation-level changes while typing, category-example replacement, conflict inspection/choice, selected-only composition, keyboard/focus, dialog and recovery behavior. Complete the separate ChatGPT/Gemini live checklist, including origin changes, empty/ambiguous composer and source-tab loss.
 2. Run the proposed human group's [heuristic walkthroughs](HEURISTIC_EVALUATION.md) and record participants, observations, disagreements and recommended changes. Keep that evidence separate from the completed AI-assisted v0.4 inspection.
 3. Review/calibrate task mappings and fit-band policy before interpreting labels as recommendation-quality evidence.
 4. Add a provider only after its real protocol, authorization, payload/handling and limits are chosen. The local prototype remains independent of it.

@@ -1,0 +1,43 @@
+{
+  "build": "0.14.0",
+  "validatedAt": "2026-11-26T04:55:55.382Z",
+  "managedSetup": {
+    "status": "automated_fixture_checks_passed",
+    "storage": "staged Cache Storage with complete-install marker",
+    "network": "explicit optional permission; pinned model GETs only; no credentials/referrer/prompt payload",
+    "inference": "strict local asset adapter; no remote model fetch",
+    "checks": [
+      "permission denial and direct click request",
+      "streamed SHA256 compared with independent Node crypto",
+      "partial/checksum/JSON failure",
+      "quota and interrupted-cache recovery",
+      "cancellation including final marker rollback",
+      "same-tab model load retry",
+      "actual bundled tokenizer with fictional local vocabulary",
+      "setup controller progress/retry/removal/focus and draft preservation"
+    ]
+  },
+  "endpointHeadChecks": [
+    {
+      "model": "classifier",
+      "hosts": [
+        "huggingface.co",
+        "us.aws.cdn.hf.co"
+      ],
+      "status": 200,
+      "weightBytes": 22972370
+    },
+    {
+      "model": "writing",
+      "hosts": [
+        "huggingface.co",
+        "us.aws.cdn.hf.co"
+      ],
+      "status": 200,
+      "weightBytes": 512096557
+    }
+  ],
+  "actualChromeSetup": "not_executed",
+  "realModelDownload": "not_executed",
+  "realModelInference": "not_executed"
+}

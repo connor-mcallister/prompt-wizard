@@ -1,6 +1,9 @@
 # Local classification and optional API assistance
 
-Prepared November 20, 2026. **Status: architecture proposal, not an implemented integration.** No model was downloaded or trained, no credential field or secret store was added, and no provider request was made for this plan. The offline wording rules and user-controlled guidance remain the working baseline.
+**Implemented through 0.14:** optional local classification, separate local writing proposals and guided browser-managed model downloads. This document retains the earlier design discussion; remote LLM/API integration remains proposed. See [current setup](LOCAL_CLASSIFIER_SETUP.md).
+
+
+Original planning note from November 20, 2026. **Status at that time: architecture proposal, not an implemented integration.** No model was downloaded or trained, no credential field or secret store was added, and no provider request was made for this plan. At that point, the offline wording rules and user-controlled guidance were the working baseline. The implementation status above supersedes that historical note.
 
 ## Three separate responsibilities
 

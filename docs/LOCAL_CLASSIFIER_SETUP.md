@@ -1,6 +1,6 @@
 # Optional local task classifier (BERT-family) · setup and limits
 
-Status: **optional local integrations; real-model behavior has not been revalidated for v0.13.1.** Aishwarya's supplied notes report a Chrome classifier trial on November 24, 2026, including a suggestion for "my python script crashes with a keyerror" and a 40-request evaluation. The historical results below use different thresholds from the current code. The test requests and example wordings were written by the same author, so those results are provisional. Current automated checks use simulated embeddings and writing outputs; they do not establish model accuracy or speed.
+Status: **optional local integrations; real-model behavior has not been revalidated for v0.14.** Aishwarya's supplied notes report a Chrome classifier trial on November 24, 2026, including a suggestion for "my python script crashes with a keyerror" and a 40-request evaluation. The historical results below use different thresholds from the current code. The test requests and example wordings were written by the same author, so those results are provisional. Current automated checks use simulated embeddings and writing outputs; they do not establish model accuracy or speed.
 
 ## What it does
 
@@ -12,7 +12,15 @@ After the person presses **Review** (and only if they ticked **Also suggest the 
 - Only the opening text of the draft is compared (code blocks removed, capped at 1,200 characters).
 - It is off by default. If the model files are missing or fail to load, the wizard reports that in one line and rules-only review continues.
 
-## One-time setup
+## One-time setup inside the plugin
+
+Basic review works immediately. There is no local terminal server to start. Open **Set up optional features** on the home page and choose the download you want. **Understand the task** adds task suggestions; **Suggest better wording** adds the separate writer. Chrome may ask for permission to download and store model files. Keep this wizard tab open while downloading; closing the setup dialog itself is fine.
+
+The download is saved in the extension's Chrome storage, checked before it becomes available, and usable without reloading the draft. The task-model option is enabled for this session after installation; its inference still waits for Review. Cancel, Retry and Remove download are available in the setup dialog. Prompt text is never sent with these requests.
+
+Browser downloads are specific to this extension and Chrome profile. They do not travel with source folders or Git. The older file installers below remain available as an alternative, and their files are also detected by the plugin.
+
+## Alternative: install files into the project folder
 
 The runtime (Transformers.js + ONNX Runtime WebAssembly) is bundled in `extension/vendor/`. The small task model needs a one-time download of about 23 MB; it is not stored in the repository.
 
@@ -34,7 +42,7 @@ All routes place the task-model files in `extension/models/all-MiniLM-L6-v2/` (g
 
 ## Manifest change
 
-`script-src 'self' 'wasm-unsafe-eval'` (was `'self'`). This allows the bundled WebAssembly runtime only. It does not allow `eval`, remote scripts or any new network host; `connect-src 'self'` is unchanged and no new permissions were added.
+Scripts remain restricted to bundled code and WebAssembly. In-plugin setup adds an optional download allowance for `https://huggingface.co/*` and `https://*.hf.co/*`, plus optional `unlimitedStorage` for model files. Chrome asks for these only after Download. The inference loader still refuses remote model requests. This does not add a server or a remote prompt-review API.
 
 ## Measure it before trusting it
 
@@ -67,7 +75,7 @@ Forty requests is a smoke test, not proof. Add more requests, written by other p
 ## Optional: "Suggest better wording" (local writing model)
 
 - Model: Qwen2.5-0.5B-Instruct, 8-bit ONNX (about 0.5 GB), run offline with WebAssembly. Verify the model license before redistributing it.
-- Install on Windows: double-click **Install writing model (Windows).cmd** in the extracted project folder. No Node or Python is needed. On Mac, use `bash "Install writing model (Mac).command"`; with Node 20+, use `npm run setup:model -- --writing`. Reload the extension and open a fresh wizard tab afterward.
+- Alternative installation on Windows: double-click **Install writing model (Windows).cmd** in the extracted project folder. No Node or Python is needed. On Mac, use `bash "Install writing model (Mac).command"`; with Node 20+, use `npm run setup:model -- --writing`. Reload the extension and open a fresh wizard tab afterward.
 - Use: Review, build the preview, open "Suggest better wording", click the button. Expect 15-60 seconds on a laptop CPU.
 - Checks: output is a proposal only. The validator compares fenced code, quoted text, number occurrences and supported numeric limits/ranges, and checks the recognized help boundary. It is not a general proof that meaning is preserved. Copy and Apply require the current source preview. Always read the suggestion before using it.
 - Input limit: previews longer than 2,400 characters are refused before the writing model is loaded. Nothing is silently truncated; shorten the preview or edit it manually.

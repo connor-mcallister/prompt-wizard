@@ -14,7 +14,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const python = process.argv[2];
 if (!python) throw new Error('Pass the Python executable as the first argument');
 const version = process.argv[3] ?? JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')).version;
-if (!['0.6.0', '0.7.0', '0.7.2', '0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1'].includes(version)) throw new Error('Unsupported release verification target');
+if (!['0.6.0', '0.7.0', '0.7.2', '0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1', '0.14.0'].includes(version)) throw new Error('Unsupported release verification target');
 const releasePath = `dist/ai-librarian-${version}.zip`;
 const read = async file => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 const sha256 = value => createHash('sha256').update(value).digest('hex');
@@ -42,14 +42,15 @@ if (manifest.version !== version || manifest.version !== (await read('package.js
 const baseline = await read('reviews/v0.4/baseline.json'), previous = await read('reviews/v0.4/validation.json');
 const originals = [baseline.archive, { file: previous.zip.path, sha256: previous.zip.sha256 }];
 if (version !== '0.6.0') { const v6 = await read('reviews/v0.6/validation.json'); originals.push({ file: v6.zip.path, sha256: v6.zip.sha256 }); }
-if (['0.7.2', '0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1'].includes(version)) { const v7 = await read('reviews/v0.7/validation.json'); originals.push({ file: v7.zip.path, sha256: v7.zip.sha256 }); }
-if (['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1'].includes(version)) { const v72 = await read('reviews/v0.7.2/validation.json'); originals.push({ file: v72.zip.path, sha256: v72.zip.sha256 }); }
-if (['0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1'].includes(version)) { const v8 = await read('reviews/v0.8/validation.json'); originals.push({ file: v8.zip.path, sha256: v8.zip.sha256 }); }
-if (['0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1'].includes(version)) { const v9 = await read('reviews/v0.9/validation.json'); originals.push({ file: v9.zip.path, sha256: v9.zip.sha256 }); }
-if (['0.11.0', '0.12.0', '0.13.0', '0.13.1'].includes(version)) { const v10 = await read('reviews/v0.10/validation.json'); originals.push({ file: v10.zip.path, sha256: v10.zip.sha256 }); }
-if (['0.12.0', '0.13.0', '0.13.1'].includes(version)) { const v11 = await read('reviews/v0.11/validation.json'); originals.push({ file: v11.zip.path, sha256: v11.zip.sha256 }); }
-if (['0.13.0', '0.13.1'].includes(version)) { const v12 = await read('reviews/v0.12/validation.json'); originals.push({ file: v12.zip.path, sha256: v12.zip.sha256 }); }
-if (version === '0.13.1') { const v13 = await read('reviews/v0.13/validation.json'); originals.push({ file: v13.zip.path, sha256: v13.zip.sha256 }); }
+if (['0.7.2', '0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1', '0.14.0'].includes(version)) { const v7 = await read('reviews/v0.7/validation.json'); originals.push({ file: v7.zip.path, sha256: v7.zip.sha256 }); }
+if (['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1', '0.14.0'].includes(version)) { const v72 = await read('reviews/v0.7.2/validation.json'); originals.push({ file: v72.zip.path, sha256: v72.zip.sha256 }); }
+if (['0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1', '0.14.0'].includes(version)) { const v8 = await read('reviews/v0.8/validation.json'); originals.push({ file: v8.zip.path, sha256: v8.zip.sha256 }); }
+if (['0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1', '0.14.0'].includes(version)) { const v9 = await read('reviews/v0.9/validation.json'); originals.push({ file: v9.zip.path, sha256: v9.zip.sha256 }); }
+if (['0.11.0', '0.12.0', '0.13.0', '0.13.1', '0.14.0'].includes(version)) { const v10 = await read('reviews/v0.10/validation.json'); originals.push({ file: v10.zip.path, sha256: v10.zip.sha256 }); }
+if (['0.12.0', '0.13.0', '0.13.1', '0.14.0'].includes(version)) { const v11 = await read('reviews/v0.11/validation.json'); originals.push({ file: v11.zip.path, sha256: v11.zip.sha256 }); }
+if (['0.13.0', '0.13.1', '0.14.0'].includes(version)) { const v12 = await read('reviews/v0.12/validation.json'); originals.push({ file: v12.zip.path, sha256: v12.zip.sha256 }); }
+if (['0.13.1', '0.14.0'].includes(version)) { const v13 = await read('reviews/v0.13/validation.json'); originals.push({ file: v13.zip.path, sha256: v13.zip.sha256 }); }
+if (version === '0.14.0') { const v131 = await read('reviews/v0.13.1/validation.json'); originals.push({ file: v131.zip.path, sha256: v131.zip.sha256 }); const windows = await read('reviews/v0.13.1/windows-install-validation.json'); originals.push({ file: windows.archive, sha256: windows.sha256 }); }
 for (const archive of originals) if (sha256(await readFile(path.join(root, archive.file))) !== archive.sha256) throw new Error('A historical package changed');
 const referenceBytes = await readFile(path.join(root, 'extension/data/reference.json'));
 const referenceText = referenceBytes.toString('utf8').replace(/\r\n/g, '\n');
@@ -106,7 +107,7 @@ const examples = cases.map(([id, input]) => {
 });
 await writeFile(path.join(root, out, 'examples.json'), JSON.stringify({ type: 'fictional local executable examples; not browser or participant observations', examples }, null, 2) + '\n');
 const coverage = analyzePrompt({ prompt: 'help' }, snapshot);
-const depthRelease = ['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1'].includes(version);
+const depthRelease = ['0.8.0', '0.9.0', '0.10.0', '0.11.0', '0.12.0', '0.13.0', '0.13.1', '0.14.0'].includes(version);
 const expectedCheckCount = depthRelease ? 47 : 21;
 const exercisedProfiles = [...new Set(examples.flatMap(example => example.taskDepth?.profiles?.map(profile => profile.id) ?? []))].sort();
 if (depthRelease && exercisedProfiles.length !== 13) throw new Error('The release examples must exercise all 13 task profiles');
@@ -120,7 +121,7 @@ const validation = {
   localCheckCount: expectedCheckCount, criteriaCoverage: coverage.coverageSummary, taskProfiles: depthRelease ? exercisedProfiles : [], historicalArchives: originals,
   artifacts: [`${out}/node-tests.tap`, `${out}/reference-tests.txt`, `${out}/examples.json`, `${out}/criteria-coverage.json`],
   browser: { status: 'not_executed', reason: 'The user-requested Chrome connection blocks extension pages. No alternate or headless browser used; maintained runners syntax-checked only.' },
-  limits: ['Local English wording checks and model suggestions can miss or misinterpret requests', 'Model unit tests use simulated embeddings/generation; real model inference and output quality not verified in this run', 'No source-criterion pass, provider grade or numerical prompt score', 'No installed layout, keyboard, screen-reader or live capture confirmation', 'No human study, recommendation validity or improved-learning/output claim'],
+  limits: ['Local English wording checks and model suggestions can miss or misinterpret requests', 'Managed setup uses in-memory Cache Storage and fictional download fixtures in automated tests; actual Chrome permission UI, large browser downloads and inference/output quality not verified in this run', 'No source-criterion pass, provider grade or numerical prompt score', 'No installed layout, keyboard, screen-reader or live capture confirmation', 'No human study, recommendation validity or improved-learning/output claim'],
   checks, files,
 };
 await writeFile(path.join(root, out, 'validation.json'), JSON.stringify(validation, null, 2) + '\n');

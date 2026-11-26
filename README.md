@@ -6,7 +6,7 @@
 
 Spot missing details, untangle conflicting instructions, and shape a prompt you can review, edit and copy. The wizard guides you through one point at a time. You decide what stays.
 
-**Chrome extension** · **Works offline** · **No API key needed** · **Class prototype v0.13.1**
+**Chrome extension** · **Works offline** · **No API key needed** · **Class prototype v0.14.0**
 
 [Get started](#get-started) · [Try the demo](#try-the-demo) · [Review with your group](#review-with-your-group)
 
@@ -16,25 +16,29 @@ Spot missing details, untangle conflicting instructions, and shape a prompt you 
 
 ## Get started
 
-All you need is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.13.1.zip) includes the extension, optional model installers and a short INSTALL.txt guide.
+All you need is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.14.0.zip) includes the extension and a short INSTALL.txt guide. Model setup is available on the plugin home page.
 
 1. **Download the project.** Extract it first if you received a ZIP.
 2. **Open Chrome's extensions page:** `chrome://extensions`.
 3. Turn on **Developer mode**, choose **Load unpacked**, and select the project's **`extension` folder**—the one containing `manifest.json`.
 4. Open **AI Librarian · Prompt Wizard** from Chrome's extensions menu. Pin it for easy access.
-5. Check that the sidebar shows **PROTOTYPE 0.13.1**.
+5. Check that the sidebar shows **PROTOTYPE 0.14.0**.
 
 No coding setup or API account is required. For an extension-only ZIP from `dist/`, select its extracted folder containing `manifest.json` instead.
 
 > **Start simple.** Choose **Beginner**. **Intermediate** and **Experienced** add explanation; the checks stay the same. **Why this point?** and **More tools and references** are always available.
 
-### Optional local models
+### Add optional features inside the plugin
 
-The ordinary review works immediately. Two optional models add a task-category suggestion and a separate **Suggest better wording** proposal. After a one-time download, they run locally.
+Basic review is ready immediately. **No local server, terminal, Node, Python or API key is needed to use the plugin.**
 
-**On Windows:** extract the whole project ZIP first, then double-click **Install model (Windows).cmd** in the project folder to download the small task model (about 23 MB). No Node, Python or administrator setup is needed. Reload the extension at `chrome://extensions`, open a fresh wizard tab and tick **Also suggest the task with the local model** before reviewing.
+1. On the home page, choose **Set up optional features**.
+2. Download **Understand the task** (about 23 MB) for task suggestions. The separate **Suggest better wording** download is optional and larger (about 0.5 GB).
+3. If Chrome asks, allow the model download and storage. Keep the wizard tab open until it finishes. Return to your draft; no reload is needed after this setup.
 
-For the optional writing feature, use **Install writing model (Windows).cmd** instead (about 0.5 GB). These helpers download model files; load the Chrome extension using **Get started** above if it is not installed yet. You choose whether to run a model and accept its suggestion. Follow the [model setup guide](docs/LOCAL_CLASSIFIER_SETUP.md) for Mac instructions and more detail. Real writing-model quality is still unverified; always read its proposal.
+Downloads come from Hugging Face and stay in this extension's Chrome storage. Your prompt is not sent. You can cancel, retry or remove browser downloads in the same setup area. Once downloaded, model use works offline. Suggestions still need your review; model quality and speed remain experimental.
+
+The [setup guide](docs/LOCAL_CLASSIFIER_SETUP.md) covers details and the older Windows/Mac file installers, which remain an alternative.
 
 ## Try the demo
 
@@ -105,6 +109,6 @@ Local wording rules and model suggestions can miss or misread a request; a quiet
 Looking for more detail?
 
 - [Technical guide](docs/TECHNICAL_GUIDE.md) — development, capture, preferences and evidence.
-- [Release notes](docs/REVISION_0.13.1.md) — current changes and manual checks.
+- [Release notes](docs/REVISION_0.14.0.md) — current changes and manual checks.
 - [Build status](docs/BUILD_STATUS.md) — what has been checked and what remains unverified.
 - [BERT and API plan](docs/CLASSIFIER_AND_API_PLAN.md) — the proposed next stage.

@@ -118,10 +118,11 @@ test('loader configures offline-only, single-thread local runtime and returns an
   resetEmbedderForTests();
 });
 
-test('manifest allows WebAssembly only: no unsafe-eval, remote script hosts or new network access', () => {
+test('manifest keeps scripts local while optional setup has a bounded download allowance', () => {
   const csp = manifest.content_security_policy.extension_pages;
   assert.match(csp, /script-src 'self' 'wasm-unsafe-eval'/);
-  assert.doesNotMatch(csp, /'unsafe-eval'|https?:/);
+  const scripts = csp.split(';').find(part => part.trim().startsWith('script-src'));
+  assert.doesNotMatch(scripts, /'unsafe-eval'|https?:/);
   assert.match(csp, /connect-src 'self'/);
   assert.deepEqual(manifest.permissions, ['activeTab', 'scripting', 'storage']);
 });

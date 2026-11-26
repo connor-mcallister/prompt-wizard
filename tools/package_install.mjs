@@ -63,15 +63,19 @@ entries.push({ name: 'INSTALL.txt', body: Buffer.from(`PROMPT WIZARD ${version} 
   + '3. Select the extension folder inside this extracted download.\r\n'
   + `4. Open AI Librarian / Prompt Wizard and check PROTOTYPE ${version}.\r\n`
   + 'The ordinary review works without installing any models. Keep the extracted folder: Chrome reads its files.\r\n\r\n'
-  + 'OPTIONAL LOCAL MODELS\r\n'
-  + 'For task suggestions, double-click Install model (Windows).cmd (about 23 MB).\r\n'
-  + 'For Suggest better wording, double-click Install writing model (Windows).cmd (about 0.5 GB).\r\n'
-  + 'Internet is needed for these downloads. Afterward the optional models run locally.\r\n'
-  + 'These helpers use Windows PowerShell and curl.exe; no Node, Python, API key or administrator installation is needed.\r\n'
-  + 'When installation finishes, return to chrome://extensions, click Reload on Prompt Wizard, and open a fresh wizard tab.\r\n'
-  + 'Enable Also suggest the task with the local model before Review for classification.\r\n'
-  + 'For writing, build a current valid preview first, then open Suggest better wording.\r\n\r\n'
-  + 'The model helpers download model files; Chrome extension installation remains the manual Load unpacked step above.\r\n'
+  + "OPTIONAL FEATURES - SET UP INSIDE CHROME\r\n"
+  + "On the plugin home page, choose Set up optional features.\r\n"
+  + "Download Understand the task (about 23 MB) or the separate optional writer (about 0.5 GB).\r\n"
+  + "Allow the model download/storage if Chrome asks. Keep the wizard tab open until setup finishes.\r\n"
+  + "You can close the setup dialog and continue basic review while downloading. No reload is needed afterward.\r\n"
+  + "Browser setup needs no Node, Python, API key or administrator installation, and no terminal server.\r\n"
+  + "The one-time downloads come from Hugging Face; prompts are not sent. Afterward models run locally.\r\n"
+  + "\r\n"
+  + "ALTERNATIVE FILE INSTALLERS\r\n"
+  + "Install model (Windows).cmd downloads task-model files into this folder.\r\n"
+  + "Install writing model (Windows).cmd downloads writing-model files into this folder.\r\n"
+  + "These alternatives also need no Node or Python. Reload the extension after a file-based installation.\r\n"
+  + "\r\n"
   + 'Read model suggestions before using them. Real model quality and speed are still being evaluated.\r\n') });
 entries.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 

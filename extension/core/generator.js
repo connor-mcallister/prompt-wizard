@@ -3,16 +3,12 @@
  * "Suggest better wording" click. It runs in this page with WebAssembly: no network, no account.
  * If its files are missing or it fails, the caller receives { ok:false } and nothing else changes.
  */
-import { RUNTIME_ASSETS, firstMissingAsset, loadTransformers, describeLoadError, resetRuntimeForTests } from './runtime.js';
+import { RUNTIME_ASSETS, LOCAL_MODEL_ASSETS, firstMissingAsset, loadTransformers, describeLoadError, resetLocalRuntime } from './runtime.js';
 
 export const WRITER_FOLDER = 'Qwen2.5-0.5B-Instruct';
 export const WRITER_ASSETS = Object.freeze([
   ...RUNTIME_ASSETS,
-  `models/${WRITER_FOLDER}/config.json`,
-  `models/${WRITER_FOLDER}/generation_config.json`,
-  `models/${WRITER_FOLDER}/tokenizer.json`,
-  `models/${WRITER_FOLDER}/tokenizer_config.json`,
-  `models/${WRITER_FOLDER}/onnx/model_quantized.onnx`,
+  ...LOCAL_MODEL_ASSETS.writing,
 ]);
 
 let loading = null;
@@ -21,13 +17,14 @@ let loading = null;
  * @returns {Promise<{ok:true, generate:(messages:object[], options?:{signal?:AbortSignal, maxNewTokens?:number, onText?:(chunk:string)=>void})=>Promise<string>}
  *   |{ok:false, code:string, message:string, detail?:string}>}
  */
-export function loadLocalGenerator({ fetchImpl = globalThis.fetch?.bind(globalThis), importImpl } = {}) {
-  loading ??= (async () => {
+export function loadLocalGenerator({ fetchImpl = globalThis.fetch?.bind(globalThis), importImpl, manager } = {}) {
+  if (loading) return loading;
+  const attempt = (async () => {
     if (!fetchImpl) return { ok: false, code: 'UNSUPPORTED', message: 'This browser cannot load the local writing model.' };
-    const missing = await firstMissingAsset(WRITER_ASSETS, fetchImpl);
-    if (missing) return { ok: false, code: 'WRITER_NOT_INSTALLED', message: 'The local writing model is not installed (about 0.5 GB). Run the writing-model installer, then reload the extension.', missing };
+    const missing = await firstMissingAsset(WRITER_ASSETS, fetchImpl, { manager });
+    if (missing) return { ok: false, code: 'WRITER_NOT_INSTALLED', message: 'The local writing model is not installed yet. Open Set up optional features on the home page to install it (about 0.5 GB).', missing };
     try {
-      const transformers = await loadTransformers({ importImpl });
+      const transformers = await loadTransformers({ importImpl, fetchImpl, manager });
       const { pipeline, TextStreamer, InterruptableStoppingCriteria } = transformers;
       const writer = await pipeline('text-generation', WRITER_FOLDER, { dtype: 'q8', device: 'wasm' });
       const generate = async (messages, { signal, maxNewTokens = 400, onText } = {}) => {
@@ -53,7 +50,10 @@ export function loadLocalGenerator({ fetchImpl = globalThis.fetch?.bind(globalTh
       return { ok: false, code: 'WRITER_LOAD_FAILED', message: 'The local writing model could not start. Everything else still works.', detail: describeLoadError(error, 'writing model') };
     }
   })();
-  return loading;
+  loading = attempt;
+  attempt.then(result => { if (!result.ok && loading === attempt) loading = null; }, () => { if (loading === attempt) loading = null; });
+  return attempt;
 }
 
-export function resetGeneratorForTests() { loading = null; resetRuntimeForTests(); }
+export function resetLocalGenerator() { loading = null; }
+export function resetGeneratorForTests() { resetLocalGenerator(); resetLocalRuntime(); }

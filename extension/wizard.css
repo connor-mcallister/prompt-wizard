@@ -54,3 +54,25 @@
 .guidance-control{display:grid;grid-template-columns:auto minmax(230px,340px);gap:6px 14px;align-items:center;margin:22px 0 0;max-width:760px}.guidance-control label{margin:0;font-size:12px}.guidance-control p{grid-column:2;margin:0}.guidance-control select{font-size:12px}.guidance-experienced,.guidance-intermediate{display:none}body[data-guidance-level="intermediate"] .guidance-intermediate{display:block}body[data-guidance-level="experienced"] .guidance-experienced{display:block}body[data-guidance-level="beginner"] .guidance-expanded{display:none}body[data-guidance-level="beginner"]:not(.show-all-tools) [data-secondary-tool]{display:none}#more-tools{grid-column:1/-1;text-align:center}body:not([data-guidance-level="beginner"]) #more-tools,body.show-all-tools #more-tools{display:none}.guidance-essential{font-size:13px;line-height:1.6;color:var(--ink)}.guidance-matched{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid #bccfba;margin:10px 0;padding:8px 12px;background:white}.conflict-actions{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.conflict-actions button{font-size:12px}.criterion-references{padding-left:10px;margin-top:14px}.criterion-references>summary{font-size:11px;font-weight:400}.examples-dialog,.problem-dialog{width:min(840px,calc(100vw - 32px));max-width:840px;max-height:88vh;overflow:auto;padding:0 24px 24px;border-radius:15px}.example-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.example-choice{text-align:left;padding:13px}.example-choice[aria-pressed="true"]{border-color:#779b70;background:#edf4e8}.examples-dialog .prompt-text{max-height:290px;margin:15px 0;font-size:13px}.examples-dialog #load-example{margin-top:3px}.problem-excerpt{padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:#f5f8f1;margin:12px 0}.problem-excerpt blockquote{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0;font-size:14px}.problem-excerpt .helper{margin:0}.resolution-choices{display:flex;flex-wrap:wrap;gap:9px}.problem-dialog #problem-state{font-size:12px}.problem-dialog #problem-resolution{margin:18px 0;padding:17px;background:#eef5e9;border-radius:9px}.problem-dialog #problem-word-limit{max-width:180px;margin:8px 10px 8px 0}.problem-dialog .tools-heading h2{font-size:23px}.refinement-evidence .refinement-explanation{margin-top:8px}
 @media(max-width:660px){.guidance-control{display:block}.guidance-control select{margin:7px 0}.guidance-control p{margin:0}.example-choices{grid-template-columns:1fr}.examples-dialog,.problem-dialog{width:calc(100vw - 20px);max-height:92vh;padding:0 16px 18px}.conflict-actions{gap:7px}.resolution-choices{display:grid}.problem-dialog .tools-heading h2{font-size:20px}}
 body[data-guidance-level="beginner"] .refinement-card #help-level-field{display:none}.refinement-excerpt{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid #bccfba;margin:10px 0;padding:8px 12px;background:#fff}
+
+/* One discoverable setup entry; optional downloads stay out of the prompt flow. */
+.model-setup-home{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid #d7e2d1;border-radius:10px;background:#f0f5eb;padding:16px 19px;margin:0 0 20px}
+.model-setup-home h2{font:600 15px/1.4 'Segoe UI',Arial,sans-serif;margin:0 0 4px}
+.model-setup-home p{font-size:12px;margin:3px 0;color:var(--muted)}
+.model-setup-home .small{font-size:11px}
+.model-setup-home>button{flex-shrink:0;min-height:42px}
+.model-setup-dialog{width:min(740px,calc(100vw - 32px));max-width:740px;max-height:88vh;overflow:auto;padding:0 24px 22px;background:#fff}
+.model-setup-dialog .tools-heading{margin-bottom:14px}
+.model-setup-dialog .tools-heading h2{font-size:24px}
+.setup-download-note{font-size:12px;color:var(--muted);padding:12px 14px;background:#f3f6ef;border-radius:8px;margin:14px 0}
+.model-setup-features{display:grid;gap:14px;margin-top:16px}
+.setup-feature{border:1px solid var(--line);border-radius:10px;padding:17px 18px;background:#fff}
+.setup-feature-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.setup-feature h3{font:600 16px/1.4 'Segoe UI',Arial,sans-serif;margin:0}
+.setup-feature-status{font-size:13px;font-weight:600;color:var(--green);margin:13px 0 9px;overflow-wrap:anywhere}
+.setup-feature progress{display:block;width:100%;height:10px;accent-color:var(--green);margin:10px 0 14px}
+.setup-feature-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.setup-feature-actions button{font-size:12px;min-height:38px}
+.setup-feature .helper.small{margin-bottom:0}
+.setup-stay-open{margin:17px 0 0}
+@media(max-width:660px){.model-setup-home{align-items:stretch;flex-direction:column;gap:10px;padding:14px}.model-setup-home>button{align-self:start}.model-setup-dialog{width:calc(100vw - 20px);max-height:92vh;padding:0 16px 18px}.model-setup-dialog .tools-heading h2{font-size:21px}.setup-feature{padding:15px}.setup-feature-heading{align-items:start;flex-direction:column}.setup-feature-actions button{min-height:42px}}
