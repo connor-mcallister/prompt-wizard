@@ -10,6 +10,7 @@ const { version } = JSON.parse(await fs.readFile(path.join(base, 'package.json')
 if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('A numeric semantic package version is required');
 const manifest = JSON.parse(await fs.readFile(path.join(root, 'manifest.json'), 'utf8'));
 if (manifest.version !== version) throw new Error('Package and extension versions must match');
+if (version.localeCompare('0.15.0', 'en', { numeric: true }) >= 0) await import('./package_companion.mjs');
 const archiveName = `ai-librarian-${version}.zip`;
 const files = [];
 async function walk(dir) {

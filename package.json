@@ -1,6 +1,6 @@
 {
   "name": "ai-librarian-prototype",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "private": true,
   "type": "module",
   "description": "INFO 693 local-first manual prompt review Chrome extension",
@@ -9,6 +9,7 @@
     "preview": "node tools/preview.mjs",
     "package": "node tools/package.mjs",
     "package:windows": "node tools/package_install.mjs",
+    "package:companion": "node tools/package_companion.mjs",
     "setup:model": "node tools/setup_model.mjs",
     "evaluate:classifier": "node tools/evaluate_classifier.mjs",
     "save:draft": "node tools/save_snapshot.mjs"

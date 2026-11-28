@@ -11,6 +11,7 @@ const { version } = JSON.parse(await fs.readFile(path.join(base, 'package.json')
 if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('A numeric semantic package version is required');
 const manifest = JSON.parse(await fs.readFile(path.join(extension, 'manifest.json'), 'utf8'));
 if (manifest.version !== version) throw new Error('Package and extension versions must match');
+if (version.localeCompare('0.15.0', 'en', { numeric: true }) >= 0) await import('./package_companion.mjs');
 
 const installerFiles = [
   'Install model (Windows).cmd',
@@ -70,6 +71,13 @@ entries.push({ name: 'INSTALL.txt', body: Buffer.from(`PROMPT WIZARD ${version} 
   + "You can close the setup dialog and continue basic review while downloading. No reload is needed afterward.\r\n"
   + "Browser setup needs no Node, Python, API key or administrator installation, and no terminal server.\r\n"
   + "The one-time downloads come from Hugging Face; prompts are not sent. Afterward models run locally.\r\n"
+  + "\r\nOPTIONAL PERSONAL API CONNECTION\r\n"
+  + "Choose Connect AI service on the home page, then Setup instructions.\r\n"
+  + "Download/extract the companion, run its installer and supply this extension's ID.\r\n"
+  + "Choose Add a connection and enter your key in the companion window.\r\n"
+  + "Windows uses its built-in .NET compiler. No terminal server needs to stay open.\r\n"
+  + "Keys go in the operating system credential store; no key is included in this bundle.\r\n"
+  + "API help uses your paid account only after Preview request and Send this request.\r\n"
   + "\r\n"
   + "ALTERNATIVE FILE INSTALLERS\r\n"
   + "Install model (Windows).cmd downloads task-model files into this folder.\r\n"

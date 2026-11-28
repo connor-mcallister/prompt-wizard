@@ -6,6 +6,8 @@ import { RevisionSession } from '../extension/core/revision-session.js';
 test('a new source clears unrelated context, answers, selections, model and proposal without altering the prior workspace', () => {
   const previous = { prompt: 'Old task', context: 'Old class context', goal: 'Old goal', helpLevel: 'hints_only', product: 'ChatGPT', currentModel: 'Old version', taskCorrection: { id: 'debugging' }, capturedContext: { product: 'ChatGPT' }, revision: { answers: [{ questionId: 'context', answer: 'Old context' }], candidate: { text: 'Old proposal' } }, suggestions: [{ id: 'context', text: 'Old addition', selected: true }], reviewResult: { ranking: ['Old result'] }, analysis: { signature: 'old' }, reviewedAnalysisInput: { prompt: 'Old task' }, reviewedComparison: 'old' };
   const saved = structuredClone(previous);
+  previous.apiSelectedInstructions = [{ id: 'ai-old', purpose: 'Old feedback', text: 'Unrelated instruction.' }];
+  saved.apiSelectedInstructions = structuredClone(previous.apiSelectedInstructions);
   previous.currentPointId = 'question-old'; previous.skippedQuestionIds = ['old']; previous.questionIds = ['old']; previous.questionDefinitions = [{ id: 'old' }];
   Object.assign(saved, { currentPointId: 'question-old', skippedQuestionIds: ['old'], questionIds: ['old'], questionDefinitions: [{ id: 'old' }] });
   previous.promptBuilder = { selected: ['audience'], values: { audience: 'My old class group.' } };
@@ -15,6 +17,7 @@ test('a new source clears unrelated context, answers, selections, model and prop
   assert.equal(fresh.prompt, 'New independent draft'); assert.equal(fresh.context, ''); assert.equal(fresh.goal, '');
   assert.equal(fresh.helpLevel, 'unspecified'); assert.equal(fresh.currentModel, ''); assert.equal(fresh.taskCorrection, null);
   assert.deepEqual(fresh.revision, { answers: [], candidate: null }); assert.deepEqual(fresh.suggestions, []);
+  assert.deepEqual(fresh.apiSelectedInstructions, []);
   assert.equal(fresh.currentPointId, null); assert.deepEqual(fresh.skippedQuestionIds, []); assert.deepEqual(fresh.questionIds, []); assert.deepEqual(fresh.questionDefinitions, []);
   assert.deepEqual(fresh.promptBuilder, { selected: [], values: {} });
   for (const field of ['reviewResult', 'analysis', 'reviewedAnalysisInput', 'reviewedComparison']) assert.equal(fresh[field], null);
@@ -34,6 +37,7 @@ test('session clearing is consequential only when draft or composition work exis
   for (const state of [{ prompt: 'draft' }, { originalPrompt: 'first draft' }, { hasHistory: true }, { context: 'background' }, { goal: 'result' }, { helpLevel: 'hints_only' }, { revision: { answers: [{ answer: 'context' }] } }, { revision: { candidate: { text: '' } } }]) assert.equal(hasSessionWork(state), true);
   assert.equal(hasSessionWork({ promptBuilder: { selected: [], values: { audience: 'A reader description entered before Review.' } } }), true, 'Closing optional tools does not discard unsent detail work before the first review');
   assert.equal(hasSessionWork({ promptBuilder: { selected: ['audience'], values: { audience: '  ' } } }), false);
+  assert.equal(hasSessionWork({ apiSelectedInstructions: [{ id: 'ai-kept', text: 'A selected instruction.' }] }), true);
 });
 
 test('wizard undo can restore consumed answers and an edited proposal without saving them externally', () => {

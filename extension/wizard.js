@@ -26,6 +26,8 @@ import { requestRewrite, MAX_REWRITE_INPUT_CHARS } from './core/rewriter.js';
 import { browserModels, MODEL_CATALOG } from './core/browser-models.js';
 import { getLocalModelStatus } from './core/runtime.js';
 import { createModelSetup } from './ui/model-setup.js';
+import { createNativeCompanion } from './core/native-companion.js';
+import { createApiAssistance } from './ui/api-assistance.js';
 
 const $ = id => document.getElementById(id);
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -49,6 +51,7 @@ let previewConflictKey = '';
 let toolsReturnTarget = null;
 let guidanceLevel = 'beginner';
 let exampleChoice = null, returnExampleFocus = true;
+let apiAssistance = null, apiSelectedInstructions = [];
 let activeProblem = null, returnProblemFocus = true;
 const tools = createToolsDialog({ dialog: $('optional-tools-dialog'), menu: $('tools-menu'), title: $('optional-tools-title'),
   back: $('tools-back'), closeButton: $('close-tools'), panes: [...document.querySelectorAll('[data-tool-pane]')],
@@ -197,10 +200,11 @@ function compositionInput() {
       id: box.dataset.suggestion,
       purpose: activeSuggestions.find(s => s.id === box.dataset.suggestion)?.purpose ?? 'Selected instruction',
       text: $(`text-${box.dataset.suggestion}`).value,
-    })).concat(details.suggestions),
+    })).concat(details.suggestions, apiSelectedInstructions.filter(item => item.selected !== false)),
   };
 }
 function updateRevisionState() {
+  apiAssistance?.invalidateIfChanged();
   const selectedBoxes = [...document.querySelectorAll('[data-suggestion]:checked')];
   const selectedCount = selectedBoxes.filter(box => $(`text-${box.dataset.suggestion}`).value.trim()).length;
   const emptyCount = selectedBoxes.length - selectedCount;
@@ -290,6 +294,7 @@ function captureWorkspace() {
     prompt: $('prompt').value, context: $('revision-context').value, goal: $('revision-goal').value, helpLevel: $('help-level').value,
     product: $('product').value, currentModel: $('current-model').value, capturedContext: clone(capturedContext), taskCorrection: clone(taskCorrection),
     revision: revisionSession.capture(),
+    apiSelectedInstructions: clone(apiSelectedInstructions),
     suggestions: [...document.querySelectorAll('[data-suggestion]')].map(box => ({ id: box.dataset.suggestion, selected: box.checked, text: $(`text-${box.dataset.suggestion}`).value })),
     suggestionDefinitions: clone(activeSuggestions),
     questionIds: [...document.querySelectorAll('[data-question-id] textarea')].map(field => field.id.replace(/^question-/, '')),
@@ -314,6 +319,7 @@ function showCandidate() {
   $('revision-notes').append(notes); updateRevisionState();
 }
 function restoreWorkspace(state) {
+  apiAssistance?.clear(); apiSelectedInstructions = clone(state.apiSelectedInstructions ?? []);
   clearRewrite(); hideTaskSuggestion(); classifierStatus('');
   promptBuilderState = sanitizePromptBuilder(state.promptBuilder ?? {
     selected: ['goal', 'context'].filter(id => String(state[id] ?? '').trim()), values: { goal: state.goal ?? '', context: state.context ?? '' },
@@ -433,6 +439,20 @@ function renderHelpOptions(taskId) {
 }
 function renderAnswers() { renderRefinementFlow(); }
 function renderRefinementFlow() {
+  const savedAi = $('saved-ai-instructions');
+  savedAi.replaceChildren(); savedAi.hidden = !apiSelectedInstructions.length;
+  if (apiSelectedInstructions.length) {
+    savedAi.append(node('h3', 'Instructions you kept from AI feedback'));
+    for (const instruction of apiSelectedInstructions) {
+      const label = node('label'), check = node('input'); check.type = 'checkbox'; check.checked = instruction.selected !== false;
+      label.append(check, document.createTextNode(instruction.purpose || 'Optional instruction'));
+      const field = node('textarea'); field.value = instruction.text; field.setAttribute('aria-label', instruction.purpose || 'Saved AI instruction');
+      check.addEventListener('change', () => { instruction.selected = check.checked; updateRevisionState(); });
+      field.addEventListener('input', () => { instruction.text = field.value; updateRevisionState(); });
+      savedAi.append(label, field);
+    }
+    savedAi.append(node('p', 'Uncheck to leave an instruction out of the next build. Your edited wording stays here for this draft.', 'helper small'));
+  }
   // Park the one real selector before replacing cards that may contain it.
   $('help-level-home').append($('help-level-field'));
   // Reuse the same goal/context editors when the surrounding cards refresh.
@@ -858,6 +878,7 @@ async function capture() {
   finally { $('capture').disabled = false; }
 }
 function resetSession(announce = true) {
+  apiAssistance?.clear(); apiSelectedInstructions = [];
   tools.close(false);
   returnExampleFocus = false; returnProblemFocus = false;
   if ($('examples-dialog').open) $('examples-dialog').close();
@@ -877,7 +898,7 @@ function resetSession(announce = true) {
   renderQuestions([]); renderSuggestions([], []); $('ranking').replaceChildren(); $('audit').textContent = '';
   $('policy-view').replaceChildren(); $('calculations-view').replaceChildren(); $('source-view').replaceChildren(); $('unranked').replaceChildren(); $('current-model-result').replaceChildren();
   $('response-checks-view').replaceChildren(); $('response-checks').hidden = true; $('response-checks').open = false;
-  $('task-description').value = ''; fillTaskControls('general'); renderHelpOptions('general'); $('task-method').textContent = ''; $('ranking-summary').textContent = ''; $('review-settings').textContent = ''; $('limitations').replaceChildren(); $('stale').hidden = true; $('remote-content').hidden = true; $('remote-payload').textContent = '';
+  $('task-description').value = ''; fillTaskControls('general'); renderHelpOptions('general'); $('task-method').textContent = ''; $('ranking-summary').textContent = ''; $('review-settings').textContent = ''; $('limitations').replaceChildren(); $('stale').hidden = true;
   setVisible(false); selectedId = defaultId; renderPresets(); fillSettings(selected()?.settings ?? neutral()); promptEdited();
   if (announce) { status('A fresh start: your draft, revisions and review have been cleared. Saved preferences are still available.'); goTo('draft', 'prompt'); }
 }
@@ -1065,23 +1086,6 @@ $('delete-preset').addEventListener('click', async () => {
   const before = clone(presets), prior = defaultId, settings = effective(); presets = presets.filter(x => x.id !== p.id); if (defaultId === p.id) defaultId = ''; selectedId = '';
   if (!await persist()) { presets = before; defaultId = prior; selectedId = p.id; } else status('Preset deleted. Current settings are temporary; new sessions use the remaining default or neutral settings.'); renderPresets(); fillSettings(settings); stale();
 });
-$('remote-preview').addEventListener('click', () => {
-  const prefs = effective();
-  $('remote-payload').replaceChildren(renderSection({ title: 'Preview only — nothing is being sent', paragraphs: ['There is no connected service or Send action. This shows the draft and preferences an optional connection could use.'], facts: [{ label: 'Recipient', value: 'No service connected' }], sections: [
-    { title: 'Your current draft', paragraphs: [$('prompt').value || 'No draft entered'] },
-    { title: 'Latest task interpretation', paragraphs: [result?.interpretation.label ?? 'No review yet'] },
-    { title: 'Preferences', facts: [
-      { label: 'Answer format suggestions', value: prefs.offerFormat ? 'On' : 'Off' },
-      { label: 'Questions about context', value: prefs.offerContext ? 'On' : 'Off' },
-      { label: 'Check assumptions', value: prefs.offerAssumptions ? 'On' : 'Off' },
-      { label: 'Priority', value: prefs.priority === 'performance' ? 'Relevant published test results' : prefs.priority === 'cost' ? 'Lower cost requested; prices unavailable' : 'Faster answers requested; timings unavailable' },
-      { label: 'Verified free access required', value: prefs.requireVerifiedFree ? 'Yes' : 'No' },
-      { label: 'Families left out', value: prefs.excludedFamilies.join(', ') || 'None' },
-    ] },
-  ] }));
-  $('remote-content').hidden = false; status('Preview only. No service is connected and nothing was sent.');
-});
-$('cancel-remote').addEventListener('click', () => { $('remote-content').hidden = true; $('remote-payload').textContent = ''; status('Optional request preview closed. Nothing was sent.'); });
 window.addEventListener('pagehide', () => resetSession(false));
 $('technical-details').addEventListener('toggle', refreshTechnicalData);
 for (const link of document.querySelectorAll('.nav-item')) link.addEventListener('click', event => {
@@ -1103,6 +1107,28 @@ function modelAssetsChanged(id, installed) {
     ? id === 'classifier' ? 'Task helper downloaded. Choose Review my prompt when you are ready.' : 'Writing helper downloaded. Build a preview, then choose Suggest better wording.'
     : 'Browser download removed. Your draft and saved preferences are unchanged.');
 }
+
+apiAssistance = createApiAssistance({
+  document, client: createNativeCompanion(), getGuidanceLevel: () => guidanceLevel,
+  getInput: () => ({ ...analysisInput(), preview: revisionSession.candidate?.text ?? '', preferences: effective(),
+    task: taskCorrection ? { taskId: taskCorrection.id, label: taskCorrection.description } : { taskId: result?.interpretation?.taskId ?? 'general', label: result?.interpretation?.label ?? '' } }),
+  getFindings: () => snapshot && $('prompt').value.trim() ? analyzePrompt(analysisInput(), snapshot).findings ?? [] : [],
+  canRewrite: () => revisionSession.canUse(compositionInput()) && !analyzePrompt({ prompt: revisionSession.candidate?.text ?? '' }, snapshot).findings.some(finding => ['help-boundary-conflict', 'length-conflict', 'rewrite-scope-conflict'].includes(finding.id)),
+  onKeepDetails: ({ answers, suggestions }) => {
+    rememberWizardChange();
+    for (const answer of answers) revisionSession.setAnswer(answer.questionId, answer.question, answer.answer);
+    apiSelectedInstructions.push(...suggestions);
+    renderRefinementFlow(); updateRevisionState();
+    status('Your AI feedback choices are kept for this draft. Build the revised prompt to include them.');
+  },
+  onRewrite: text => {
+    if (!revisionSession.canUse(compositionInput())) return;
+    rememberWizardChange(); clearRewrite();
+    $('revised-prompt').value = text;
+    $('revised-prompt').dispatchEvent(new Event('input', { bubbles: true }));
+    status('The AI wording is in your editable preview. Read it before choosing Use or Copy.');
+  },
+});
 
 // Setup is separate from the review session; opening it never clears or submits a draft.
 try {

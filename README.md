@@ -6,7 +6,7 @@
 
 Spot missing details, untangle conflicting instructions, and shape a prompt you can review, edit and copy. The wizard guides you through one point at a time. You decide what stays.
 
-**Chrome extension** · **Works offline** · **No API key needed** · **Class prototype v0.14.0**
+**Chrome extension** · **Works offline** · **Optional personal AI connection** · **Class prototype v0.15.0**
 
 [Get started](#get-started) · [Try the demo](#try-the-demo) · [Review with your group](#review-with-your-group)
 
@@ -16,13 +16,13 @@ Spot missing details, untangle conflicting instructions, and shape a prompt you 
 
 ## Get started
 
-All you need is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.14.0.zip) includes the extension and a short INSTALL.txt guide. Model setup is available on the plugin home page.
+All you need for ordinary review is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.15.0.zip) includes the extension and a short INSTALL.txt guide. Model setup is available on the plugin home page.
 
 1. **Download the project.** Extract it first if you received a ZIP.
 2. **Open Chrome's extensions page:** `chrome://extensions`.
 3. Turn on **Developer mode**, choose **Load unpacked**, and select the project's **`extension` folder**—the one containing `manifest.json`.
 4. Open **AI Librarian · Prompt Wizard** from Chrome's extensions menu. Pin it for easy access.
-5. Check that the sidebar shows **PROTOTYPE 0.14.0**.
+5. Check that the sidebar shows **PROTOTYPE 0.15.0**.
 
 No coding setup or API account is required. For an extension-only ZIP from `dist/`, select its extracted folder containing `manifest.json` instead.
 
@@ -39,6 +39,14 @@ Basic review is ready immediately. **No local server, terminal, Node, Python or 
 Downloads come from Hugging Face and stay in this extension's Chrome storage. Your prompt is not sent. You can cancel, retry or remove browser downloads in the same setup area. Once downloaded, model use works offline. Suggestions still need your review; model quality and speed remain experimental.
 
 The [setup guide](docs/LOCAL_CLASSIFIER_SETUP.md) covers details and the older Windows/Mac file installers, which remain an alternative.
+
+### Connect your own AI service · optional
+
+Want more flexible feedback? Choose **Connect AI service**. A small companion app handles your personal OpenAI or Hicap key through your computer's credential store. One connection can cover all three tasks: **Understand my request**, **Find ways to improve it**, and **Suggest better wording**.
+
+Choose **Preview request** to inspect what will be shared, then **Send this request** when ready. Feedback stays a proposal. Advanced users can choose a different connection or model for each task; ordinary review still works with no connection.
+
+The companion needs a one-time installation. Keys are entered in its own window and are not returned to the extension. API mode sends the approved prompt information to the selected service and can incur provider charges. [Set up a personal connection](docs/API_SETUP.md).
 
 ## Try the demo
 
@@ -104,11 +112,14 @@ The project already includes a `.gitignore` for local output, temporary files an
 
 ## A few things to know
 
-Local wording rules and model suggestions can miss or misread a request; a quiet review is not a quality or safety grade. Optional MiniLM task classification and Qwen writing assistance are connected locally when their model files are installed. Remote LLM/API assistance is still planned. No API keys are collected.
+Local wording rules and model suggestions can miss or misread a request; a quiet review is not a quality or safety grade. Optional MiniLM task classification and Qwen writing assistance run locally when their model files are installed. Personal-key API assistance uses a separately installed companion; keys and prompts do not pass through the project authors' servers. Provider policies still apply, and local credential storage cannot guarantee protection against every compromised computer.
+
+Live provider calls and installed companion behavior need a deliberate rehearsal on the demo computer. Simulated-provider checks do not establish model quality or a successful real connection. Do not share your paid API key in the project or demonstration recording.
 
 Looking for more detail?
 
 - [Technical guide](docs/TECHNICAL_GUIDE.md) — development, capture, preferences and evidence.
-- [Release notes](docs/REVISION_0.14.0.md) — current changes and manual checks.
+- [Personal API setup](docs/API_SETUP.md) — optional connections, sharing and usage limits.
+- [Release notes](docs/REVISION_0.15.0.md) — current changes and manual checks.
 - [Build status](docs/BUILD_STATUS.md) — what has been checked and what remains unverified.
-- [BERT and API plan](docs/CLASSIFIER_AND_API_PLAN.md) — the proposed next stage.
+- [BERT and API design](docs/CLASSIFIER_AND_API_PLAN.md) — implementation boundaries and earlier planning.

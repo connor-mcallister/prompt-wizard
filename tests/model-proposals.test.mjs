@@ -56,6 +56,7 @@ function fixture({ classify, loadWriter, rewrite } = {}) {
   session.generate(compositionInput());
   field('revised-prompt').value = session.candidate.text;
   const scope = {
+    apiAssistance: null,
     $: field, document: { querySelectorAll: () => [], createElement: () => ({ textContent: '' }) },
     navigator: { clipboard: { writeText: async text => { copied.push(text); } } },
     Event, AbortController,

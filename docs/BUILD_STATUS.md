@@ -1,6 +1,16 @@
-# Build status · AI Librarian 0.14.0
+# Build status · AI Librarian 0.15.0
 
-Recorded November 20, 2026. Source snapshot: `ai-librarian-reference-2026-11-15-v1`. Version 0.12 adds variable explanation depth, category examples and more direct conflict guidance to the local workflow. Recommendation quality, prompt-edit benefit and human group evaluation remain **not evaluated**. Implementation checks do not establish those outcomes.
+## Revision 0.15.0
+
+The working source adds optional personal-key API assistance for interpretation, deeper recommendations and wording proposals. One default connection keeps setup simple; advanced settings can assign explicit connections/models to each task, including a single Hicap key with multiple model IDs. This does not implement automatic model routing or an owner-funded shared testing service.
+
+The companion owns credential entry and storage. The extension requests narrowly defined native actions and receives connection status rather than keys. Request preview includes the selected destination/model, common guidance, draft, current preview, included context, answers, additions and help boundary. Explicit Send is separate from setup and preview. Responses remain proposed feedback and wording, with freshness and existing local conflict checks retained.
+
+Daily local attempt counting, request/output bounds, serialized provider requests and no automatic paid retry are accident-prevention controls, not a provider-account dollar ceiling. Keys and prompt content are sent to the selected API service; Hicap forwards inference content to its model backend. No project-author server is involved in personal mode.
+
+**451 JavaScript tests, 8 Python integrity tests, 114 script syntax checks and 23 Windows native protocol checks passed.** The extension ZIP has 54 exact files; the Windows bundle has 58. Both companion archives passed CRC, exact source-byte and file-list checks, including executable permissions for Mac commands. All 1,189 preserved original files still match their recorded hashes. See [validation](../reviews/v0.15/validation.json) and [API/package checks](../reviews/v0.15/api-validation.json). Native protocol, provider handling and UI checks use fictional keys/responses. No real API key was accessed and no live provider request or paid test was performed during implementation. Windows install/credential behavior and installed Chrome interaction require deliberate verification; Mac source/build behavior requires a Mac test. Security properties remain implementation claims subject to review, not an independent audit. See [setup and rehearsal](API_SETUP.md).
+
+**Earlier overview, recorded November 20, 2026:** Source snapshot: `ai-librarian-reference-2026-11-15-v1`. Version 0.12 adds variable explanation depth, category examples and more direct conflict guidance to the local workflow. Recommendation quality, prompt-edit benefit and human group evaluation remain **not evaluated**. Implementation checks do not establish those outcomes.
 
 ## Revision 0.14.0
 

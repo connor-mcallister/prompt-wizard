@@ -1,0 +1,13 @@
+{
+  "build": "0.15.0",
+  "validatedAt": "2026-11-28T01:07:31.814931+00:00",
+  "archive": "dist/prompt-wizard-windows-0.15.0.zip",
+  "sha256": "c64e012d0b7b275766a75f350982518885a1ffe59ae12da215caff3b6a4f0ae8",
+  "files": 58,
+  "crc": "pass",
+  "exactFileSetAndBytes": "pass",
+  "instructions": "local model setup and personal API companion downloads in plugin",
+  "modelsIncluded": false,
+  "realModelDownload": "not_executed",
+  "actualChromeSetup": "not_executed"
+}

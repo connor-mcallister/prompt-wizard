@@ -1,9 +1,9 @@
 # Local classification and optional API assistance
 
-**Implemented through 0.14:** optional local classification, separate local writing proposals and guided browser-managed model downloads. This document retains the earlier design discussion; remote LLM/API integration remains proposed. See [current setup](LOCAL_CLASSIFIER_SETUP.md).
+**Current working edition 0.15:** optional local classification, separate local writing proposals, guided browser-managed model downloads and personal-key API assistance. The API path uses an installed native companion, OS credential storage, a complete request preview and explicit Send; one default connection covers all three assistance tasks, with optional per-task connection/model choices. Automatic routing and a hosted shared-testing service remain separate work. See [local setup](LOCAL_CLASSIFIER_SETUP.md), [personal API setup](API_SETUP.md) and [build status](BUILD_STATUS.md). Source implementation and simulated tests do not establish live provider success, installed cross-platform behavior, model quality or an independent security audit.
 
 
-Original planning note from November 20, 2026. **Status at that time: architecture proposal, not an implemented integration.** No model was downloaded or trained, no credential field or secret store was added, and no provider request was made for this plan. At that point, the offline wording rules and user-controlled guidance were the working baseline. The implementation status above supersedes that historical note.
+Original planning note from November 20, 2026. **Status at that time: architecture proposal, not an implemented integration.** No model was downloaded or trained, no credential field or secret store was added, and no provider request was made for this plan. At that point, the offline wording rules and user-controlled guidance were the working baseline. The implementation status above supersedes that historical note; statements below about a future connection describe the earlier proposal.
 
 ## Three separate responsibilities
 

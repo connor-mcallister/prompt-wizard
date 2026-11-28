@@ -21,7 +21,7 @@ export function newDraftWorkspace(previous = {}, source = {}) {
     ...copy(previous), prompt: String(source.prompt ?? ''), context: '', goal: '', helpLevel: 'unspecified',
     taskCorrection: null, capturedContext: copy(source.capturedContext ?? null),
     product: source.product ?? 'unknown', currentModel: '',
-    revision: { answers: [], candidate: null }, suggestions: [], suggestionDefinitions: [],
+    revision: { answers: [], candidate: null }, suggestions: [], suggestionDefinitions: [], apiSelectedInstructions: [],
     currentPointId: null, skippedQuestionIds: [], questionIds: [], questionDefinitions: [],
     promptBuilder: { selected: [], values: {} },
     reviewResult: null, analysis: null, reviewedAnalysisInput: null, reviewedComparison: null,
@@ -31,5 +31,5 @@ export function newDraftWorkspace(previous = {}, source = {}) {
 export function hasSessionWork(state = {}) {
   return Boolean(String(state.prompt ?? '').trim() || String(state.context ?? '').trim() || String(state.goal ?? '').trim() || String(state.originalPrompt ?? '').trim() || state.hasHistory
     || Object.values(state.promptBuilder?.values ?? {}).some(value => typeof value === 'string' && value.trim())
-    || state.revision?.candidate || state.revision?.answers?.length || state.helpLevel && state.helpLevel !== 'unspecified');
+    || state.revision?.candidate || state.revision?.answers?.length || state.apiSelectedInstructions?.length || state.helpLevel && state.helpLevel !== 'unspecified');
 }

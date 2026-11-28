@@ -5,6 +5,7 @@ import { MAX_VISIBLE_CHOICES } from '../extension/core/choices.js';
 
 const html = await readFile(new URL('../extension/wizard.html', import.meta.url), 'utf8');
 const script = await readFile(new URL('../extension/wizard.js', import.meta.url), 'utf8');
+const apiScript = await readFile(new URL('../extension/ui/api-assistance.js', import.meta.url), 'utf8');
 
 function openingTag(id) {
   const tag = html.match(new RegExp(`<[^/!][^>]*\\bid="${id}"[^>]*>`))?.[0];
@@ -17,6 +18,9 @@ test('refactored interface retains unique controls and resolves literal event/re
   assert.equal(new Set(ids).size, ids.length, 'Duplicate IDs can target the wrong control');
   const bindings = [...script.matchAll(/\$\('([^']+)'\)/g)].map(m => m[1]);
   assert.deepEqual([...new Set(bindings)].filter(id => !ids.includes(id)), [], 'Missing controls would stop initialization or actions');
+  const apiBindings = [...apiScript.matchAll(/\$\('([^']+)'\)/g)].map(match => match[1]);
+  for (const stage of ['interpret', 'suggest', 'rewrite']) for (const field of ['connection', 'model']) apiBindings.push(`api-${stage}-${field}`);
+  assert.deepEqual([...new Set(apiBindings)].filter(id => !ids.includes(id)), [], 'Missing API controls would stop connection or preview actions');
 });
 
 test('static choice menus respect the UI budget and markup nesting remains intact', () => {

@@ -7,7 +7,7 @@ const manifest = JSON.parse(await fs.readFile(new URL('../extension/manifest.jso
 test('model downloads request only optional model-source and storage permissions', () => {
   assert.deepEqual(manifest.permissions, ['activeTab', 'scripting', 'storage']);
   assert.equal(manifest.host_permissions, undefined);
-  assert.deepEqual(manifest.optional_permissions, ['unlimitedStorage']);
+  assert.deepEqual(manifest.optional_permissions, ['unlimitedStorage', 'nativeMessaging']);
   assert.deepEqual(manifest.optional_host_permissions, ['https://huggingface.co/*', 'https://*.hf.co/*']);
 });
 

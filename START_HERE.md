@@ -1,5 +1,9 @@
 # AI Librarian prototype brief and reading guide
 
+**Current working edition: 0.15.0.** Start with the [user README](README.md). The ordinary review remains local and needs no API account. Optional personal-key assistance connects OpenAI or Hicap through an installed companion, with exact request preview and editable proposals. See [personal API setup](docs/API_SETUP.md) and [build status](docs/BUILD_STATUS.md) for the implemented scope and checks. Advanced per-task connections are explicit choices; automatic routing and owner-funded shared testing remain separate work. No live provider success or model-quality evaluation is implied by source implementation.
+
+The brief below is retained as the historical November 15 design record; later implementation notes and user decisions supersede proposed details.
+
 **Status:** Revised working draft for group review. Version 0.3, November 15, 2026. The build direction below incorporates the user's answers. Details labeled proposed still need to be tried or reviewed; no feature is being reported as implemented.
 
 ## What we are making
@@ -70,7 +74,7 @@ For deliberate site capture, investigate temporary `activeTab` access with a pro
 
 Use extension-local storage for saved preferences. Keep prompt/review content in memory or session storage with an explicit clear action and a defined expiry. Chrome's session storage can outlive an individual popup, so closing that popup must not be described as deleting everything unless the implementation actually does so. [S6c]
 
-An optional AI adapter should be separate from task mapping, evidence retrieval, and ranking. Provider setup can be added without making the local workflow dependent on it. Hicap's endpoint, authentication, and supported API format have not been supplied; do not assume them or include personal credentials in shared files.
+An optional AI adapter should be separate from task mapping, evidence retrieval, and ranking. Provider setup can be added without making the local workflow dependent on it. At the time of this brief, Hicap's endpoint, authentication and supported API format had not been supplied. The current personal-connection implementation follows the [provider documentation](https://docs.hicap.ai/quickstart); credentials must remain outside shared files.
 
 ## Evidence currently available
 

@@ -26,7 +26,7 @@ function controller(prompt, previousPrompt = null, initialPointId = null) {
   const previous = previousPrompt ? review({ prompt: previousPrompt }, snapshot) : null;
   const fields = new Map();
   const field = id => {
-    if (!fields.has(id)) fields.set(id, { value: '', textContent: '', hidden: false, disabled: false, open: true });
+    if (!fields.has(id)) fields.set(id, { value: '', textContent: '', hidden: false, disabled: false, open: true, replaceChildren() {} });
     return fields.get(id);
   };
   field('prompt').value = prompt;
@@ -35,6 +35,7 @@ function controller(prompt, previousPrompt = null, initialPointId = null) {
   const statuses = [];
   let context;
   const scope = {
+    apiAssistance: null, apiSelectedInstructions: [],
     snapshot, review, promptHelp, interpretTask, analyzePrompt, buildRefinementView, guidedCardState, sanitizePromptBuilder, buildPromptDetails,
     clone: value => structuredClone(value), $: field,
     result: previous,
@@ -165,4 +166,47 @@ test('a material builder change makes the existing preview stale through the act
   assert.match(session.candidate.text, /A primary-school class/);
   fixture.context.promptBuilderState.selected = [];
   assert.equal(session.isStale(fixture.context.compositionInput()), true);
+});
+
+test('kept API feedback flows through the actual wizard composer exactly once and Undo restores the earlier details', async () => {
+  const prompt = 'Help me investigate this Java function for my school project. Give hints only; do not reveal the exact bug, a fix or corrected code.\n\n```java\nint total = items.length;\n```';
+  const fixture = controller(prompt), scope = fixture.context;
+  scope.history = []; scope.original = null; scope.guidanceLevel = 'beginner';
+  // Run the real wiring callback rather than reconstructing its answer/addition handling.
+  // Only its native client and UI factory are replaced; no browser or provider call occurs.
+  scope.createNativeCompanion = () => ({});
+  scope.createApiAssistance = value => ({ ...value, clear() {} });
+  vm.runInContext(['captureWorkspace', 'restoreWorkspace', 'rememberWizardChange', 'rememberOriginal'].map(functionSource).join('\n'), scope);
+  const wiring = source.match(/^apiAssistance = createApiAssistance\(\{[^]*?^\}\);/m);
+  assert.ok(wiring, 'Actual optional API wiring must be present');
+  vm.runInContext(wiring[0], scope);
+  await scope.runReview(); fixture.assertNoControllerError();
+  const answer = 'A single guiding question about how the total is calculated.', instruction = 'Pause after each hint and wait for my own attempt.';
+  scope.apiAssistance.onKeepDetails({
+    answers: [{ questionId: 'api-feedback-1', question: 'What should the first response contain?', answer }],
+    suggestions: [{ id: 'api-suggestion-1', purpose: 'Keep the learner in control', text: instruction }],
+  });
+  assert.equal(scope.history.length, 1, 'Keeping feedback records the actual earlier workspace for Undo');
+  assert.equal(scope.revisionSession.getAnswers()[0].answer, answer);
+  assert.equal(scope.compositionInput().suggestions.filter(item => item.id === 'api-suggestion-1').length, 1);
+  for (let build = 0; build < 2; build++) {
+    const candidate = scope.generateRevision(); fixture.assertNoControllerError();
+    assert.ok(candidate, 'The real Build action must create a preview');
+    assert.equal(candidate.text.split(answer).length - 1, 1);
+    assert.equal(candidate.text.split(instruction).length - 1, 1);
+    assert.match(candidate.text, /hints only|one small hint/i);
+    assert.match(candidate.text, /int total = items\.length;/);
+    assert.equal(scope.revisionSession.canUse(scope.compositionInput()), true);
+    assert.equal(fixture.field('prompt').value, prompt, 'Building must leave the original draft unchanged');
+  }
+  // Undo each Build and then Keep details using the real workspace restore.
+  scope.restoreWorkspace(scope.history.pop());
+  assert.equal(scope.revisionSession.candidate.text.split(instruction).length - 1, 1);
+  scope.restoreWorkspace(scope.history.pop());
+  assert.equal(scope.revisionSession.candidate, null);
+  assert.equal(scope.revisionSession.getAnswers().length, 1);
+  scope.restoreWorkspace(scope.history.pop());
+  assert.equal(scope.revisionSession.getAnswers().length, 0);
+  assert.equal(scope.compositionInput().suggestions.some(item => item.id === 'api-suggestion-1'), false);
+  assert.equal(fixture.field('prompt').value, prompt);
 });

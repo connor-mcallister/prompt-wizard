@@ -55,7 +55,7 @@
 @media(max-width:660px){.guidance-control{display:block}.guidance-control select{margin:7px 0}.guidance-control p{margin:0}.example-choices{grid-template-columns:1fr}.examples-dialog,.problem-dialog{width:calc(100vw - 20px);max-height:92vh;padding:0 16px 18px}.conflict-actions{gap:7px}.resolution-choices{display:grid}.problem-dialog .tools-heading h2{font-size:20px}}
 body[data-guidance-level="beginner"] .refinement-card #help-level-field{display:none}.refinement-excerpt{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid #bccfba;margin:10px 0;padding:8px 12px;background:#fff}
 
-/* One discoverable setup entry; optional downloads stay out of the prompt flow. */
+/* Optional setup stays separate from the prompt flow. */
 .model-setup-home{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid #d7e2d1;border-radius:10px;background:#f0f5eb;padding:16px 19px;margin:0 0 20px}
 .model-setup-home h2{font:600 15px/1.4 'Segoe UI',Arial,sans-serif;margin:0 0 4px}
 .model-setup-home p{font-size:12px;margin:3px 0;color:var(--muted)}
@@ -75,4 +75,16 @@ body[data-guidance-level="beginner"] .refinement-card #help-level-field{display:
 .setup-feature-actions button{font-size:12px;min-height:38px}
 .setup-feature .helper.small{margin-bottom:0}
 .setup-stay-open{margin:17px 0 0}
+.setup-entry-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;max-width:300px}.setup-entry-actions p{width:100%}
+.api-dialog{width:min(760px,calc(100vw - 32px));max-width:760px;max-height:88vh;overflow:auto;padding:0 24px 24px;background:#fff}
+.api-dialog .tools-heading h2{font-size:24px}.api-dialog h3{font:600 17px/1.4 'Segoe UI',Arial,sans-serif;margin:0 0 10px}
+.api-connection-panel,.api-task-panel,.api-result-card{padding:18px;border:1px solid var(--line);border-radius:10px;margin:17px 0}
+.api-connection-panel{background:#f5f8f1}.api-dialog select,.api-dialog input[type="text"],.api-dialog input:not([type]){width:100%}
+.api-dialog textarea{width:100%;min-height:120px;margin:8px 0 12px;font:14px/1.6 'Segoe UI',Arial,sans-serif}
+.api-dialog #api-shared-input{min-height:240px;font-size:12px}.api-dialog #api-shared-policy{min-height:190px;font-size:12px}
+.api-dialog #api-result-card textarea[readonly]{min-height:260px}.api-dialog .action-row{gap:10px}.api-dialog .action-row button,.api-dialog .action-row a{font-size:12px}
+.api-route{border-top:1px solid var(--line);padding:12px 0}.api-route h4{margin:0 0 9px}.api-route label{font-size:12px}
+.api-privacy{margin-top:23px}.api-dialog blockquote{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-left:3px solid var(--green);background:#f2f6ed;margin:14px 0}
+.api-dialog input[type="checkbox"]{margin-right:8px}.api-result-card h3{overflow-wrap:anywhere}.api-dialog #api-stop{margin-top:15px}
+@media(max-width:660px){.api-dialog{width:calc(100vw - 20px);max-height:92vh;padding:0 16px 18px}.api-connection-panel,.api-task-panel,.api-result-card{padding:14px}.setup-entry-actions{max-width:100%}}
 @media(max-width:660px){.model-setup-home{align-items:stretch;flex-direction:column;gap:10px;padding:14px}.model-setup-home>button{align-self:start}.model-setup-dialog{width:calc(100vw - 20px);max-height:92vh;padding:0 16px 18px}.model-setup-dialog .tools-heading h2{font-size:21px}.setup-feature{padding:15px}.setup-feature-heading{align-items:start;flex-direction:column}.setup-feature-actions button{min-height:42px}}
