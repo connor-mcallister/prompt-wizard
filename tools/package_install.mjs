@@ -67,7 +67,7 @@ entries.push({ name: 'INSTALL.txt', body: Buffer.from(`PROMPT WIZARD ${version} 
   + "OPTIONAL FEATURES - SET UP INSIDE CHROME\r\n"
   + "On the plugin home page, choose Set up local AI helpers (runs on this computer).\r\n"
   + "Download Understand the task (about 23 MB) or the separate optional writer (about 0.5 GB).\r\n"
-  + "Allow the model download/storage if Chrome asks. Keep the wizard tab open until setup finishes.\r\n"
+  + "Allow access to the model download sites if Chrome asks. Keep the wizard tab open until setup finishes.\r\n"
   + "You can close the setup dialog and continue basic review while downloading. No reload is needed afterward.\r\n"
   + "Browser setup needs no Node, Python, API key or administrator installation, and no terminal server.\r\n"
   + "The one-time downloads come from Hugging Face; prompts are not sent. Afterward models run locally.\r\n"

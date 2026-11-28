@@ -116,7 +116,7 @@ test('closed tab, lost permission and unsupported source recover without injecti
 test('manifest grants no persistent host access, background content scripts or remote connection', async () => {
   const manifest = JSON.parse(await readFile(new URL('../extension/manifest.json', import.meta.url)));
   assert.equal(manifest.manifest_version, 3);
-  assert.deepEqual(manifest.permissions.toSorted(), ['activeTab', 'scripting', 'storage']);
+  assert.deepEqual(manifest.permissions.toSorted(), ['activeTab', 'scripting', 'storage', 'unlimitedStorage']);
   assert.equal(manifest.host_permissions, undefined);
   assert.equal(manifest.content_scripts, undefined);
   assert.equal(manifest.externally_connectable, undefined);

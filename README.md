@@ -6,7 +6,7 @@
 
 Spot missing details, untangle conflicting instructions, and shape a prompt you can review, edit and copy. The wizard guides you through one point at a time. You decide what stays.
 
-**Chrome extension** · **Works offline** · **Optional personal AI connection** · **Class prototype v0.16.0**
+**Chrome extension** · **Works offline** · **Optional personal AI connection** · **Class prototype v0.16.1**
 
 [Get started](#get-started) · [Try the demo](#try-the-demo) · [Review with your group](#review-with-your-group)
 
@@ -16,13 +16,13 @@ Spot missing details, untangle conflicting instructions, and shape a prompt you 
 
 ## Get started
 
-All you need for ordinary review is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.16.0.zip) includes the extension and a short INSTALL.txt guide. Model setup is available on the plugin home page.
+All you need for ordinary review is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.16.1.zip) includes the extension and a short INSTALL.txt guide. Model setup is available on the plugin home page.
 
 1. **Download the project.** Extract it first if you received a ZIP.
 2. **Open Chrome's extensions page:** `chrome://extensions`.
 3. Turn on **Developer mode**, choose **Load unpacked**, and select the project's **`extension` folder**—the one containing `manifest.json`.
 4. Open **AI Librarian · Prompt Wizard** from Chrome's extensions menu. Pin it for easy access.
-5. Check that the sidebar shows **PROTOTYPE 0.16.0**.
+5. Check that the sidebar shows **PROTOTYPE 0.16.1**.
 
 No coding setup or API account is required. For an extension-only ZIP from `dist/`, select its extracted folder containing `manifest.json` instead.
 
@@ -42,7 +42,7 @@ Basic review is ready immediately. **No local server, terminal, Node, Python or 
 
 1. On the home page, choose **Set up local AI helpers**. The description **Runs on this computer** distinguishes these downloads from **Optional tools**, which holds extra controls and explanations.
 2. Download **Understand the task** (about 23 MB) for task suggestions. The separate **Suggest better wording** download is optional and larger (about 0.5 GB).
-3. If Chrome asks, allow the model download and storage. Keep the wizard tab open until it finishes. Return to your draft; no reload is needed after this setup.
+3. If Chrome asks, allow access to the model download sites. Keep the wizard tab open until it finishes. Return to your draft; no reload is needed after this setup. The extension declares its model-storage allowance during installation.
 
 Downloads come from Hugging Face and stay in this extension's Chrome storage. Your prompt is not sent. You can cancel, retry or remove browser downloads in the same setup area. Once downloaded, model use works offline. Suggestions still need your review; model quality and speed remain experimental.
 
@@ -130,6 +130,6 @@ Looking for more detail?
 
 - [Technical guide](docs/TECHNICAL_GUIDE.md) — development, capture, preferences and evidence.
 - [Personal API setup](docs/API_SETUP.md) — optional connections, sharing and usage limits.
-- [Release notes](docs/REVISION_0.16.0.md) — current changes and manual checks.
+- [Release notes](docs/REVISION_0.16.1.md) — current changes and manual checks.
 - [Build status](docs/BUILD_STATUS.md) — what has been checked and what remains unverified.
 - [BERT and API design](docs/CLASSIFIER_AND_API_PLAN.md) — implementation boundaries and earlier planning.

@@ -124,7 +124,7 @@ test('manifest keeps scripts local while optional setup has a bounded download a
   const scripts = csp.split(';').find(part => part.trim().startsWith('script-src'));
   assert.doesNotMatch(scripts, /'unsafe-eval'|https?:/);
   assert.match(csp, /connect-src 'self'/);
-  assert.deepEqual(manifest.permissions, ['activeTab', 'scripting', 'storage']);
+  assert.deepEqual(manifest.permissions, ['activeTab', 'scripting', 'storage', 'unlimitedStorage']);
 });
 
 test('the optional model is off by default and wired to a deliberate Review plus explicit Use', () => {

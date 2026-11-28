@@ -236,13 +236,13 @@ test('retry reclaims interrupted staging caches before quota preflight while pre
   }
 });
 
-test('the default Chrome permission request uses one callback request and keeps permissions optional', async () => {
+test('the download click requests only the optional source origins, never install-time storage permission', async () => {
   const previous = globalThis.chrome;
   try {
     let request;
     globalThis.chrome = { runtime: {}, permissions: { request: (value, callback) => { request = value; callback(true); } } };
     const promise = requestModelDownloadAccess();
-    assert.deepEqual(request, { origins: ['https://huggingface.co/*', 'https://*.hf.co/*'], permissions: ['unlimitedStorage'] });
+    assert.deepEqual(request, { origins: ['https://huggingface.co/*', 'https://*.hf.co/*'] });
     assert.equal(await promise, true);
   } finally { globalThis.chrome = previous; }
 });

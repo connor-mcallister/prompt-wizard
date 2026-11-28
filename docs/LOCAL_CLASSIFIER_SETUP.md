@@ -42,7 +42,7 @@ All routes place the task-model files in `extension/models/all-MiniLM-L6-v2/` (g
 
 ## Manifest change
 
-Scripts remain restricted to bundled code and WebAssembly. In-plugin setup adds an optional download allowance for `https://huggingface.co/*` and `https://*.hf.co/*`, plus optional `unlimitedStorage` for model files. Chrome asks for these only after Download. The inference loader still refuses remote model requests. This does not add a server or a remote prompt-review API.
+Scripts remain restricted to bundled code and WebAssembly. The manifest declares `unlimitedStorage` at installation so large model files can be kept locally; Chrome does not accept that permission as optional. In-plugin setup requests only optional download access to `https://huggingface.co/*` and `https://*.hf.co/*` after Download. The storage allowance does not trigger downloads or expand website access. The inference loader still refuses remote model requests. See [Chrome storage guidance](https://developer.chrome.com/docs/extensions/develop/concepts/storage-and-cookies).
 
 ## Measure it before trusting it
 

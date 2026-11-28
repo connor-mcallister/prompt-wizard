@@ -1,7 +1,6 @@
 import { Sha256Stream } from './sha256-stream.js';
 
 export const MODEL_DOWNLOAD_ORIGINS = Object.freeze(['https://huggingface.co/*', 'https://*.hf.co/*']);
-export const MODEL_DOWNLOAD_PERMISSIONS = Object.freeze(['unlimitedStorage']);
 const INDEX_CACHE = 'ai-librarian-model-index-v1';
 const CACHE_PREFIX = 'ai-librarian-verified-model-';
 const INDEX_ORIGIN = 'https://prompt-wizard.invalid/local-model-index/';
@@ -47,7 +46,8 @@ export function requestModelDownloadAccess() {
   if (!chrome?.permissions?.request) return Promise.reject(unavailable());
   // Called directly from the user's Download click, before any asynchronous work.
   return new Promise((resolve, reject) => {
-    chrome.permissions.request({ origins: [...MODEL_DOWNLOAD_ORIGINS], permissions: [...MODEL_DOWNLOAD_PERMISSIONS] }, granted => {
+    // unlimitedStorage is an install-time manifest permission, not an optional request.
+    chrome.permissions.request({ origins: [...MODEL_DOWNLOAD_ORIGINS] }, granted => {
       const error = chrome.runtime?.lastError;
       if (error) reject(new ModelSetupError('PERMISSION_ERROR', 'Chrome could not allow the download. Try again from the installed extension.'));
       else resolve(Boolean(granted));

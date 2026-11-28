@@ -1,4 +1,8 @@
-# Build status · AI Librarian 0.16.0
+# Build status · AI Librarian 0.16.1
+
+## Revision 0.16.1
+
+Corrects the Chrome warning that `unlimitedStorage` cannot be optional. Local model-storage capacity is declared at installation, while Download requests only the existing optional Hugging Face origins. Native companion access stays optional. The storage allowance does not trigger downloads or extend website/capture access. The previous permission assertion was wrong and has been corrected along with the implementation and current setup instructions. 476 JavaScript tests, 8 Python integrity tests and 118 script syntax checks passed. The extension ZIP has 56 exact files; the Windows bundle has 60. See [v0.16.1 results](../reviews/v0.16.1/validation.json) and [permission correction](../reviews/v0.16.1/permission-fix-validation.json); installed Chrome inspection remains blocked. See [patch notes](REVISION_0.16.1.md).
 
 ## Revision 0.16.0
 

@@ -4,10 +4,10 @@ import fs from 'node:fs/promises';
 
 const manifest = JSON.parse(await fs.readFile(new URL('../extension/manifest.json', import.meta.url), 'utf8'));
 
-test('model downloads request only optional model-source and storage permissions', () => {
-  assert.deepEqual(manifest.permissions, ['activeTab', 'scripting', 'storage']);
+test('model storage is declared at installation while download hosts and companion access stay optional', () => {
+  assert.deepEqual(manifest.permissions, ['activeTab', 'scripting', 'storage', 'unlimitedStorage']);
   assert.equal(manifest.host_permissions, undefined);
-  assert.deepEqual(manifest.optional_permissions, ['unlimitedStorage', 'nativeMessaging']);
+  assert.deepEqual(manifest.optional_permissions, ['nativeMessaging']);
   assert.deepEqual(manifest.optional_host_permissions, ['https://huggingface.co/*', 'https://*.hf.co/*']);
 });
 
