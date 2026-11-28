@@ -6,7 +6,9 @@
 
 Spot missing details, untangle conflicting instructions, and shape a prompt you can review, edit and copy. The wizard guides you through one point at a time. You decide what stays.
 
-**Chrome extension** · **Works offline** · **Optional personal AI connection** · **Class prototype v0.16.1**
+Drafts and previews are temporary. Copy anything you want to keep before closing or reloading the wizard tab.
+
+**Chrome extension** · **Works offline** · **Optional personal AI connection** · **Class prototype v0.16.2**
 
 [Get started](#get-started) · [Try the demo](#try-the-demo) · [Review with your group](#review-with-your-group)
 
@@ -16,13 +18,13 @@ Spot missing details, untangle conflicting instructions, and shape a prompt you 
 
 ## Get started
 
-All you need for ordinary review is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.16.1.zip) includes the extension and a short INSTALL.txt guide. Model setup is available on the plugin home page.
+All you need for ordinary review is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.16.2.zip) includes the extension and a short INSTALL.txt guide. Model setup is available on the plugin home page.
 
 1. **Download the project.** Extract it first if you received a ZIP.
 2. **Open Chrome's extensions page:** `chrome://extensions`.
 3. Turn on **Developer mode**, choose **Load unpacked**, and select the project's **`extension` folder**—the one containing `manifest.json`.
 4. Open **AI Librarian · Prompt Wizard** from Chrome's extensions menu. Pin it for easy access.
-5. Check that the sidebar shows **PROTOTYPE 0.16.1**.
+5. Check that the sidebar shows **PROTOTYPE 0.16.2**.
 
 No coding setup or API account is required. For an extension-only ZIP from `dist/`, select its extracted folder containing `manifest.json` instead.
 
@@ -66,7 +68,7 @@ Allow about five minutes. A useful introduction for the class:
 
 ### 1 · Draft — choose something to practice
 
-Choose **Try an example → Code → Untangle conflicting instructions → Use this example**, then **Review my prompt**.
+Choose **Try an example → Code → Choose hints or a full answer**. Read what the example practices; **Show preview** reveals its draft if you want to inspect it. Choose **Use this example**, then **Review my prompt**. The combined multi-conflict debugging draft remains available as **Combined practice: conflicting instructions**.
 
 Choose a guidance level, briefly show how another level changes the explanation, then return to **Beginner**. Loading alone does not run a review.
 
@@ -78,11 +80,11 @@ Choose a guidance level, briefly show how another level changes the explanation,
 
 ### 3 · Preview — check it before you use it
 
-In **Full revised prompt**, replace the contradictory word-limit sentence with:
+In **Full revised prompt**, try adding a wording preference, such as:
 
-> Keep the response under 200 words.
+> Use plain language when offering each hint.
 
-**Make manual edits last.** **Build revised prompt** regenerates from the draft and added details, so building again can replace preview edits.
+Choose **Build revised prompt** again to see the protection for edited previews. **Keep editing** retains your exact preview. Choosing to rebuild explicitly replaces it from the current draft and added details; **Undo** can restore the previous preview.
 
 Choose **Copy revision** and paste into a text editor to finish the demo.
 
@@ -91,7 +93,7 @@ Choose **Copy revision** and paste into a text editor to finish the demo.
 | **Copy revision** | Copies the exact preview; your draft stays unchanged. |
 | **Use this revision** | Replaces the draft inside the wizard and supports Undo. |
 
-Neither action sends a prompt to an AI service. The example intentionally omits code, so other advisory questions can remain.
+Neither action sends a prompt to an AI service. The focused Code example supplies its code and behavior so you can practice the help-boundary choice. Other optional suggestions may remain; you do not need to answer every question to finish.
 
 ## Review with your group
 
@@ -130,6 +132,6 @@ Looking for more detail?
 
 - [Technical guide](docs/TECHNICAL_GUIDE.md) — development, capture, preferences and evidence.
 - [Personal API setup](docs/API_SETUP.md) — optional connections, sharing and usage limits.
-- [Release notes](docs/REVISION_0.16.1.md) — current changes and manual checks.
+- [Release notes](docs/REVISION_0.16.2.md) — current changes and manual checks.
 - [Build status](docs/BUILD_STATUS.md) — what has been checked and what remains unverified.
 - [BERT and API design](docs/CLASSIFIER_AND_API_PLAN.md) — implementation boundaries and earlier planning.

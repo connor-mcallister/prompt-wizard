@@ -19,10 +19,28 @@ test('major categories and example menus stay bounded, distinct and self-contain
   for (const group of EXAMPLE_GROUPS) {
     assert.ok(group.examples.length >= 1 && group.examples.length <= 3);
     for (const example of group.examples) {
-      for (const key of ['id', 'title', 'prompt', 'whatToTry']) assert.ok(typeof example[key] === 'string' && example[key].trim());
+      for (const key of ['id', 'title', 'prompt', 'feature', 'whatToTry', 'whatToNotice']) assert.ok(typeof example[key] === 'string' && example[key].trim());
+      assert.ok(example.feature.length <= 80 && example.whatToTry.length <= 190 && example.whatToNotice.length <= 230, example.id);
       assert.ok(!/validated|guaranteed|official grade|will improve your/i.test(example.whatToTry));
     }
   }
+});
+
+test('the first Code example focuses on choosing a help boundary without unrelated missing-code or length issues', () => {
+  assert.equal(EXAMPLE_GROUPS[0].examples[0].id, 'code-help-boundary');
+  const example = byId('code-help-boundary'), analysis = inspect(example.id);
+  assert.ok(analysis.findings.some(finding => finding.id === 'help-boundary-conflict'));
+  assert.ok(!analysis.findings.some(finding => ['length-conflict', 'debug-behavior', 'debug-reproduction', 'domain-context', 'task-material'].includes(finding.id)));
+  assert.ok(example.prompt.includes('```javascript\nfunction total(items)'));
+  assert.equal(EXAMPLE_GROUPS[0].examples[2].id, 'code-conflicting-help', 'Combined practice stays available after focused cases');
+});
+
+test('focused practice cases exercise their advertised individual refinement without changing the rule engine', () => {
+  for (const [id, findingId] of [['writing-revision', 'outcome-clarity'], ['reasoning-comparison', 'outcome-clarity'],
+    ['data-small-csv', 'data-quality'], ['research-broad', 'research-scope'], ['design-open', 'design-access'], ['planning-open', 'plan-resources']]) {
+    assert.deepEqual(inspect(id).findings.map(finding => finding.id), [findingId], id);
+  }
+  assert.deepEqual(inspect('design-user-flow').findings, [], 'An already specific request remains a valid low-intervention example');
 });
 
 test('the existing school-project draft is preserved exactly and still demonstrates genuine independent conflicts', () => {

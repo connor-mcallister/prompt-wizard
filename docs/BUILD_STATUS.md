@@ -1,4 +1,10 @@
-# Build status · AI Librarian 0.16.1
+# Build status · AI Librarian 0.16.2
+
+## Revision 0.16.2
+
+Protects changed previews before rebuilding, displays temporary-draft reminders beside the draft and preview, and aligns START_HERE with the current build. Examples explain what to practice before their draft text is expanded with **Show preview**. The original combined debugging sample remains available alongside more focused practice.
+
+This is refinement of the existing flow; further feature expansion is on hold while the group tests it. **496 JavaScript tests, 8 Python integrity tests and 121 script syntax checks passed.** The extension ZIP has 57 exact files; the Windows bundle has 61. Twenty new regression checks cover preview protection and the example chooser. All 1,189 preserved original files and 333 files in the saved v0.16.1 milestone still match their hashes. See [v0.16.2 validation](../reviews/v0.16.2/validation.json) and [interaction checks](../reviews/v0.16.2/interaction-validation.json). [Revision notes](REVISION_0.16.2.md) retain the behavior and verification boundaries. No actual model download, paid API request, native installation or credential-store access is performed for this pass. Installed Chrome layout remains unobserved under the existing extension-page access restriction.
 
 ## Revision 0.16.1
 

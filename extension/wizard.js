@@ -29,6 +29,7 @@ import { createModelSetup } from './ui/model-setup.js';
 import { createNativeCompanion } from './core/native-companion.js';
 import { createApiAssistance } from './ui/api-assistance.js';
 import { createTutorial } from './ui/tutorial.js';
+import { PreviewRebuildGuard } from './core/preview-rebuild.js';
 
 const $ = id => document.getElementById(id);
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -38,6 +39,7 @@ const PREVIEW = !globalThis.chrome?.runtime?.id;
 let snapshot, result = null, original = null, history = [], revision = 0, generation = 0;
 let capturedContext = null, taskCorrection = null, selectedId = 'balanced', presets = [], defaultId = 'balanced';
 let pendingDialog = null;
+let previewRebuildGuard = null;
 let analysisRecord = null;
 let reviewedAnalysisInput = null;
 let reviewedComparison = null;
@@ -82,10 +84,19 @@ function renderExampleChoices() {
   }
   selectExample(group.examples[0]);
 }
+function setExamplePreview(visible = false) {
+  const show = Boolean(visible && exampleChoice);
+  $('example-preview').hidden = !show;
+  $('example-preview').textContent = show ? exampleChoice.prompt : '';
+  $('example-preview-toggle').textContent = show ? 'Hide preview' : 'Show preview';
+  $('example-preview-toggle').setAttribute('aria-expanded', String(show));
+}
 function selectExample(example) {
   exampleChoice = example;
+  $('example-feature').textContent = example.feature;
   $('example-learning').textContent = example.whatToTry;
-  $('example-preview').textContent = example.prompt;
+  $('example-notice').textContent = example.whatToNotice;
+  setExamplePreview(false);
   for (const [index, button] of [...$('example-choices').children].entries()) {
     const group = EXAMPLE_GROUPS.find(item => item.id === $('example-category').value) ?? EXAMPLE_GROUPS[0];
     button.setAttribute('aria-pressed', String(group.examples[index]?.id === example.id));
@@ -156,16 +167,21 @@ function editProblemWording(evidence = activeProblem?.finding?.evidence?.[0]) {
     if (exact >= 0) target.setSelectionRange(exact, exact + evidence.text.length);
   }
 }
-function resolveProblem(choice) {
+function resolveProblem(choice, rebuildApprovedFor = null) {
   const problem = activeProblem;
   if (!problem?.finding) return;
   if (problem.source === 'preview' && revisionSession.isStale(compositionInput())) { $('problem-state').textContent = 'Your inputs changed. Close this panel and build the preview again first.'; return; }
+  const editedCandidate = revisionSession.candidate;
+  if (problem.source === 'draft' && editedCandidate && editedCandidate.text !== editedCandidate.record?.text && rebuildApprovedFor !== editedCandidate) {
+    requestPreviewRebuild(approved => { if (activeProblem === problem) resolveProblem(choice, approved); });
+    return;
+  }
   const before = captureWorkspace();
   let candidate;
   if (problem.source === 'draft') {
     if (problem.finding.id === 'help-boundary-conflict') $('help-level').value = choice;
     returnProblemFocus = false; $('problem-dialog').close();
-    candidate = generateRevision();
+    candidate = generateRevision({ rebuildApprovedFor });
     if (!candidate) return;
     history[history.length - 1] = before;
   } else candidate = revisionSession.candidate;
@@ -487,8 +503,33 @@ function renderRefinementFlow() {
   showPoint(currentPointId);
   applyGuidanceLevel(document.body, guidanceLevel);
 }
-function generateRevision() {
+function requestPreviewRebuild(proceed) {
+  if (!previewRebuildGuard) previewRebuildGuard = new PreviewRebuildGuard({
+    getCandidate: () => revisionSession.candidate,
+    confirm: () => askDialog({ title: 'Rebuild this preview?',
+      message: 'This preview has changes made after it was built. Rebuilding uses your current draft and details and replaces those preview changes. Undo can restore the earlier preview.',
+      confirm: 'Rebuild preview', cancel: 'Keep editing' }),
+    onInvalidated: () => status('The preview changed while confirmation was open. Nothing was rebuilt. Choose Build again when ready.', true),
+    onError: () => status('The rebuild did not finish. Check the preview before continuing.', true),
+  });
+  const candidate = revisionSession.candidate, field = $('revised-prompt');
+  const selection = { text: field.value, start: field.selectionStart, end: field.selectionEnd, direction: field.selectionDirection };
+  const opener = document.activeElement;
+  return previewRebuildGuard.intercept(proceed, { onCancel: () => {
+    if (revisionSession.candidate !== candidate) return;
+    if (field.value === selection.text && Number.isInteger(selection.start) && Number.isInteger(selection.end)) field.setSelectionRange?.(selection.start, selection.end, selection.direction);
+    const target = $('problem-dialog').open ? opener : field;
+    if (target?.isConnected !== false) target?.focus?.({ preventScroll: true });
+    status('Kept your edited preview. Nothing was rebuilt.');
+  } });
+}
+function generateRevision({ rebuildApprovedFor = null } = {}) {
   if (!$('prompt').value.trim()) { status('Add a draft before generating a revision.', true); goTo('draft', 'prompt'); return; }
+  const editedCandidate = revisionSession.candidate;
+  if (editedCandidate && editedCandidate.text !== editedCandidate.record?.text && rebuildApprovedFor !== editedCandidate) {
+    requestPreviewRebuild(approved => generateRevision({ rebuildApprovedFor: approved }));
+    return;
+  }
   try {
     const beforeGenerate = captureWorkspace();
     rememberOriginal($('prompt').value);
@@ -832,11 +873,11 @@ function renderLibrary() {
     $('library-view').append(group);
   }
 }
-function askDialog({ title, message, withName = false, value = '', confirm = 'Continue' }) {
+function askDialog({ title, message, withName = false, value = '', confirm = 'Continue', cancel = 'Cancel' }) {
   if (pendingDialog) pendingDialog(null);
   $('dialog-title').textContent = title; $('dialog-message').textContent = message;
   $('dialog-name').hidden = !withName; document.querySelector('label[for="dialog-name"]').hidden = !withName;
-  $('dialog-name').value = value; $('dialog-confirm').textContent = confirm;
+  $('dialog-name').value = value; $('dialog-confirm').textContent = confirm; $('dialog-cancel').textContent = cancel;
   $('dialog-name').required = withName; $('dialog-name').setCustomValidity('');
   $('preset-dialog').returnValue = ''; $('preset-dialog').showModal();
   (withName ? $('dialog-name') : $('dialog-cancel')).focus();
@@ -1048,15 +1089,17 @@ $('apply-suggestions').addEventListener('click', () => {
 });
 $('example').addEventListener('click', () => {
   if (!$('example-category').children.length) { $('example-category').replaceChildren(...EXAMPLE_GROUPS.map(group => new Option(group.label, group.id))); renderExampleChoices(); }
+  setExamplePreview(false);
   returnExampleFocus = true; $('examples-dialog').showModal(); $('example-category').focus();
 });
 $('example-category').addEventListener('change', renderExampleChoices);
+$('example-preview-toggle').addEventListener('click', () => setExamplePreview($('example-preview').hidden));
 $('close-examples').addEventListener('click', () => $('examples-dialog').close());
-$('examples-dialog').addEventListener('close', () => { if (returnExampleFocus) $('example').focus(); });
+$('examples-dialog').addEventListener('close', () => { setExamplePreview(false); if (returnExampleFocus) $('example').focus(); });
 $('load-example').addEventListener('click', async () => {
   if (!exampleChoice) return;
   const example = exampleChoice; returnExampleFocus = false; $('examples-dialog').close();
-  if (!await replaceSource({ prompt: example.prompt })) { returnExampleFocus = true; $('examples-dialog').showModal(); return; }
+  if (!await replaceSource({ prompt: example.prompt })) { setExamplePreview(false); returnExampleFocus = true; $('examples-dialog').showModal(); return; }
   status(`Example loaded: ${example.title}. Choose Review my prompt when ready.`);
 });
 for (const id of ['offerFormat', 'offerContext', 'offerAssumptions', 'priority', 'requireVerifiedFree']) $(id).addEventListener('change', stale);

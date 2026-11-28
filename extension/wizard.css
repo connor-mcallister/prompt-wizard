@@ -75,6 +75,8 @@ body[data-guidance-level="beginner"] .refinement-card #help-level-field{display:
 .setup-feature-actions button{font-size:12px;min-height:38px}
 .setup-feature .helper.small{margin-bottom:0}
 .setup-stay-open{margin:17px 0 0}
+.example-guide{border:1px solid var(--line);border-radius:9px;padding:14px 16px;background:#f4f7f0;margin:15px 0 8px}.example-guide h3{font-size:15px;margin:0 0 9px}.example-guide p{font-size:13px;color:var(--muted);margin:7px 0;line-height:1.55}.example-guide strong{color:var(--ink)}.examples-dialog #example-preview-toggle{display:block;padding:8px 0}.examples-dialog .action-row{margin-top:13px}.examples-dialog .example-choices{margin-bottom:10px}
+.draft-lifetime{font-size:12px;line-height:1.6;color:var(--muted);margin:9px 0 12px}.draft-lifetime strong{color:var(--ink);font-weight:600}
 /* A short, anchored tour. The native dialog contains focus; the highlight is decorative. */
 .tour-dialog{position:fixed;inset:auto;margin:0;padding:0;border:0;width:min(360px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:none;overflow:visible;background:transparent;color:var(--ink)}
 .tour-dialog::backdrop{background:transparent}

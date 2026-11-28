@@ -8,6 +8,9 @@ import { buildRefinementView } from '../extension/core/refinement-view.js';
 import { guidedCardState } from '../extension/core/guidance.js';
 import { RevisionSession } from '../extension/core/revision-session.js';
 import { sanitizePromptBuilder, buildPromptDetails } from '../extension/core/prompt-builder.js';
+import { PreviewRebuildGuard } from '../extension/core/preview-rebuild.js';
+import { composePrompt } from '../extension/core/compose.js';
+import { proposeConflictEdit } from '../extension/core/conflict-guidance.js';
 
 const snapshot = JSON.parse(await readFile(new URL('../extension/data/reference.json', import.meta.url), 'utf8'));
 const source = await readFile(new URL('../extension/wizard.js', import.meta.url), 'utf8');
@@ -26,16 +29,24 @@ function controller(prompt, previousPrompt = null, initialPointId = null) {
   const previous = previousPrompt ? review({ prompt: previousPrompt }, snapshot) : null;
   const fields = new Map();
   const field = id => {
-    if (!fields.has(id)) fields.set(id, { value: '', textContent: '', hidden: false, disabled: false, open: true, replaceChildren() {} });
+    if (!fields.has(id)) fields.set(id, { value: '', textContent: '', hidden: false, disabled: false, open: true, isConnected: true,
+      selectionStart: 0, selectionEnd: 0, selectionDirection: 'none', replaceChildren() {},
+      close() { this.open = false; }, focus() { context.document.activeElement = this; },
+      setSelectionRange(start, end, direction) { this.selectionStart = start; this.selectionEnd = end; this.selectionDirection = direction; },
+    });
     return fields.get(id);
   };
   field('prompt').value = prompt;
   field('help-level').value = 'unspecified';
+  field('problem-dialog').open = false;
   const checkedSuggestions = [];
   const statuses = [];
+  const confirmations = [];
+  let decision = Promise.resolve(null);
   let context;
   const scope = {
     apiAssistance: null, apiSelectedInstructions: [],
+    previewRebuildGuard: null, PreviewRebuildGuard, composePrompt, proposeConflictEdit, activeProblem: null, returnProblemFocus: true, history: [],
     snapshot, review, promptHelp, interpretTask, analyzePrompt, buildRefinementView, guidedCardState, sanitizePromptBuilder, buildPromptDetails,
     clone: value => structuredClone(value), $: field,
     result: previous,
@@ -55,8 +66,10 @@ function controller(prompt, previousPrompt = null, initialPointId = null) {
     requestAnimationFrame: callback => callback(),
     rememberOriginal() {}, renderSuggestions() {}, fillTaskControls() {}, renderHelpOptions() {},
     renderRanking() {}, renderEvidence() {}, setVisible() {}, refreshComparisonState() {},
-    updateRevisionState() {}, refreshTechnicalData() {}, showCandidate() {}, rememberWizardChange() {},
-    captureWorkspace: () => ({ revision: context.revisionSession.capture(), currentPointId: context.currentPointId }),
+    updateRevisionState() {}, refreshTechnicalData() {}, showCandidate() {},
+    rememberWizardChange: state => context.history.push(structuredClone(state)),
+    captureWorkspace: () => ({ prompt: field('prompt').value, helpLevel: field('help-level').value, promptBuilder: structuredClone(context.promptBuilderState), revision: context.revisionSession.capture(), currentPointId: context.currentPointId }),
+    askDialog: options => { confirmations.push(options); return decision; },
     clearRewrite() {}, hideTaskSuggestion() {}, suggestTaskWithModel() {}, classifierStatus() {}, // optional local-model boundary, off in these workflow checks
     status: message => statuses.push(message), goTo() {},
     showPoint(id) {
@@ -76,8 +89,10 @@ function controller(prompt, previousPrompt = null, initialPointId = null) {
     },
   };
   context = vm.createContext(scope);
-  vm.runInContext(['compositionInput', 'renderQuestions', 'renderAnswers', 'renderReview', 'runReview', 'generateRevision'].map(functionSource).join('\n'), context);
-  return { context, field, checkedSuggestions, statuses, assertNoControllerError() { assert.ok(!statuses.some(message => /could not finish|could not generate/i.test(message)), statuses.join('\n')); } };
+  vm.runInContext(['compositionInput', 'renderQuestions', 'renderAnswers', 'renderReview', 'runReview', 'requestPreviewRebuild', 'generateRevision', 'resolveProblem'].map(functionSource).join('\n'), context);
+  return { context, field, checkedSuggestions, statuses, confirmations, decideWith: value => { decision = value; },
+    settle: () => context.previewRebuildGuard?.whenSettled() ?? Promise.resolve(),
+    assertNoControllerError() { assert.ok(!statuses.some(message => /could not finish|could not generate/i.test(message)), statuses.join('\n')); } };
 }
 
 test('a fresh example review starts at its highest-priority point after the full analysis is installed', async () => {
@@ -115,6 +130,104 @@ test('Build keeps an explicitly visited point when it remains in the current ana
   assert.equal(fixture.context.revisionSession.candidate?.record.sourcePrompt, beforeInput.prompt);
   assert.equal(fixture.context.revisionSession.candidate?.previewValidation?.requiresResolution
     ?? fixture.context.revisionSession.candidate?.record.validation.requiresResolution, true, 'Navigation must not clear a genuine help conflict');
+});
+
+function editedPreviewFixture(prompt = 'Explain photosynthesis.') {
+  const fixture = controller(prompt);
+  fixture.context.generateRevision(); fixture.context.history.length = 0;
+  const text = `${fixture.context.revisionSession.candidate.text}\n\nKeep my hand-edited sentence.`;
+  fixture.context.revisionSession.editCandidate(text); fixture.field('revised-prompt').value = text;
+  return fixture;
+}
+function pendingDecision() { let resolve; const promise = new Promise(done => { resolve = done; }); return { promise, resolve }; }
+
+test('cancelling a rebuild keeps the exact edited preview, selection, answers and Undo history', async () => {
+  const fixture = editedPreviewFixture(), scope = fixture.context, gate = pendingDecision();
+  scope.revisionSession.setAnswer('context', 'Context?', 'A class exercise.');
+  const field = fixture.field('revised-prompt'); field.setSelectionRange(5, 17, 'backward');
+  const before = structuredClone(scope.captureWorkspace()); fixture.decideWith(gate.promise);
+  scope.generateRevision(); scope.generateRevision();
+  assert.equal(fixture.confirmations.length, 1, 'A second click must not create a second decision');
+  assert.equal(fixture.confirmations[0].cancel, 'Keep editing');
+  assert.equal(fixture.confirmations[0].confirm, 'Rebuild preview');
+  assert.deepEqual(scope.captureWorkspace(), before);
+  assert.equal(scope.history.length, 0);
+  field.setSelectionRange(0, 0, 'none'); gate.resolve(null); await fixture.settle();
+  assert.deepEqual(scope.captureWorkspace(), before);
+  assert.equal(scope.history.length, 0);
+  assert.deepEqual([field.selectionStart, field.selectionEnd, field.selectionDirection], [5, 17, 'backward']);
+  assert.equal(scope.document.activeElement, field);
+});
+
+test('an explicitly approved rebuild reads the latest details and keeps the edited preview in Undo', async () => {
+  const fixture = editedPreviewFixture(), scope = fixture.context, gate = pendingDecision();
+  const priorText = scope.revisionSession.candidate.text;
+  fixture.decideWith(gate.promise); scope.generateRevision();
+  scope.promptBuilderState = sanitizePromptBuilder({ selected: ['context'], values: { context: 'Current context from the form.' } });
+  scope.revisionSession.setAnswer('context', 'Extra context?', 'Current answer from the question.');
+  gate.resolve({ name: '' }); await fixture.settle(); fixture.assertNoControllerError();
+  const rebuilt = scope.revisionSession.candidate;
+  assert.ok(rebuilt.text.includes('Current context from the form.'));
+  assert.ok(rebuilt.text.includes('Current answer from the question.'));
+  assert.ok(!rebuilt.text.includes('Keep my hand-edited sentence.'));
+  assert.equal(scope.history.length, 1);
+  assert.equal(scope.history[0].revision.candidate.text, priorText);
+  scope.revisionSession.restore(scope.history[0].revision);
+  assert.equal(scope.revisionSession.candidate.text, priorText, 'Existing Undo can restore the exact edited text');
+});
+
+test('an old rebuild approval cannot regenerate a cleared, replaced or newly edited workspace', async () => {
+  for (const change of ['clear', 'replace', 'edit', 'undo']) {
+    const fixture = editedPreviewFixture(), scope = fixture.context, gate = pendingDecision();
+    fixture.decideWith(gate.promise); scope.generateRevision();
+    if (change === 'clear') { scope.revisionSession.reset(); fixture.field('prompt').value = ''; }
+    if (change === 'replace') { fixture.field('prompt').value = 'Explain a new independent topic.'; scope.revisionSession.generate(scope.compositionInput()); }
+    if (change === 'edit') scope.revisionSession.editCandidate('A newer edit made while waiting.');
+    if (change === 'undo') scope.revisionSession.restore(scope.revisionSession.capture());
+    const before = scope.revisionSession.capture(); gate.resolve(true); await fixture.settle();
+    assert.deepEqual(scope.revisionSession.capture(), before, change);
+    assert.equal(scope.history.length, 0, change);
+    assert.match(fixture.statuses.at(-1), /Nothing was rebuilt/);
+  }
+});
+
+test('a deliberately emptied preview is protected before rebuilding from the nonempty source', async () => {
+  const fixture = editedPreviewFixture(), scope = fixture.context, gate = pendingDecision();
+  scope.revisionSession.editCandidate(''); fixture.field('revised-prompt').value = '';
+  const before = scope.revisionSession.capture(); fixture.decideWith(gate.promise); scope.generateRevision();
+  assert.equal(fixture.confirmations.length, 1);
+  gate.resolve(null); await fixture.settle();
+  assert.deepEqual(scope.revisionSession.capture(), before);
+  assert.equal(fixture.field('revised-prompt').value, ''); assert.equal(scope.history.length, 0);
+});
+
+test('a draft conflict choice asks before replacing an edited preview and cancellation changes no help controls', async () => {
+  const fixture = editedPreviewFixture(example), scope = fixture.context, gate = pendingDecision();
+  scope.activeProblem = { source: 'draft', finding: analyzePrompt({ prompt: example }, snapshot).findings.find(item => item.id === 'help-boundary-conflict') };
+  fixture.field('problem-dialog').open = true;
+  const before = structuredClone(scope.captureWorkspace()); fixture.decideWith(gate.promise);
+  scope.resolveProblem('hints_only');
+  assert.equal(fixture.field('help-level').value, 'unspecified');
+  assert.equal(fixture.field('problem-dialog').open, true);
+  assert.equal(scope.history.length, 0);
+  gate.resolve(null); await fixture.settle();
+  assert.deepEqual(scope.captureWorkspace(), before);
+  assert.equal(fixture.field('problem-dialog').open, true);
+  assert.equal(scope.history.length, 0);
+});
+
+test('an approved draft conflict choice rebuilds once and Undo keeps both manual text and the old help choice', async () => {
+  const fixture = editedPreviewFixture(example), scope = fixture.context, gate = pendingDecision();
+  scope.activeProblem = { source: 'draft', finding: analyzePrompt({ prompt: example }, snapshot).findings.find(item => item.id === 'help-boundary-conflict') };
+  fixture.field('problem-dialog').open = true;
+  const before = structuredClone(scope.captureWorkspace()); fixture.decideWith(gate.promise);
+  scope.resolveProblem('hints_only'); gate.resolve(true); await fixture.settle(); fixture.assertNoControllerError();
+  assert.equal(fixture.confirmations.length, 1);
+  assert.equal(fixture.field('help-level').value, 'hints_only');
+  assert.equal(fixture.field('problem-dialog').open, false);
+  assert.equal(scope.history.length, 1);
+  assert.deepEqual(scope.history[0], before);
+  assert.ok(!scope.revisionSession.candidate.text.includes('Also provide the corrected code'));
 });
 
 test('the actual composition input combines selected builder details and existing checked extras exactly once', () => {

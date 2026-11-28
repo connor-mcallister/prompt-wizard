@@ -1,6 +1,8 @@
 # AI Librarian prototype brief and reading guide
 
-**Current working edition: 0.15.0.** Start with the [user README](README.md). The ordinary review remains local and needs no API account. Optional personal-key assistance connects OpenAI or Hicap through an installed companion, with exact request preview and editable proposals. See [personal API setup](docs/API_SETUP.md) and [build status](docs/BUILD_STATUS.md) for the implemented scope and checks. Advanced per-task connections are explicit choices; automatic routing and owner-funded shared testing remain separate work. No live provider success or model-quality evaluation is implied by source implementation.
+**Current working edition: 0.16.2.** Start with the [user README](README.md). Ordinary review works locally without model downloads or an API account. A skippable **Quick tour**, focused practice examples and visible temporary-draft notices explain the flow. Rebuilding asks before replacing an edited preview; examples explain what to practice while their prompt text stays behind **Show preview**.
+
+Optional personal-key assistance connects OpenAI or Hicap through an installed companion, with exact request preview and editable proposals. See [personal API setup](docs/API_SETUP.md), [current revision](docs/REVISION_0.16.2.md) and [build status](docs/BUILD_STATUS.md) for scope and verification. Advanced per-task connections are explicit choices; automatic routing and owner-funded shared testing remain separate work. Model output quality, real API connections and installed-platform behavior still need hands-on checks. Further feature expansion is on hold while the group tests this flow.
 
 The brief below is retained as the historical November 15 design record; later implementation notes and user decisions supersede proposed details.
 
