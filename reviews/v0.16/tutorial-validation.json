@@ -1,0 +1,29 @@
+{
+  "build": "0.16.0",
+  "validatedAt": "2026-11-28T18:04:57.875861+00:00",
+  "tutorialSteps": 6,
+  "tutorialTests": 21,
+  "writingSetupRecoveryTestsAdded": 4,
+  "firstUse": "explicit invitation with Start tour and Not now",
+  "replay": "Quick tour",
+  "persistedFields": [
+    "schemaVersion",
+    "dismissed",
+    "completed"
+  ],
+  "automaticActions": [],
+  "draftMutation": false,
+  "fixtureCoverage": [
+    "dismiss/complete and preference load races",
+    "Back/Next bounded",
+    "hidden and collapsed target fallback",
+    "popup viewport bounds",
+    "queued close and return focus",
+    "scroll position restoration",
+    "other open dialogs untouched",
+    "missing writer inline setup action",
+    "no automatic download or generation"
+  ],
+  "installedChromeObservation": "blocked by Chrome URL policy; only http/https allowed; no alternate surface used",
+  "visualLayoutKeyboardAndScreenreader": "not_verified_in_installed_chrome"
+}

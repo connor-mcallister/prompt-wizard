@@ -75,6 +75,19 @@ body[data-guidance-level="beginner"] .refinement-card #help-level-field{display:
 .setup-feature-actions button{font-size:12px;min-height:38px}
 .setup-feature .helper.small{margin-bottom:0}
 .setup-stay-open{margin:17px 0 0}
+/* A short, anchored tour. The native dialog contains focus; the highlight is decorative. */
+.tour-dialog{position:fixed;inset:auto;margin:0;padding:0;border:0;width:min(360px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:none;overflow:visible;background:transparent;color:var(--ink)}
+.tour-dialog::backdrop{background:transparent}
+.tour-highlight{position:fixed;z-index:0;border:2px solid #91b58a;border-radius:10px;box-shadow:0 0 0 100vmax #152e2866;pointer-events:none}
+.tour-card{position:relative;z-index:1;overflow:auto;background:#fff;border:1px solid #cddccc;border-radius:13px;padding:19px 21px;box-shadow:0 10px 40px #152e2840;max-height:calc(100vh - 32px)}
+.tour-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.tour-heading p{margin:0}.tour-heading button{padding:4px 9px;font-size:23px;line-height:1.2}
+.tour-card h2{font:400 23px/1.25 Georgia,serif;margin:12px 0}.tour-card>p{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.6}
+.tour-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.tour-actions button{min-height:42px;font-size:12px;padding:9px 13px}.tour-actions #tour-skip{margin-left:auto;padding-left:5px;padding-right:5px}
+.top-actions{gap:12px}.top-actions #quick-tour{white-space:nowrap}
+@media(max-width:900px){.top-actions .local-badge{display:none}}
+@media(max-width:660px){.topbar{height:auto;min-height:82px;padding:12px 16px;flex-wrap:wrap;gap:10px}.top-actions{width:100%;justify-content:space-between;gap:6px;flex-wrap:wrap}.top-actions #quick-tour{padding:8px;font-size:11px}.tour-card{padding:15px 17px}.tour-card h2{font-size:21px}html{scroll-padding-top:135px}}
+@media(prefers-reduced-motion:reduce){html:has(.tour-dialog[open]){scroll-behavior:auto}}
+.rewrite-setup-box{border:1px solid #d7e2d1;border-radius:9px;background:#f0f5eb;padding:15px 17px;margin:12px 0 17px}.rewrite-setup-box h4{font-size:14px;margin:0 0 7px}.rewrite-setup-box p{font-size:12px;margin:7px 0}.rewrite-setup-box button{margin-top:6px}.rewrite-setup-box .helper.small{font-size:11px;margin-bottom:0}
 .setup-entry-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;max-width:300px}.setup-entry-actions p{width:100%}
 .api-dialog{width:min(760px,calc(100vw - 32px));max-width:760px;max-height:88vh;overflow:auto;padding:0 24px 24px;background:#fff}
 .api-dialog .tools-heading h2{font-size:24px}.api-dialog h3{font:600 17px/1.4 'Segoe UI',Arial,sans-serif;margin:0 0 10px}

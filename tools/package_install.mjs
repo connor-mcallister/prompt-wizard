@@ -65,7 +65,7 @@ entries.push({ name: 'INSTALL.txt', body: Buffer.from(`PROMPT WIZARD ${version} 
   + `4. Open AI Librarian / Prompt Wizard and check PROTOTYPE ${version}.\r\n`
   + 'The ordinary review works without installing any models. Keep the extracted folder: Chrome reads its files.\r\n\r\n'
   + "OPTIONAL FEATURES - SET UP INSIDE CHROME\r\n"
-  + "On the plugin home page, choose Set up optional features.\r\n"
+  + "On the plugin home page, choose Set up local AI helpers (runs on this computer).\r\n"
   + "Download Understand the task (about 23 MB) or the separate optional writer (about 0.5 GB).\r\n"
   + "Allow the model download/storage if Chrome asks. Keep the wizard tab open until setup finishes.\r\n"
   + "You can close the setup dialog and continue basic review while downloading. No reload is needed afterward.\r\n"

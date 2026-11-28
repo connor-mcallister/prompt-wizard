@@ -1,6 +1,6 @@
 {
   "name": "ai-librarian-prototype",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "private": true,
   "type": "module",
   "description": "INFO 693 local-first manual prompt review Chrome extension",

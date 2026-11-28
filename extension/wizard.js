@@ -28,6 +28,7 @@ import { getLocalModelStatus } from './core/runtime.js';
 import { createModelSetup } from './ui/model-setup.js';
 import { createNativeCompanion } from './core/native-companion.js';
 import { createApiAssistance } from './ui/api-assistance.js';
+import { createTutorial } from './ui/tutorial.js';
 
 const $ = id => document.getElementById(id);
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -52,6 +53,7 @@ let toolsReturnTarget = null;
 let guidanceLevel = 'beginner';
 let exampleChoice = null, returnExampleFocus = true;
 let apiAssistance = null, apiSelectedInstructions = [];
+let localModelSetup = null;
 let activeProblem = null, returnProblemFocus = true;
 const tools = createToolsDialog({ dialog: $('optional-tools-dialog'), menu: $('tools-menu'), title: $('optional-tools-title'),
   back: $('tools-back'), closeButton: $('close-tools'), panes: [...document.querySelectorAll('[data-tool-pane]')],
@@ -936,6 +938,7 @@ function rewriteIsCurrent() {
 function clearRewrite() {
   rewriteController?.abort(); rewriteController = null; rewriteSource = '';
   $('rewrite-result').hidden = true; $('rewrite-proposal').value = ''; $('rewrite-warnings').replaceChildren();
+  $('rewrite-setup').hidden = true;
   $('cancel-rewording').hidden = true; $('suggest-rewording').disabled = false; rewriteStatus('');
 }
 $('suggest-rewording').addEventListener('click', async () => {
@@ -950,7 +953,12 @@ $('suggest-rewording').addEventListener('click', async () => {
   const loaded = await loadLocalGenerator();
   if (controller !== rewriteController || controller.signal.aborted) return;
   if (!rewriteIsCurrent()) { clearRewrite(); rewriteStatus('Your preview or details changed. Ask for better wording again.'); return; }
-  if (!loaded.ok) { rewriteStatus(loaded.detail ? `${loaded.message} Detail: ${loaded.detail}` : loaded.message); $('cancel-rewording').hidden = true; $('suggest-rewording').disabled = false; return; }
+  if (!loaded.ok) {
+    rewriteStatus(loaded.detail ? `${loaded.message} Detail: ${loaded.detail}` : loaded.message);
+    $('rewrite-setup').hidden = loaded.code !== 'WRITER_NOT_INSTALLED';
+    $('cancel-rewording').hidden = true; $('suggest-rewording').disabled = false; rewriteController = null;
+    return;
+  }
   rewriteStatus('Writing… this can take 15–60 seconds. Your draft is not changed.');
   const outcome = await requestRewrite({ generate: loaded.generate, text: source, taskLabel: taskCorrection?.description ?? result?.interpretation?.label, signal: controller.signal });
   if (controller !== rewriteController) return;
@@ -963,6 +971,11 @@ $('suggest-rewording').addEventListener('click', async () => {
   $('rewrite-result').hidden = false;
 });
 $('cancel-rewording').addEventListener('click', () => { rewriteController?.abort(); rewriteController = null; $('cancel-rewording').hidden = true; $('suggest-rewording').disabled = false; rewriteStatus('Stopped. Nothing was changed.'); });
+$('rewrite-open-setup').addEventListener('click', () => {
+  if (!rewriteIsCurrent()) { clearRewrite(); rewriteStatus('Your preview or details changed. Ask for better wording again when ready.'); return; }
+  if (!localModelSetup) { rewriteStatus('Local helper setup is unavailable here. Open the installed Chrome extension and try again. Your preview is unchanged.'); return; }
+  localModelSetup.open($('rewrite-open-setup'), 'writing');
+});
 $('use-rewrite').addEventListener('click', () => {
   if (!rewriteIsCurrent() || !$('rewrite-proposal').value.trim()) { clearRewrite(); rewriteStatus('Your preview or details changed since this suggestion was made, so it was not applied. Ask again.'); return; }
   $('revised-prompt').value = $('rewrite-proposal').value;
@@ -1108,6 +1121,16 @@ function modelAssetsChanged(id, installed) {
     : 'Browser download removed. Your draft and saved preferences are unchanged.');
 }
 
+const tutorial = createTutorial({
+  document, window,
+  canOffer: () => Boolean(snapshot) && !hasSessionWork(captureWorkspace()),
+  storage: PREVIEW ? {
+    get: async key => ({ [key]: JSON.parse(localStorage.getItem(key) || 'null') }),
+    set: async values => { for (const [key, value] of Object.entries(values)) localStorage.setItem(key, JSON.stringify(value)); },
+  } : chrome.storage.local,
+});
+window.addEventListener('pagehide', () => tutorial.dispose());
+
 apiAssistance = createApiAssistance({
   document, client: createNativeCompanion(), getGuidanceLevel: () => guidanceLevel,
   getInput: () => ({ ...analysisInput(), preview: revisionSession.candidate?.text ?? '', preferences: effective(),
@@ -1132,7 +1155,7 @@ apiAssistance = createApiAssistance({
 
 // Setup is separate from the review session; opening it never clears or submits a draft.
 try {
-  const setup = createModelSetup({
+  localModelSetup = createModelSetup({
     dialog: $('model-setup-dialog'), openButton: $('model-setup-open'),
     closeButton: $('model-setup-close'), statusSummary: $('model-setup-summary'),
     models: MODEL_CATALOG, document,
@@ -1144,10 +1167,10 @@ try {
     onInstalled: id => modelAssetsChanged(id, true),
     onRemoved: id => modelAssetsChanged(id, false),
   });
-  void setup.refresh();
+  void localModelSetup.refresh();
 } catch (error) {
-  $('model-setup-summary').textContent = 'Optional setup is unavailable. Basic review still works.';
-  console.error('Optional model setup could not open:', error);
+  $('model-setup-summary').textContent = 'Local AI helper setup is unavailable. Basic review still works.';
+  console.error('Local model setup could not open:', error);
 }
 
 try {
@@ -1165,4 +1188,5 @@ try {
   renderLibrary(); await readSavedPresets();
   if (PREVIEW) status('Local preview · Paste or try an example. Load into Chrome to test deliberate site capture.');
   promptEdited();
+  void tutorial.offer();
 } catch (error) { $('startup-error').hidden = false; $('startup-error').textContent = `${error.message}. Reload the extension or check the data import. Your draft is still editable.`; }

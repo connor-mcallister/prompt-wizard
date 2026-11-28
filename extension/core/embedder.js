@@ -20,7 +20,7 @@ export function loadLocalEmbedder({ fetchImpl = globalThis.fetch?.bind(globalThi
   const attempt = (async () => {
     if (!fetchImpl) return { ok: false, code: 'UNSUPPORTED', message: 'This browser cannot load the local model.' };
     const missing = await firstMissingAsset(REQUIRED_ASSETS, fetchImpl, { manager });
-    if (missing) return { ok: false, code: 'MODEL_NOT_INSTALLED', message: 'The local model is not installed yet. Open Set up optional features on the home page to install it.', missing };
+    if (missing) return { ok: false, code: 'MODEL_NOT_INSTALLED', message: 'The local model is not installed yet. Open Set up local AI helpers on the home page to install it.', missing };
     try {
       const { pipeline } = await loadTransformers({ importImpl, fetchImpl, manager });
       const extractor = await pipeline('feature-extraction', MODEL_FOLDER, { dtype: 'q8', device: 'wasm' });

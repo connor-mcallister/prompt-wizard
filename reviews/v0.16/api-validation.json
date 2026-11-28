@@ -1,0 +1,32 @@
+{
+  "build": "0.16.0",
+  "validatedAt": "2026-11-28T18:04:57.875861+00:00",
+  "preservedOriginalFiles": 1189,
+  "priorSavedSnapshotFilesVerified": 303,
+  "companions": [
+    {
+      "platform": "windows",
+      "archive": "dist/prompt-wizard-companion-windows-0.16.0.zip",
+      "files": 5,
+      "sha256": "058f1da2ddc3fcd5473c386d410ee6ee1e8b33c4939f0878a347c7f87bd5e798",
+      "crc": "pass",
+      "exactSourceBytes": "pass"
+    },
+    {
+      "platform": "macos",
+      "archive": "dist/prompt-wizard-companion-macos-0.16.0.zip",
+      "files": 4,
+      "sha256": "ff71875c1b80990790b31c689fc98a118ad2071d42bc71209232f3d3b0804e12",
+      "crc": "pass",
+      "exactSourceBytes": "pass"
+    }
+  ],
+  "windowsNativeSelfChecks": 23,
+  "credentialStoreAccess": "not_executed",
+  "nativeInstallationAndRegistration": "not_executed",
+  "liveApiRequest": "not_executed",
+  "paidUsage": false,
+  "macCompilationAndRuntime": "not_executed",
+  "installedChromeFlow": "blocked_by_extension_protocol_policy",
+  "mockOnly": "API, protocol and UI tests use fictional data and simulated replies"
+}

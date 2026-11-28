@@ -7,6 +7,7 @@ export function createModelSetup({
   const heading = doc.getElementById('model-setup-title');
   const entries = models.filter(model => ['classifier', 'writing'].includes(model.id)).map(model => ({
     id: model.id, status: 'checking', source: null, message: '', operation: null, check: 0,
+    heading: doc.getElementById(`setup-${model.id}-title`),
     statusNode: doc.getElementById(`setup-${model.id}-status`),
     detail: doc.getElementById(`setup-${model.id}-detail`),
     progress: doc.getElementById(`setup-${model.id}-progress`),
@@ -71,9 +72,9 @@ export function createModelSetup({
         : 'You can keep using the ordinary review while this optional feature is unavailable.');
     const count = entries.filter(item => item.status === 'installed').length;
     text(statusSummary, entries.some(item => item.operation)
-      ? 'Optional feature setup is in progress. Keep this wizard tab open.'
-      : count ? `${count} of ${entries.length} optional features available.`
-        : 'Optional models can be added whenever you want.');
+      ? 'Local AI helper setup is in progress. Keep this wizard tab open.'
+      : count ? `${count} of ${entries.length} local AI helpers available.`
+        : 'Local AI helpers can be added whenever you want.');
   }
 
   function applyStatus(entry, result) {
@@ -168,13 +169,15 @@ export function createModelSetup({
     }
   }
 
-  function open(requestedOpener = openButton) {
+  function open(requestedOpener = openButton, featureId = null) {
     if (!dialog.open) {
       cycle++;
       opener = requestedOpener && !dialog.contains(requestedOpener) ? requestedOpener : null;
       dialog.showModal();
     }
-    heading.focus({ preventScroll: true });
+    const target = entries.find(entry => entry.id === featureId)?.heading ?? heading;
+    target.focus({ preventScroll: true });
+    if (featureId) target.scrollIntoView?.({ block: 'center', behavior: 'auto' });
     void refresh();
   }
   function close(restoreFocus = true) {

@@ -33,7 +33,7 @@ function deferred() {
 }
 
 function fixture({ classify, loadWriter, rewrite } = {}) {
-  const fields = new Map(), statuses = [], copied = [];
+  const fields = new Map(), statuses = [], copied = [], setupCalls = [];
   let loadCalls = 0, rewriteCalls = 0, reviews = 0, context;
   const field = id => {
     if (!fields.has(id)) {
@@ -57,6 +57,7 @@ function fixture({ classify, loadWriter, rewrite } = {}) {
   field('revised-prompt').value = session.candidate.text;
   const scope = {
     apiAssistance: null,
+    localModelSetup: { open: (opener, featureId) => setupCalls.push({ opener, featureId }) },
     $: field, document: { querySelectorAll: () => [], createElement: () => ({ textContent: '' }) },
     navigator: { clipboard: { writeText: async text => { copied.push(text); } } },
     Event, AbortController,
@@ -80,9 +81,10 @@ function fixture({ classify, loadWriter, rewrite } = {}) {
   const functions = ['classifierStatus', 'hideTaskSuggestion', 'taskModelIsCurrent', 'refreshModelProposals', 'suggestTaskWithModel',
     'rewriteStatus', 'rewriteIsCurrent', 'clearRewrite', 'updateRevisionState', 'stale', 'promptEdited'];
   const listeners = [['use-suggested-task', 'click'], ['use-local-model', 'change'], ['suggest-rewording', 'click'],
+    ['rewrite-open-setup', 'click'],
     ['use-rewrite', 'click'], ['copy-rewrite', 'click'], ['revised-prompt', 'input']];
   vm.runInContext([...functions.map(functionSource), ...listeners.map(([id, event]) => listenerSource(id, event))].join('\n'), context);
-  return { context, field, session, statuses, copied, counts: () => ({ loadCalls, rewriteCalls, reviews }),
+  return { context, field, session, statuses, copied, setupCalls, counts: () => ({ loadCalls, rewriteCalls, reviews }),
     suggestTask: () => context.suggestTaskWithModel(context.generation, field('prompt').value, context.result.interpretation),
     rewrite: () => field('suggest-rewording').fire('click'),
     editPreview(text) { field('revised-prompt').value = text; field('revised-prompt').dispatchEvent(new Event('input')); },
@@ -230,4 +232,39 @@ test('an oversized preview is rejected before loading the writing model', async 
   assert.equal(f.counts().rewriteCalls, 0);
   assert.equal(f.field('revised-prompt').value, long);
   assert.match(f.field('rewrite-status').textContent, /2,?400 characters.*Shorten/);
+});
+
+test('a missing writer offers setup directly below its status without changing or sending the prompt', async () => {
+  const f = fixture({ loadWriter: async () => ({ ok: false, code: 'WRITER_NOT_INSTALLED', message: 'The local writing model is not installed yet.' }) });
+  const draft = f.field('prompt').value, preview = f.field('revised-prompt').value;
+  await f.rewrite();
+  assert.equal(f.field('rewrite-setup').hidden, false);
+  assert.match(f.field('rewrite-status').textContent, /not installed yet/);
+  assert.equal(f.counts().rewriteCalls, 0); assert.deepEqual(f.setupCalls, []);
+  await f.field('rewrite-open-setup').fire('click');
+  assert.equal(f.setupCalls.length, 1);
+  assert.equal(f.setupCalls[0].featureId, 'writing'); assert.equal(f.setupCalls[0].opener, f.field('rewrite-open-setup'));
+  assert.equal(f.field('prompt').value, draft); assert.equal(f.field('revised-prompt').value, preview);
+  assert.equal(f.session.candidate.text, preview);
+});
+
+test('missing-model setup becomes stale after manual edits and cannot reopen from old feedback', async () => {
+  const f = fixture({ loadWriter: async () => ({ ok: false, code: 'WRITER_NOT_INSTALLED', message: 'Not installed.' }) });
+  await f.rewrite(); assert.equal(f.field('rewrite-setup').hidden, false);
+  f.editPreview('Explain photosynthesis with a gardening example.');
+  assert.equal(f.field('rewrite-setup').hidden, true);
+  await f.field('rewrite-open-setup').fire('click');
+  assert.deepEqual(f.setupCalls, []);
+  assert.equal(f.field('revised-prompt').value, 'Explain photosynthesis with a gardening example.');
+});
+
+test('late missing-writer results and installed-model load failures do not offer an inappropriate download', async () => {
+  const gate = deferred(), late = fixture({ loadWriter: () => gate.promise });
+  const work = late.rewrite();
+  late.editPreview('Explain photosynthesis as a simple sequence.');
+  gate.resolve({ ok: false, code: 'WRITER_NOT_INSTALLED', message: 'Not installed.' });
+  await work; assert.equal(late.field('rewrite-setup').hidden, true);
+  const failure = fixture({ loadWriter: async () => ({ ok: false, code: 'WRITER_LOAD_FAILED', message: 'The model could not start.' }) });
+  await failure.rewrite(); assert.equal(failure.field('rewrite-setup').hidden, true);
+  assert.equal(failure.counts().rewriteCalls, 0);
 });

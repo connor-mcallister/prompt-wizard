@@ -1,4 +1,14 @@
-# Build status · AI Librarian 0.15.0
+# Build status · AI Librarian 0.16.0
+
+## Revision 0.16.0
+
+The source adds a skippable first-use walkthrough and a permanent **Quick tour** replay button. Six short pop-ups explain Draft, Review, Refine, Preview, Optional tools and Optional AI. They highlight visible controls or an appropriate visible stage marker when a later stage is unavailable. The invitation remembers dismissal, skipping or completion using tutorial status only; prompt content is not part of that preference.
+
+The tour is explanatory: it does not load an example, edit a prompt, run a review, capture site content, download a model or send an API request. Existing work and user decisions remain in the regular prompt flow. **476 JavaScript tests, 8 Python integrity tests and 118 script syntax checks passed.** This includes 21 tutorial checks and four new writing-setup recovery/focus checks. The extension ZIP has 56 exact files; the Windows bundle has 60. All 1,189 preserved original files and 303 files in the saved v0.15 milestone still match their hashes. See [validation](../reviews/v0.16/validation.json), [tour checks](../reviews/v0.16/tutorial-validation.json) and [package checks](../reviews/v0.16/windows-install-validation.json). Installed Chrome positioning, focus, screen-reader behavior, zoom and narrow-window use still require observation; simulated checks do not establish those results.
+
+Local-model setup is labeled **Set up local AI helpers** with **Runs on this computer**, separate from the **Optional tools** menu. When the local writer is missing, its inline recovery action opens the writing-model setup card without starting a download or changing the preview. Download and generation remain separate user actions.
+
+See [tour revision notes](REVISION_0.16.0.md). Personal API and Mac companion verification limits from v0.15 remain unchanged.
 
 ## Revision 0.15.0
 

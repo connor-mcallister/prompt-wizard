@@ -1,6 +1,6 @@
 # Optional local task classifier (BERT-family) · setup and limits
 
-Status: **optional local integrations; real-model behavior has not been revalidated for v0.14.** Aishwarya's supplied notes report a Chrome classifier trial on November 24, 2026, including a suggestion for "my python script crashes with a keyerror" and a 40-request evaluation. The historical results below use different thresholds from the current code. The test requests and example wordings were written by the same author, so those results are provisional. Current automated checks use simulated embeddings and writing outputs; they do not establish model accuracy or speed.
+Status: **optional local integrations; real-model behavior has not been revalidated for v0.16.** Aishwarya's supplied notes report a Chrome classifier trial on November 24, 2026, including a suggestion for "my python script crashes with a keyerror" and a 40-request evaluation. The historical results below use different thresholds from the current code. The test requests and example wordings were written by the same author, so those results are provisional. Current automated checks use simulated embeddings and writing outputs; they do not establish model accuracy or speed.
 
 ## What it does
 
@@ -14,7 +14,7 @@ After the person presses **Review** (and only if they ticked **Also suggest the 
 
 ## One-time setup inside the plugin
 
-Basic review works immediately. There is no local terminal server to start. Open **Set up optional features** on the home page and choose the download you want. **Understand the task** adds task suggestions; **Suggest better wording** adds the separate writer. Chrome may ask for permission to download and store model files. Keep this wizard tab open while downloading; closing the setup dialog itself is fine.
+Basic review works immediately. There is no local terminal server to start. Open **Set up local AI helpers** on the home page and choose the download you want. Its **Runs on this computer** description distinguishes these models from **Optional tools**, the menu for extra prompt controls and explanations. **Understand the task** adds task suggestions; **Suggest better wording** adds the separate writer. Chrome may ask for permission to download and store model files. Keep this wizard tab open while downloading; closing the setup dialog itself is fine.
 
 The download is saved in the extension's Chrome storage, checked before it becomes available, and usable without reloading the draft. The task-model option is enabled for this session after installation; its inference still waits for Review. Cancel, Retry and Remove download are available in the setup dialog. Prompt text is never sent with these requests.
 
@@ -70,11 +70,12 @@ Forty requests is a smoke test, not proof. Add more requests, written by other p
 - Load time, memory and first-Review delay in Chrome have not been measured (only that it starts and returns a suggestion).
 - The example wordings and thresholds were tuned on one small, same-author set.
 - No first-time-user walkthrough has checked whether people notice and correct a wrong suggestion.
-- The live LLM/API stage is still not connected.
+- Personal API assistance is a separate optional connection through an installed companion. It is not required by these local helpers; see [API setup and verification limits](API_SETUP.md).
 
 ## Optional: "Suggest better wording" (local writing model)
 
 - Model: Qwen2.5-0.5B-Instruct, 8-bit ONNX (about 0.5 GB), run offline with WebAssembly. Verify the model license before redistributing it.
+- Direct setup: if the writer is missing when you request **Suggest better wording**, choose **Set up local AI helpers** under **Add the local writing helper** to open its writing-model setup card. Opening that card does not download anything. Choose **Download** there, wait for installation, then return to the preview and request the suggestion again. Your preview stays unchanged.
 - Alternative installation on Windows: double-click **Install writing model (Windows).cmd** in the extracted project folder. No Node or Python is needed. On Mac, use `bash "Install writing model (Mac).command"`; with Node 20+, use `npm run setup:model -- --writing`. Reload the extension and open a fresh wizard tab afterward.
 - Use: Review, build the preview, open "Suggest better wording", click the button. Expect 15-60 seconds on a laptop CPU.
 - Checks: output is a proposal only. The validator compares fenced code, quoted text, number occurrences and supported numeric limits/ranges, and checks the recognized help boundary. It is not a general proof that meaning is preserved. Copy and Apply require the current source preview. Always read the suggestion before using it.

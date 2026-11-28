@@ -4,6 +4,8 @@
 
 The wizard's local checks, questions and prompt builder work without an account or API key. An optional personal connection adds more flexible interpretation, deeper suggestions and wording proposals. Every response stays a suggestion for you to review.
 
+The home page separates **Set up local AI helpers** (**Runs on this computer**) from **Connect AI service**, the personal API connection described here. **Optional tools** opens extra prompt controls and explanations; it does not install either kind of AI help.
+
 ## What you need
 
 - The Chrome extension loaded from a folder you will keep.

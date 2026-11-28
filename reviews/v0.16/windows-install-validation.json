@@ -1,0 +1,13 @@
+{
+  "build": "0.16.0",
+  "validatedAt": "2026-11-28T18:04:57.875861+00:00",
+  "archive": "dist/prompt-wizard-windows-0.16.0.zip",
+  "sha256": "beb77a5a7ce0d6013c28c106bed18ce7731c05a086c3683d6ff6c30a03b7ef49",
+  "files": 60,
+  "crc": "pass",
+  "exactFileSetAndBytes": "pass",
+  "instructions": "local AI helper setup, direct writing-helper recovery and personal API companion downloads",
+  "modelsIncluded": false,
+  "realModelDownload": "not_executed",
+  "actualChromeSetup": "blocked_by_extension_protocol_policy"
+}

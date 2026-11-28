@@ -22,7 +22,7 @@ export function loadLocalGenerator({ fetchImpl = globalThis.fetch?.bind(globalTh
   const attempt = (async () => {
     if (!fetchImpl) return { ok: false, code: 'UNSUPPORTED', message: 'This browser cannot load the local writing model.' };
     const missing = await firstMissingAsset(WRITER_ASSETS, fetchImpl, { manager });
-    if (missing) return { ok: false, code: 'WRITER_NOT_INSTALLED', message: 'The local writing model is not installed yet. Open Set up optional features on the home page to install it (about 0.5 GB).', missing };
+    if (missing) return { ok: false, code: 'WRITER_NOT_INSTALLED', message: 'The local writing model is not installed yet.', missing };
     try {
       const transformers = await loadTransformers({ importImpl, fetchImpl, manager });
       const { pipeline, TextStreamer, InterruptableStoppingCriteria } = transformers;

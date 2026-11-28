@@ -10,7 +10,7 @@
 <body data-guidance-level="beginner">
   <header class="topbar">
     <a id="home-link" class="brand" href="#draft"><span class="brand-icon" aria-hidden="true">L</span><span>AI Librarian<small>THE PROMPT WIZARD</small></span></a>
-    <div class="top-actions"><span class="local-badge"><span></span> Local by default</span><button id="optional-tools-button" class="secondary" type="button" aria-haspopup="dialog" aria-controls="optional-tools-dialog">Optional tools</button><button id="reset" class="quiet">Start over</button></div>
+    <div class="top-actions"><span class="local-badge"><span></span> Local by default</span><button id="quick-tour" class="quiet" type="button" aria-haspopup="dialog" aria-controls="tour-dialog">Quick tour</button><button id="optional-tools-button" class="secondary" type="button" aria-haspopup="dialog" aria-controls="optional-tools-dialog">Optional tools</button><button id="reset" class="quiet">Start over</button></div>
   </header>
   <div class="workspace">
     <aside class="sidebar">
@@ -18,11 +18,11 @@
       <nav aria-label="Prompt steps"><a href="#draft" class="nav-item active" aria-current="step"><span>01</span> Your draft</a><a href="#review-area" class="nav-item"><span>02</span> Refine</a><a href="#revision-preview" class="nav-item"><span>03</span> Preview</a></nav>
       
       <div class="sidebar-note"><span class="mini-book" aria-hidden="true">▤</span><h3>A second pair of eyes.</h3><p>Bring a draft. Consider the suggestions. You make the final call.</p></div>
-      <div class="sidebar-footer">INFO 693 · PROTOTYPE 0.15.0<br>Evidence you can inspect<br>Saved references, not live ratings.</div>
+      <div class="sidebar-footer">INFO 693 · PROTOTYPE 0.16.0<br>Evidence you can inspect<br>Saved references, not live ratings.</div>
     </aside>
     <main>
       <section class="page-intro"><div class="eyebrow">A LITTLE CLARITY BEFORE YOU SEND</div><h1>Make your prompt clearer.</h1><p>Work through one point at a time, then check your revised prompt.</p><ol class="flow-steps" aria-label="Prompt stages"><li data-flow-step="draft" aria-current="step">Draft</li><li data-flow-step="refine">Refine</li><li data-flow-step="preview">Preview</li></ol><div class="guidance-control"><label for="guidance-level">How much guidance would you like?</label><select id="guidance-level" aria-describedby="guidance-description"><option value="beginner">Beginner · keep it simple</option><option value="intermediate">Intermediate · a little more detail</option><option value="experienced">Experienced · full explanations</option></select><p id="guidance-description" class="helper small">A clear next step. Open Why whenever you want more.</p></div></section>
-      <section class="model-setup-home" aria-labelledby="model-setup-home-title"><div><h2 id="model-setup-home-title">You’re ready to start.</h2><p>Basic review works now. No server, terminal or API key needed.</p><p id="model-setup-summary" class="small" role="status" aria-live="polite">Optional models can be added whenever you want.</p></div><div class="setup-entry-actions"><button id="api-open" class="secondary" type="button" aria-haspopup="dialog" aria-controls="api-dialog">Connect AI service</button><p id="api-home-status" class="small">Optional · use your own API account</p><button id="model-setup-open" class="secondary" type="button" aria-haspopup="dialog" aria-controls="model-setup-dialog">Set up optional features</button></div></section>
+      <section class="model-setup-home" aria-labelledby="model-setup-home-title"><div><h2 id="model-setup-home-title">You’re ready to start.</h2><p>Basic review works now. No server, terminal or API key needed.</p><p id="model-setup-summary" class="small" role="status" aria-live="polite">Local AI helpers can be added whenever you want.</p></div><div class="setup-entry-actions"><button id="api-open" class="secondary" type="button" aria-haspopup="dialog" aria-controls="api-dialog">Connect AI service</button><p id="api-home-status" class="small">Optional · use your own API account</p><button id="model-setup-open" class="secondary" type="button" aria-haspopup="dialog" aria-controls="model-setup-dialog">Set up local AI helpers</button><p class="small">Optional downloads · run on this computer</p></div></section>
       <div id="startup-error" class="notice error" role="alert" hidden></div>
       <div id="status" class="notice" role="status" aria-live="polite">Ready when you are. Your prompt stays in this session.</div>
       <section id="journey-guidance" class="journey-guidance" aria-label="Next step"><h2 id="journey-title">Start with your draft</h2><p id="journey-detail">Paste a request below, or try the example. Then choose Review my prompt.</p></section>
@@ -71,6 +71,7 @@
             <p class="helper">A small offline writing model reads the preview above and proposes clearer wording. It can make mistakes, so you decide. Nothing is sent anywhere.</p>
             <div class="action-row"><button id="suggest-rewording" class="secondary" type="button">Suggest better wording</button><button id="cancel-rewording" class="quiet" type="button" hidden>Stop</button></div>
             <p id="rewrite-status" class="helper" role="status" aria-live="polite"></p>
+            <aside id="rewrite-setup" class="rewrite-setup-box" aria-labelledby="rewrite-setup-title" hidden><h4 id="rewrite-setup-title">Add the local writing helper</h4><p>Download the optional writing model (about 0.5 GB). It runs on this computer; no API account is needed. Your preview stays here.</p><button id="rewrite-open-setup" class="secondary" type="button" aria-haspopup="dialog" aria-controls="model-setup-dialog">Set up local AI helpers</button><p class="helper small">Opens setup. The download starts only when you choose Download.</p></aside>
             <div id="rewrite-result" hidden>
               <label for="rewrite-proposal">Suggested wording</label><textarea id="rewrite-proposal" readonly></textarea>
               <ul id="rewrite-warnings" class="helper"></ul>
@@ -88,13 +89,17 @@
       <footer class="page-footer"><span>Your words. Your model. Your call.</span><span>Local rules · No background reading · No automatic sending</span></footer>
     </main>
   </div>
+  <dialog id="tour-dialog" class="tour-dialog" aria-labelledby="tour-title" aria-describedby="tour-description" aria-modal="true">
+    <div id="tour-highlight" class="tour-highlight" aria-hidden="true" hidden></div>
+    <section id="tour-card" class="tour-card"><div class="tour-heading"><p id="tour-progress" class="eyebrow" aria-live="polite"></p><button id="tour-close" class="quiet" type="button" aria-label="Close tour">×</button></div><h2 id="tour-title" tabindex="-1">A quick look around?</h2><p id="tour-description"></p><div class="tour-actions"><button id="tour-start" class="primary" type="button">Start tour</button><button id="tour-later" class="quiet" type="button">Not now</button><button id="tour-back" class="secondary" type="button" hidden>Back</button><button id="tour-next" class="primary" type="button" hidden>Next →</button><button id="tour-skip" class="quiet" type="button" hidden>Skip tour</button></div></section>
+  </dialog>
   <dialog id="model-setup-dialog" class="model-setup-dialog" aria-labelledby="model-setup-title" aria-describedby="model-setup-intro">
-    <div class="tools-heading"><h2 id="model-setup-title" tabindex="-1">Set up optional features</h2><button id="model-setup-close" class="secondary" type="button">Done</button></div>
-    <p id="model-setup-intro" class="helper">You can use basic review now. Add these optional features for extra help; they run in Chrome without a server or terminal.</p>
+    <div class="tools-heading"><h2 id="model-setup-title" tabindex="-1">Set up local AI helpers</h2><button id="model-setup-close" class="secondary" type="button">Done</button></div>
+    <p id="model-setup-intro" class="helper">Add optional AI helpers that run on this computer. These downloads are separate from Optional tools, which holds the review controls already available. No server or terminal is needed.</p>
     <p class="setup-download-note">A one-time download comes from Hugging Face. Chrome may ask you to allow model downloads. Your prompts are not sent to the download service.</p>
     <div class="model-setup-features">
       <section class="setup-feature" aria-labelledby="setup-classifier-title">
-        <div class="setup-feature-heading"><h3 id="setup-classifier-title">Understand the task</h3><span class="tag">Recommended · about 23 MB</span></div>
+        <div class="setup-feature-heading"><h3 id="setup-classifier-title" tabindex="-1">Understand the task</h3><span class="tag">Recommended · about 23 MB</span></div>
         <p class="helper">Adds an optional second opinion on the type of help you want.</p>
         <p id="setup-classifier-status" class="setup-feature-status" role="status" aria-live="polite">Checking this device…</p>
         <progress id="setup-classifier-progress" aria-label="Task model download progress" hidden></progress>
@@ -102,7 +107,7 @@
         <p id="setup-classifier-detail" class="helper small">You can keep using the ordinary review without this feature.</p>
       </section>
       <section class="setup-feature" aria-labelledby="setup-writing-title">
-        <div class="setup-feature-heading"><h3 id="setup-writing-title">Suggest better wording</h3><span class="tag">Optional · about 0.5 GB</span></div>
+        <div class="setup-feature-heading"><h3 id="setup-writing-title" tabindex="-1">Suggest better wording</h3><span class="tag">Optional · about 0.5 GB</span></div>
         <p class="helper">Offers another wording proposal after you build a prompt preview. This is the larger download and can take a while.</p>
         <p id="setup-writing-status" class="setup-feature-status" role="status" aria-live="polite">Checking this device…</p>
         <progress id="setup-writing-progress" aria-label="Writing model download progress" hidden></progress>

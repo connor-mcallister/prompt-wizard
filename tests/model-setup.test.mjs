@@ -34,7 +34,7 @@ function fixture(overrides = {}) {
   const widgets = {};
   for (const id of ['classifier', 'writing']) {
     widgets[id] = {};
-    for (const name of ['status', 'detail', 'progress', 'install', 'cancel', 'remove']) {
+    for (const name of ['title', 'status', 'detail', 'progress', 'install', 'cancel', 'remove']) {
       widgets[id][name] = add(`setup-${id}-${name}`); widgets[id][name].parentElement = dialog;
     }
   }
@@ -62,6 +62,15 @@ test('opening and closing optional setup preserves the draft and restores its op
   assert.equal(f.doc.activeElement, f.openButton);
   assert.equal(f.prompt.value, 'Keep this unsaved draft.');
   assert.deepEqual([f.prompt.selectionStart, f.prompt.selectionEnd], [3, 7]);
+});
+
+test('opening from a missing writing feature focuses that helper without starting its download', async () => {
+  const f = fixture(); await f.setup.refresh();
+  f.setup.open(f.prompt, 'writing'); await tick();
+  assert.equal(f.dialog.open, true); assert.equal(f.doc.activeElement, f.widgets.writing.title);
+  assert.equal(f.calls.some(([kind]) => kind === 'install'), false);
+  assert.equal(f.prompt.value, 'Keep this unsaved draft.');
+  f.setup.close(); f.dialog.flush(); assert.equal(f.doc.activeElement, f.prompt);
 });
 
 test('download is a direct click action; progress and completion do not require reopening or reloading', async () => {
