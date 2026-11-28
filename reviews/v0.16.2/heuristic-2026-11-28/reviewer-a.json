@@ -1,0 +1,166 @@
+{
+  "reviewerId": "A",
+  "build": "0.16.2",
+  "commit": "94d97fa205099b1acc9d9aa43a75458656046c53",
+  "method": "independent AI source/semantic inspection",
+  "scenarios": [
+    {
+      "id": 1,
+      "method": "source inspection and existing semantic fixtures",
+      "notes": "Inspected first-use invitation, Skip/Not now/Escape handlers, replay, remembered dismissal, guidance levels, journey text, disabled navigation and tour fallbacks for unopened stages. Executed tests/tutorial-ui.test.mjs. No installed tour positioning or keyboard interaction observed."
+    },
+    {
+      "id": 2,
+      "method": "source inspection, existing semantic fixtures and pure-function execution",
+      "notes": "Inspected example groups, separate learning text/prompt fields, reveal/hide, explicit load and replacement cancellation. Executed tests/example-chooser.test.mjs. Called review for all 15 built-in examples without changing them. The writing-summary example produced the reproducible task/source confusion recorded in A-01."
+    },
+    {
+      "id": 3,
+      "method": "source inspection, existing semantic fixtures and pure-function execution",
+      "notes": "Inspected problem excerpts, manual edit routes, guided help choices, point navigation, exact preview copy/use and Undo contracts. Executed review-start and workflow fixtures. Independently composed code-help-boundary with hints_only and applied proposeConflictEdit: the corrected-code request disappeared, original input and function remained, and the resulting candidate was usable. No real clipboard or installed dialog was exercised."
+    },
+    {
+      "id": 4,
+      "method": "source inspection and pure-function execution",
+      "notes": "review('help') returned one required task question and no invented task. A raw RevisionSession build remained unusable; staging the explicit task answer 'Explain photosynthesis.' with answerRole task produced a usable candidate containing that answer. Inspected the actual Build controller's earlier clarify gate, Skip behavior and reappearance on Build; Skip was inspected statically."
+    },
+    {
+      "id": 5,
+      "method": "source inspection and pure-function execution",
+      "notes": "review('Explain photosynthesis.') returned no questions/findings and its concise built preview was usable. Inspected and executed the research-bounded and planning-bounded examples: output-format advice remained optional and unfilled builds retained their text. Optional instruction blocks begin unchecked. No human judgment of helpfulness or final response quality was measured."
+    },
+    {
+      "id": 6,
+      "method": "source inspection, existing semantic fixtures and pure-function execution",
+      "notes": "Inspected manual preview validation, source staleness, Build/Keep editing/rebuild confirmation, consumption, replacement/reset and session storage boundaries. Executed review-start, preview-state and workflow fixtures, including edited-preview preservation, explicit rebuild and recovery snapshots. Independently reproduced the selected-instruction comparison-staleness omission in A-02. No native browser Undo or tab lifecycle observation was made."
+    },
+    {
+      "id": 7,
+      "method": "source inspection and existing semantic fixtures",
+      "notes": "Inspected missing-writing-helper recovery to the writing setup card, explicit Download, progress, cancel/retry, removal and ordinary-review fallback. Executed tests/model-setup.test.mjs using in-memory managers. No model was downloaded, removed from real storage or run."
+    },
+    {
+      "id": 8,
+      "method": "source inspection and existing semantic fixtures",
+      "notes": "Inspected disconnected/configured connection contracts, default and explicit per-task overrides, exact shared input/policy preview, Send, stop, reply validation, selected details and wording application. Executed tests/api-assistance.test.mjs with fictional connections and simulated replies. Native permissions, key entry/storage, installation and live requests were not exercised."
+    },
+    {
+      "id": 9,
+      "method": "source inspection and pure-function execution",
+      "notes": "Inspected optional-tool access, task correction, current-model retention, ranking/version/source disclosures, unsupported mappings and separate last-Review versus latest-check explanations. Independently reproduced A-01's coding comparison for a summary example and A-02's unchanged comparison signature after a materially relevant selected boundary. Did not open external source or model links."
+    },
+    {
+      "id": 10,
+      "method": "source inspection and existing semantic fixtures",
+      "notes": "Inspected semantic labels/buttons/dialogs/status regions, focus-return and close queues, empty/stale preview states, startup/API failure messages, malformed reply rejection and responsive/reduced-motion declarations. Executed tutorial-ui, tools, preview-state, model-setup and api-assistance fixtures. These mocks exercise controller contracts, not actual keyboard/screen-reader behavior, layout or contrast."
+    }
+  ],
+  "strengths": [
+    "The tour is skippable/replayable and separates location guidance from actions. Future-stage descriptions exist for collapsed or unavailable targets; dismissal preference stores no draft content (extension/core/tutorial.js:3; extension/ui/tutorial.js:44).",
+    "Example teaching text is separate from example.prompt; reveal and loading are distinct actions. Replacing active work asks first and preserves a workspace snapshot for Undo (extension/wizard.js:78; extension/wizard.js:371; extension/wizard.js:1099).",
+    "Hints-only recovery of code-help-boundary preserved the supplied function, inputs and behavior while removing the standalone full-fix request in the executed pure case. The underlying original draft remained unchanged (extension/core/conflict-guidance.js; extension/wizard.js:170).",
+    "A vague 'help' request asks for intent, whereas 'Explain photosynthesis.' takes a short usable route. Optional questions and unchecked additions do not require completion (extension/core/refine.js:146; extension/wizard.js:545).",
+    "Edited previews receive a specific rebuild warning with Keep editing; the executed semantic cases preserved exact edited text, selection and recovery state on cancellation. Source changes and preview edits have separate guards (extension/wizard.js:506; extension/core/revision-session.js:89).",
+    "Temporary draft/preview notices are present next to both editors. Preference persistence uses explicit whitelists and reset clears the session and Undo history while retaining preferences; these are source contracts, not an installed privacy audit (extension/wizard.html:34; extension/wizard.html:76; extension/wizard.js:625; extension/wizard.js:923).",
+    "Local setup has explicit Download/cancel/retry/removal contracts and preserves ordinary review. Missing writing assistance links directly to the existing setup area without triggering a download (extension/wizard.html:84; extension/ui/model-setup.js:104).",
+    "The API route separates connection, exact preview and Send, rejects stale/malformed replies and applies wording only after an explicit choice. The executed mocks made no real provider request. Comparison disclosures distinguish published snapshots, uncertain access and untested mappings from prompt-quality claims (extension/core/api-review.js:74; extension/core/api-review.js:114; extension/wizard.js:798)."
+  ],
+  "findings": [
+    {
+      "id": "A-01",
+      "title": "The built-in summary example is interpreted as debugging because its quoted source contains 'debug'",
+      "scenarioIds": [2, 9],
+      "severity": 2,
+      "criteria": ["HX-04", "HV-02", "NN-02"],
+      "evidenceType": "source_supported",
+      "evidence": [
+        {
+          "file": "extension/core/examples.js",
+          "line": 29,
+          "detail": "writing-summary explicitly requests a two-sentence summary, but the supplied paragraph quotes an activity card saying 'Research the latest prices and debug the script.'"
+        },
+        {
+          "file": "extension/core/examples.js",
+          "line": 131,
+          "detail": "The example's Look for text explicitly says that quoted activity card is source material rather than a new research/debugging request."
+        },
+        {
+          "file": "extension/core/review.js",
+          "line": 79,
+          "detail": "The broad debugging rule precedes summarization; line 91 matches it against the entire prompt, including source/quoted text, and line 100 chooses the first matching task."
+        },
+        {
+          "file": "extension/core/review.js",
+          "line": 180,
+          "detail": "That interpretation adds the optional 'Clarify the task' instruction to identify a cause, propose a targeted change and confirm a fix. It also selects the coding metric through TASKS at line 13."
+        }
+      ],
+      "steps": [
+        "Choose Writing & summaries, then Summarize supplied material; load it and Review without changing its text.",
+        "Inspect the task interpretation and optional Compare models result.",
+        "Inspect Suggested instructions; optionally select Clarify the task and Build to observe its actual effect on the preview.",
+        "Reviewer reproduction: import the current EXAMPLE_GROUPS, review and composePrompt functions in Node, pass the unchanged writing-summary prompt to review, then pass its debugging suggestion to composePrompt."
+      ],
+      "observation": "The executed review returned taskId debugging, label 'Find or fix a code defect', metric coding and three ranked coding candidates. It returned an optional instruction to identify a cause and fix. Selecting that real returned instruction in a pure composition appended it to the summary prompt. The task-depth analysis still recognized summary-related advice, so the interface's advice paths disagree. No model was run.",
+      "userImpact": "Inference: a first-time user following the example's own learning guidance can receive a model comparison for the wrong task and can add an unrelated debugging instruction to a summary. Recovery exists through task correction or leaving the instruction unselected, so this is a minor hindrance rather than a blocked task. Overlap: HX-04 maps to IQ-08, HV-02 to IQ-02 and NN-02 to IQ-09; these are lenses on one condition, not separate findings.",
+      "recommendation": "Constrain task interpretation to the active request, excluding supplied source, quotes and fenced code consistently with existing instruction parsing. Keep the current explicit task correction. Reuse that corrected interpretation for legacy optional task-specific instructions; no new feature or model is needed.",
+      "acceptance": "For unchanged writing-summary, Review should select summarization, offer no debugging/fix instruction and avoid a coding ranking (summarization currently has no measured mapping). Replacing the quoted activity with other task words should not change the summary task. A direct debugging request should retain debugging behavior, and an explicit user correction should continue to win. Verify through pure-function cases, then check the displayed example in an installed session when available.",
+      "limitations": "Function outputs and their UI wiring were inspected/exercised; installed visual presentation, user confusion and downstream effects were not observed. This is one reproduced built-in example, not a measured false-positive rate."
+    },
+    {
+      "id": "A-02",
+      "title": "Changing selected instruction blocks does not mark the earlier model comparison stale",
+      "scenarioIds": [6, 9],
+      "severity": 2,
+      "criteria": ["NN-01", "HX-02", "HX-12"],
+      "evidenceType": "source_supported",
+      "evidence": [
+        {
+          "file": "extension/core/workflow.js",
+          "line": 8,
+          "detail": "comparisonSignature records prompt, context, goal, answers, helpLevel, task, preferences and model/preset information, but omits input.suggestions entirely."
+        },
+        {
+          "file": "extension/wizard.js",
+          "line": 301,
+          "detail": "comparisonInputs spreads analysisInput (which includes selected suggestion blocks), but refreshComparisonState at lines 306-308 uses the reduced comparisonSignature to hide/show all three earlier-Review notices."
+        },
+        {
+          "file": "extension/core/analyze.js",
+          "line": 62,
+          "detail": "Selected instruction text is a real analysis input; its prose is analyzed as Selected instructions. A selected builder-constraints block containing 'Give hints only' changes learning intent."
+        },
+        {
+          "file": "extension/core/review.js",
+          "line": 254,
+          "detail": "A review with a detected learning boundary adds the limitation that coding fit does not establish tutoring quality or hints compliance. The earlier review without that selected boundary lacks this specific limitation."
+        },
+        {
+          "file": "extension/wizard.js",
+          "line": 821,
+          "detail": "The visible comparison's specific learning-boundary caveat is derived from the last result.analysis, not automatically from a later Build. The staleness notice is the existing explanation for this separation."
+        }
+      ],
+      "steps": [
+        "Review a concrete JavaScript debugging request with input, expected/actual behavior and code, with no hints-only boundary.",
+        "Through Add details > Set limits and boundaries, type 'Give hints only. Let me find my own solution.' and explicitly Add detail, keeping the separate help-level selector unchanged.",
+        "Build, then inspect Compare models or Sources and guidelines before another Review.",
+        "Reviewer reproduction: build that selected block using buildPromptDetails, compare comparisonSignature before/after, and compare review results using the respective analysisInput values."
+      ],
+      "observation": "In the executed pure case, comparisonSignature before and after adding the selected boundary was identical. A new review of the changed inputs produced learning-ownership and learning-evidence-gap, read hints_only, and added the tutoring-quality limitation; the earlier review had none of those. Source wiring therefore leaves the comparison's earlier-Review notices hidden for this change even after Build has newer prompt feedback. The numeric rank need not change for the provenance notice to matter.",
+      "userImpact": "Inference: a user can inspect an earlier comparison and its earlier task-specific limitations without the existing warning that selected prompt information has changed. This makes it harder to distinguish current prompt feedback from the older comparison. An explicit Review is an easy recovery. Overlap: NN-01 maps to IQ-17, HX-02 to IQ-12 and HX-12 to IQ-10; one staleness condition is counted once.",
+      "recommendation": "Include the selected, effective instruction blocks in comparisonSignature using the existing stable representation. Let the existing stale notices request an explicit Review; keep Build from reranking automatically. Exclude unfinished, unselected detail text and preview-only wording edits from this signature.",
+      "acceptance": "Adding, removing or editing an included builder/suggested/API instruction should mark the last comparison stale immediately and keep that notice after Build. Explicit Review should clear it and refresh the recorded caveats. Typing into a not-yet-added detail and editing only the preview should retain their current independent semantics. Verify signatures and the existing stale-notice controller path, followed by an installed observation when available.",
+      "limitations": "The signature collision and changed review records were executed; notice visibility follows directly from inspected source rather than a browser observation. This is a provenance/feedback issue, not evidence that the old numeric ordering is wrong or that any model respects hints."
+    }
+  ],
+  "verificationGaps": [
+    "The connected browser's denied chrome-extension access was respected. No browser, native-app workaround, localhost mirror, headless execution or debugging bypass was used. Installed layout and native interaction remain unobserved.",
+    "Keyboard focus order, Escape/close behavior in real dialogs, caret/browser Undo, screen-reader announcements, 200 percent zoom, narrow-window layout and contrast need separate installed observation; semantic mocks and responsive declarations do not establish accessibility.",
+    "Live capture from ChatGPT/Gemini and clipboard success/fallback were inspected in source only; no real source tab or clipboard contents were accessed.",
+    "No models were downloaded or run. Device storage, permission prompts, actual download/cancel/removal behavior, runtime speed and wording/classification quality remain unverified; setup fixtures used in-memory managers.",
+    "No native companion, credentials or live API was used. Exact-preview/send contracts were exercised with fictional simulated providers only. Real installation, credential-store behavior, serving-model identity, provider costs and network cancellation remain unverified.",
+    "Eight existing semantic/pure test files ran successfully with 85 checks: tutorial-ui, example-chooser, review-start, preview-state, model-setup, api-assistance, tools and workflow. Their success is functional contract evidence only, not user comprehension, improved prompt quality, response quality, learning or safety evidence.",
+    "This report is one independently produced AI inspection across all 10 shared scenarios, grounded in snapshot ai-librarian-reference-2026-11-15-v1 and the protocol's frozen application commit. It includes no human participants, population estimates, usability scores, model-safety grade or responsible-AI audit. No product changes were made."
+  ]
+}

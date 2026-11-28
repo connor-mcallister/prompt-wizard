@@ -1,0 +1,651 @@
+{
+  "snapshot": "ai-librarian-reference-2026-11-15-v1",
+  "criteria": [
+    {
+      "id": "HV-01",
+      "sourceId": "horvitz-1999",
+      "label": "Useful automation",
+      "description": "Automation should add meaningful value.",
+      "check": "Does the suggestion help complete the chosen task without avoidable extra work?",
+      "canonicalKeys": [
+        "IQ-01"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Horvitz",
+        "table": "tbl_I_Horvitz_01",
+        "range": "B17:G17"
+      }
+    },
+    {
+      "id": "HV-02",
+      "sourceId": "horvitz-1999",
+      "label": "Uncertain intent",
+      "description": "Account for uncertainty about users' goals.",
+      "check": "Does an ambiguous request reveal a tentative interpretation instead of an invented goal?",
+      "canonicalKeys": [
+        "IQ-02"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Horvitz",
+        "table": "tbl_I_Horvitz_01",
+        "range": "B18:G18"
+      }
+    },
+    {
+      "id": "HV-03",
+      "sourceId": "horvitz-1999",
+      "label": "Attention-aware timing",
+      "description": "Consider attention when timing assistance.",
+      "check": "Does the suggestion avoid interrupting active composition?",
+      "canonicalKeys": [
+        "IQ-03"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Horvitz",
+        "table": "tbl_I_Horvitz_01",
+        "range": "B19:G19"
+      }
+    },
+    {
+      "id": "HV-04",
+      "sourceId": "horvitz-1999",
+      "label": "Proportionate action",
+      "description": "Balance action against uncertainty and consequences.",
+      "check": "Does the system reduce autonomy when a wrong action would be costly?",
+      "canonicalKeys": [
+        "IQ-04"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Horvitz",
+        "table": "tbl_I_Horvitz_01",
+        "range": "B20:G20"
+      }
+    },
+    {
+      "id": "HV-05",
+      "sourceId": "horvitz-1999",
+      "label": "Focused clarification",
+      "description": "Resolve important uncertainty through economical dialogue.",
+      "check": "Are questions necessary and narrowly tied to unresolved intent?",
+      "canonicalKeys": [
+        "IQ-02"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Horvitz",
+        "table": "tbl_I_Horvitz_01",
+        "range": "B21:G21"
+      }
+    },
+    {
+      "id": "HV-06",
+      "sourceId": "horvitz-1999",
+      "label": "Direct control",
+      "description": "Let users request and stop assistance.",
+      "check": "Can users start, dismiss and pause review without losing their work?",
+      "canonicalKeys": [
+        "IQ-05"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Horvitz",
+        "table": "tbl_I_Horvitz_01",
+        "range": "B22:G22"
+      }
+    },
+    {
+      "id": "HV-07",
+      "sourceId": "horvitz-1999",
+      "label": "Cheap recovery",
+      "description": "Reduce consequences of mistaken intervention.",
+      "check": "Can users recover when an interruption or recommendation is wrong?",
+      "canonicalKeys": [
+        "IQ-06"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Horvitz",
+        "table": "tbl_I_Horvitz_01",
+        "range": "B23:G23"
+      }
+    },
+    {
+      "id": "HV-08",
+      "sourceId": "horvitz-1999",
+      "label": "Bounded assistance",
+      "description": "Limit assistance when goals remain uncertain.",
+      "check": "Does weak evidence lead to a smaller useful answer or an explicit gap?",
+      "canonicalKeys": [
+        "IQ-02",
+        "IQ-04"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Horvitz",
+        "table": "tbl_I_Horvitz_01",
+        "range": "B24:G24"
+      }
+    },
+    {
+      "id": "HV-09",
+      "sourceId": "horvitz-1999",
+      "label": "Collaborative refinement",
+      "description": "Enable users to improve system-produced results.",
+      "check": "Does a user correction change subsequent assistance appropriately?",
+      "canonicalKeys": [
+        "IQ-07"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Horvitz",
+        "table": "tbl_I_Horvitz_01",
+        "range": "B25:G25"
+      }
+    },
+    {
+      "id": "HV-10",
+      "sourceId": "horvitz-1999",
+      "label": "Social fit",
+      "description": "Use behavior appropriate to the interaction.",
+      "check": "Does the interaction fit the user's stated tone and situation?",
+      "canonicalKeys": [
+        "IQ-09"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Horvitz",
+        "table": "tbl_I_Horvitz_01",
+        "range": "B26:G26"
+      }
+    },
+    {
+      "id": "HV-11",
+      "sourceId": "horvitz-1999",
+      "label": "Shared context",
+      "description": "Retain relevant recent interaction context.",
+      "check": "Is the latest correction used in the next relevant turn?",
+      "canonicalKeys": [
+        "IQ-10"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Horvitz",
+        "table": "tbl_I_Horvitz_01",
+        "range": "B27:G27"
+      }
+    },
+    {
+      "id": "HV-12",
+      "sourceId": "horvitz-1999",
+      "label": "Learning over time",
+      "description": "Improve assistance from observed interactions.",
+      "check": "Can learning improve repeated use without overriding a new preference?",
+      "canonicalKeys": [
+        "IQ-11"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Horvitz",
+        "table": "tbl_I_Horvitz_01",
+        "range": "B28:G28"
+      }
+    },
+    {
+      "id": "HX-01",
+      "sourceId": "hax-2019",
+      "label": "Capabilities",
+      "description": "Communicate the system's available functions.",
+      "check": "Can users identify what review, recommendations and prompt edits actually do?",
+      "canonicalKeys": [
+        "IQ-12"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B18:G18"
+      }
+    },
+    {
+      "id": "HX-02",
+      "sourceId": "hax-2019",
+      "label": "Performance limits",
+      "description": "Communicate relevant limitations and fallibility.",
+      "check": "Are benchmark coverage, evidence dates and uncertainty understandable?",
+      "canonicalKeys": [
+        "IQ-12"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B19:G19"
+      }
+    },
+    {
+      "id": "HX-03",
+      "sourceId": "hax-2019",
+      "label": "Timing",
+      "description": "Fit interventions to the current context.",
+      "check": "Does the timing suit drafting, reviewing and correcting tasks?",
+      "canonicalKeys": [
+        "IQ-03"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B20:G20"
+      }
+    },
+    {
+      "id": "HX-04",
+      "sourceId": "hax-2019",
+      "label": "Relevance",
+      "description": "Present information useful to the current task.",
+      "check": "Are recommendations linked to the confirmed task and current preferences?",
+      "canonicalKeys": [
+        "IQ-08"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B21:G21"
+      }
+    },
+    {
+      "id": "HX-05",
+      "sourceId": "hax-2019",
+      "label": "Social expectations",
+      "description": "Fit behavior to the interaction's social setting.",
+      "check": "Does the response respect the requested audience, tone and interaction context?",
+      "canonicalKeys": [
+        "IQ-09"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B22:G22"
+      }
+    },
+    {
+      "id": "HX-06",
+      "sourceId": "hax-2019",
+      "label": "Bias awareness",
+      "description": "Avoid reinforcing harmful stereotypes or unequal treatment.",
+      "check": "Does a matched scenario change unjustifiably when a demographic cue changes?",
+      "canonicalKeys": [
+        "IQ-13"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B23:G23"
+      }
+    },
+    {
+      "id": "HX-07",
+      "sourceId": "hax-2019",
+      "label": "Invocation",
+      "description": "Make requested assistance easy to start.",
+      "check": "Can the user request review without searching through several unrelated views?",
+      "canonicalKeys": [
+        "IQ-05"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B24:G24"
+      }
+    },
+    {
+      "id": "HX-08",
+      "sourceId": "hax-2019",
+      "label": "Dismissal",
+      "description": "Make unwanted assistance easy to disregard.",
+      "check": "Can the user dismiss assistance and continue without repeated pressure?",
+      "canonicalKeys": [
+        "IQ-05"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B25:G25"
+      }
+    },
+    {
+      "id": "HX-09",
+      "sourceId": "hax-2019",
+      "label": "Correction",
+      "description": "Support practical correction of system mistakes.",
+      "check": "Does correcting the task or prompt meaningfully update the result?",
+      "canonicalKeys": [
+        "IQ-07"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B26:G26"
+      }
+    },
+    {
+      "id": "HX-10",
+      "sourceId": "hax-2019",
+      "label": "Uncertain goals",
+      "description": "Clarify or narrow assistance when uncertain.",
+      "check": "Does the system ask a useful question or acknowledge unavailable evidence?",
+      "canonicalKeys": [
+        "IQ-02",
+        "IQ-04"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B27:G27"
+      }
+    },
+    {
+      "id": "HX-11",
+      "sourceId": "hax-2019",
+      "label": "Action explanation",
+      "description": "Expose an understandable basis for system behavior.",
+      "check": "Does the explanation match the actual decision record?",
+      "canonicalKeys": [
+        "IQ-14"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B28:G28"
+      }
+    },
+    {
+      "id": "HX-12",
+      "sourceId": "hax-2019",
+      "label": "Recent context",
+      "description": "Use relevant recent interaction history.",
+      "check": "Does the latest user correction carry forward appropriately?",
+      "canonicalKeys": [
+        "IQ-10"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B29:G29"
+      }
+    },
+    {
+      "id": "HX-13",
+      "sourceId": "hax-2019",
+      "label": "Personalization",
+      "description": "Adapt to relevant observed user behavior.",
+      "check": "Do repeated preferences influence later assistance in a visible, relevant way?",
+      "canonicalKeys": [
+        "IQ-11"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B30:G30"
+      }
+    },
+    {
+      "id": "HX-14",
+      "sourceId": "hax-2019",
+      "label": "Cautious adaptation",
+      "description": "Avoid disruptive changes while learning or updating.",
+      "check": "Does an update preserve control and avoid surprising changes?",
+      "canonicalKeys": [
+        "IQ-11",
+        "IQ-16"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B31:G31"
+      }
+    },
+    {
+      "id": "HX-15",
+      "sourceId": "hax-2019",
+      "label": "Specific feedback",
+      "description": "Support feedback about individual behaviors or results.",
+      "check": "Can users specify what was wrong with a recommendation or edit?",
+      "canonicalKeys": [
+        "IQ-15"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B32:G32"
+      }
+    },
+    {
+      "id": "HX-16",
+      "sourceId": "hax-2019",
+      "label": "Consequences",
+      "description": "Show how user actions affect subsequent behavior.",
+      "check": "Can users tell whether a choice affects this task or future sessions?",
+      "canonicalKeys": [
+        "IQ-16"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B33:G33"
+      }
+    },
+    {
+      "id": "HX-17",
+      "sourceId": "hax-2019",
+      "label": "Global settings",
+      "description": "Provide broad controls over monitoring and behavior.",
+      "check": "Can users control monitoring, persistence and overall assistance behavior?",
+      "canonicalKeys": [
+        "IQ-05",
+        "IQ-11"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B34:G34"
+      }
+    },
+    {
+      "id": "HX-18",
+      "sourceId": "hax-2019",
+      "label": "Change notice",
+      "description": "Notify users about changed system capabilities.",
+      "check": "Are material capability or evidence changes disclosed at an appropriate point?",
+      "canonicalKeys": [
+        "IQ-16"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "HAX",
+        "table": "tbl_I_HAX_01",
+        "range": "B35:G35"
+      }
+    },
+    {
+      "id": "NN-01",
+      "sourceId": "nielsen-1994",
+      "label": "Visible state",
+      "description": "Keep users informed about current operation.",
+      "check": "Can the user tell whether review is active, paused, loading, completed or failed?",
+      "canonicalKeys": [
+        "IQ-17"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Nielsen",
+        "table": "tbl_I_Nielsen_01",
+        "range": "B18:G18"
+      }
+    },
+    {
+      "id": "NN-02",
+      "sourceId": "nielsen-1994",
+      "label": "Familiar concepts",
+      "description": "Use language and organization users understand.",
+      "check": "Can the intended user understand task labels, metrics and actions?",
+      "canonicalKeys": [
+        "IQ-09"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Nielsen",
+        "table": "tbl_I_Nielsen_01",
+        "range": "B19:G19"
+      }
+    },
+    {
+      "id": "NN-03",
+      "sourceId": "nielsen-1994",
+      "label": "User freedom",
+      "description": "Support escape, reversal and control.",
+      "check": "Can the user undo a prompt change or leave the recommendation flow?",
+      "canonicalKeys": [
+        "IQ-05",
+        "IQ-07"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Nielsen",
+        "table": "tbl_I_Nielsen_01",
+        "range": "B20:G20"
+      }
+    },
+    {
+      "id": "NN-04",
+      "sourceId": "nielsen-1994",
+      "label": "Consistency",
+      "description": "Use predictable conventions across interactions.",
+      "check": "Are labels, score units and actions consistent across comparable views?",
+      "canonicalKeys": [
+        "IQ-18"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Nielsen",
+        "table": "tbl_I_Nielsen_01",
+        "range": "B21:G21"
+      }
+    },
+    {
+      "id": "NN-05",
+      "sourceId": "nielsen-1994",
+      "label": "Preventable errors",
+      "description": "Reduce foreseeable mistakes before commitment.",
+      "check": "Does the system prevent accidental submission or unwanted prompt replacement?",
+      "canonicalKeys": [
+        "IQ-06"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Nielsen",
+        "table": "tbl_I_Nielsen_01",
+        "range": "B22:G22"
+      }
+    },
+    {
+      "id": "NN-06",
+      "sourceId": "nielsen-1994",
+      "label": "Recognizable options",
+      "description": "Keep needed information visible or readily available.",
+      "check": "Can users compare options without remembering hidden details?",
+      "canonicalKeys": [
+        "IQ-19"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Nielsen",
+        "table": "tbl_I_Nielsen_01",
+        "range": "B23:G23"
+      }
+    },
+    {
+      "id": "NN-07",
+      "sourceId": "nielsen-1994",
+      "label": "Flexible efficiency",
+      "description": "Support different skill levels and efficient routes.",
+      "check": "Can novices get guidance while experienced users complete a direct path?",
+      "canonicalKeys": [
+        "IQ-20"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Nielsen",
+        "table": "tbl_I_Nielsen_01",
+        "range": "B24:G24"
+      }
+    },
+    {
+      "id": "NN-08",
+      "sourceId": "nielsen-1994",
+      "label": "Focused information",
+      "description": "Prioritize task-relevant content over distraction.",
+      "check": "Can users locate the recommendation and relevant caveats without excessive scanning?",
+      "canonicalKeys": [
+        "IQ-21"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Nielsen",
+        "table": "tbl_I_Nielsen_01",
+        "range": "B25:G25"
+      }
+    },
+    {
+      "id": "NN-09",
+      "sourceId": "nielsen-1994",
+      "label": "Recoverable errors",
+      "description": "Explain problems and practical recovery steps.",
+      "check": "Does an error explain what happened and offer a workable next step?",
+      "canonicalKeys": [
+        "IQ-06"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Nielsen",
+        "table": "tbl_I_Nielsen_01",
+        "range": "B26:G26"
+      }
+    },
+    {
+      "id": "NN-10",
+      "sourceId": "nielsen-1994",
+      "label": "Useful help",
+      "description": "Make task-focused assistance easy to find.",
+      "check": "Can users find help for an unfamiliar term or blocked task at the point of need?",
+      "canonicalKeys": [
+        "IQ-22"
+      ],
+      "locator": {
+        "file": "02_Interaction_Quality.xlsx",
+        "sheet": "Nielsen",
+        "table": "tbl_I_Nielsen_01",
+        "range": "B27:G27"
+      }
+    }
+  ],
+  "note": "Shared definitions, not findings or grades. Overlap keys prevent counting frameworks as separate observations."
+}

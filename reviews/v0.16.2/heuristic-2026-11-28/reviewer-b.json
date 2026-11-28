@@ -1,0 +1,158 @@
+{
+  "reviewerId": "B",
+  "build": "0.16.2",
+  "commit": "94d97fa205099b1acc9d9aa43a75458656046c53",
+  "method": "independent AI source/semantic inspection",
+  "scenarios": [
+    {
+      "id": 1,
+      "method": "source inspection and existing semantic fixtures",
+      "notes": "Inspected wizard.html, core/tutorial.js, ui/tutorial.js, ui/experience.js and core/guidance.js. Executed tutorial.test.mjs, tutorial-ui.test.mjs and guided-navigation.test.mjs. First-use invitation, remembered dismissal, Escape/Skip, replay, collapsed/hidden-stage fallback descriptions, guidance-only presentation and next-step states have source/fixture support. Native layout, focus and screen-reader behavior were not observed."
+    },
+    {
+      "id": 2,
+      "method": "source inspection and existing semantic fixtures",
+      "notes": "Inspected EXAMPLE_GROUPS and the actual chooser handlers. Executed example-chooser.test.mjs: categories, learning purpose/action/observation, Show/Hide preview, cancellation and explicit loading are covered with semantic elements. Only example.prompt is passed to source replacement; practice guidance is separate and loading does not review. Replacement confirmation, cleared context and Undo were inspected in wizard.js and workflow.js."
+    },
+    {
+      "id": 3,
+      "method": "source inspection, pure-function execution and existing semantic fixtures",
+      "notes": "Executed the current code-help-boundary draft through analyzePrompt, composePrompt, proposeConflictEdit and RevisionSession. Initial help conflict was found; Hints only produced a supported edit, removed the corrected-code request, retained the complete supplied function, left the source unchanged and allowed use. Copy/Use/Undo handlers were inspected; preview-conflict-recovery.test.mjs, guided-navigation.test.mjs and workflow.test.mjs were executed. Clipboard and installed point navigation remain unobserved."
+    },
+    {
+      "id": 4,
+      "method": "source inspection, pure-function execution and a fictional API controller fixture",
+      "notes": "Executed review/analyze/compose for help: one required task question and a nonusable unclarified build, without invented intent. A local task-role answer Explain photosynthesis. changed readiness to ready_with_limits and produced a usable build containing the supplied answer. Skip/recheck wiring was inspected. A kept answer to the same task question through the API semantic fixture remained blocking; see B-01."
+    },
+    {
+      "id": 5,
+      "method": "source inspection and pure-function execution",
+      "notes": "Executed review/analyze/compose for Explain photosynthesis. and the current research-bounded example. The short request had no findings/questions and a usable build preserving its wording. The bounded example had an optional format question and was usable without an answer. Optional instruction selections begin unchecked in renderSuggestions; no requirement to complete every advisory point was found. These are rule outcomes, not evidence of improved prompt quality."
+    },
+    {
+      "id": 6,
+      "method": "source inspection, pure-function execution and existing semantic fixtures",
+      "notes": "Inspected manual preview editing, composition signatures, Build confirmation, Keep editing, explicit rebuild, use/consume, Undo, replacement, reset, pagehide and storage boundaries. Executed preview-rebuild.test.mjs, preview-conflict-recovery.test.mjs and workflow.test.mjs. They support preservation/cancellation and recovery contracts without a browser. An API-applied preview continues to use the unconditional local-rules explanation; see B-02."
+    },
+    {
+      "id": 7,
+      "method": "source inspection and mocked setup fixtures",
+      "notes": "Inspected the missing-writer message and setup button in wizard.js/wizard.html, ui/model-setup.js and runtime.js. Executed model-setup.test.mjs, including helper-specific opening, explicit Download, progress, cancellation races, retry, removal, unavailable storage and focus-return contracts. No model was downloaded, initialized or run. Setup opening does not itself call install; basic review remains available."
+    },
+    {
+      "id": 8,
+      "method": "source inspection and mocked API fixtures",
+      "notes": "Inspected disconnected/configured markup, default and advanced task destinations, exact request snapshot, preview/Send boundary, stop, apply, usage and key/privacy explanations. Executed api-assistance.test.mjs and an in-memory adaptation of its existing fixture for the missing-task answer. All provider/permission/storage interactions were fictional mocks. No key entry, native setup or live request occurred. Findings B-01 and B-02 concern integration after keeping/applying results."
+    },
+    {
+      "id": 9,
+      "method": "source inspection and existing pure/semantic fixtures",
+      "notes": "Inspected Optional tools, guidance disclosures, task correction, model ranking/current-model explanations, exact version/source limitations and separate analysis/comparison signatures. Executed explain.test.mjs and workflow.test.mjs. Build can replace the latest prompt analysis while model evidence remains from the earlier explicit Review, with stale notices. Kept model/original wording remain valid choices. B-02 concerns the preview explanation after API wording."
+    },
+    {
+      "id": 10,
+      "method": "source inspection and existing semantic fixtures",
+      "notes": "Inspected named buttons/labels/dialogs, status regions, focus/close callbacks, disabled/hidden stage states, responsive and reduced-motion declarations, empty/stale preview recovery, startup data failure and malformed API handling. The executed tutorial, navigation, setup, API, preview and workflow fixtures cover semantic state/late-close/error contracts. No installed accessibility, responsive layout, zoom, screen reader or real clipboard result is claimed. No additional source-supported actionable defect was established here."
+    }
+  ],
+  "strengths": [
+    "Review, example loading, Build, Use and Copy have distinct explicit actions. Source replacement asks before clearing work, and the actual example handler loads only the fictional prompt text.",
+    "The tour has Skip/Escape, remembered dismissal and replay; hidden or collapsed future stages receive explanatory fallback text without being opened or executed.",
+    "The focused conflict example preserves supplied code and a chosen hints-only boundary. Preview edits receive current-text validation, and an edited preview has a specific Keep editing/rebuild choice with Undo support.",
+    "The local help case asks for the task rather than inventing one; a clear short request needs no optional answers. Advisory findings do not automatically prevent a usable build.",
+    "Temporary draft/preview notices, reset wording and the preference whitelist distinguish session work from saved settings. Optional model setup and API sending are separate deliberate flows.",
+    "API preview/Send, stale-response rejection, explicit result application and advanced destinations have semantic fixture support. Published model comparisons retain source/version/availability limits, and newer prompt checks are distinguished from earlier model evidence.",
+    "The selected existing suite completed 94 of 94 tests successfully. This is functional/semantic evidence only; it does not establish user comprehension, accessible installed interaction, model quality or better prompts."
+  ],
+  "findings": [
+    {
+      "id": "B-01",
+      "title": "A kept API task answer cannot satisfy the existing missing-task question",
+      "scenarioIds": [4, 8],
+      "severity": 2,
+      "criteria": ["HX-09", "HX-12", "HV-11", "NN-09"],
+      "evidenceType": "source_supported",
+      "evidence": [
+        {
+          "file": "extension/ui/api-assistance.js",
+          "line": 194,
+          "detail": "keepDetails gives a question answer a generated api-N-N id and retains question/answer text, with no link to the matching local task question or task answer role. The semantic fixture returned the exact local task question and kept Explain photosynthesis. as api-1-0."
+        },
+        {
+          "file": "extension/wizard.js",
+          "line": 1185,
+          "detail": "The onKeepDetails callback stages that generated id, question and answer without an answerRole. RevisionSession.setAnswer therefore keeps an ordinary clarification."
+        },
+        {
+          "file": "extension/core/refine.js",
+          "line": 84,
+          "detail": "taskSegments recognizes goal/task ids and roles, then filters ordinary clarification answers out of task interpretation at lines 87-90. This is appropriate for unrelated context, but excludes this explicitly supplied task answer."
+        },
+        {
+          "file": "extension/wizard.js",
+          "line": 545,
+          "detail": "Build returns early while readiness is clarify and asks for the missing task again. Direct execution of analyzePrompt/composePrompt with the kept fixture answer retained this block; the same answer with local task id/role made the build usable."
+        }
+      ],
+      "steps": [
+        "Use the fictional semantic API fixture with draft help, no goal/context/answers, and run the ordinary review.",
+        "Mock Understand my request returning the question What should the recipient do, and with what subject or material? No real connection or request is used.",
+        "Enter Explain photosynthesis. in that question and choose Keep these details.",
+        "Build with those kept answers, following the main callback's staging contract."
+      ],
+      "observation": "The executed controller kept the answer under api-1-0 without a task role. Analysis still returned readiness clarify with the identical required task question; composition still required clarification. A control using questionId task and answerRole task returned ready_with_limits and a usable build. The build UI therefore asks for the task again after saying the answer was kept.",
+      "userImpact": "A first-time user who has just supplied the requested task must discover that the answer needs to be repeated in another field. Keeping a relevant correction appears ineffective, with no explanation of why that saved answer is insufficient. Easy recovery exists by using the local task field or editing the draft, so this is severity 2. Canonical overlaps: IQ-07 correction, IQ-10 recent context, IQ-06 recovery. Course context: EXPL-08 and EVAL-07.",
+      "recommendation": "Preserve the existing local question id and task answer role when API feedback is presenting that same missing-task clarification, then stage the user's explicit answer in its existing local editor. Keep unrelated API answers as ordinary clarifications; do not infer a task from general background. This is a narrow integration correction, not an expansion of task detection.",
+      "acceptance": "With help and a mocked API reply containing the existing task clarification, keep Explain photosynthesis. and Build. The task question should be resolved using the supplied answer, the preview should retain it, and unrelated details should remain intact. A control answering an unrelated API question about audience or format must not unblock an unspecified task. No automatic additional request should occur.",
+      "limitations": "The controller and pure build/check functions were executed using an in-memory adaptation of the existing API fixture; the full installed wizard was not run. This finding is conditional on API feedback asking for the missing task. It does not predict how often a live model would ask that question or establish API response quality."
+    },
+    {
+      "id": "B-02",
+      "title": "The preview explanation denies AI-service use after API wording is applied",
+      "scenarioIds": [6, 8, 9],
+      "severity": 2,
+      "criteria": ["HX-11", "HX-16", "NN-01"],
+      "evidenceType": "source_supported",
+      "evidence": [
+        {
+          "file": "extension/ui/api-assistance.js",
+          "line": 185,
+          "detail": "Put this in the preview invokes onRewrite(card.text) for the explicitly applied API result. The existing API semantic fixture exercised this callback route."
+        },
+        {
+          "file": "extension/wizard.js",
+          "line": 1193,
+          "detail": "onRewrite sets revised-prompt to the service's wording and dispatches its ordinary input event; it does not change the local build explanation or distinguish the source of the change."
+        },
+        {
+          "file": "extension/wizard.js",
+          "line": 1033,
+          "detail": "The input handler edits the candidate and immediately rerenders explainRevision for the current preview."
+        },
+        {
+          "file": "extension/core/explain.js",
+          "line": 387,
+          "detail": "How this proposed prompt was built always says the wizard used local rules and did not call an AI service. Line 390 labels any changed preview as containing your edits. Executing explainRevision after the editCandidate route retained both statements."
+        }
+      ],
+      "steps": [
+        "Build a usable local preview, then request optional API wording through the mocked preview/Send contract.",
+        "Choose Put this in the preview for an accepted fictional API wording result.",
+        "Open What changed, and why? beside the current preview and read How this proposed prompt was built."
+      ],
+      "observation": "The apply callback places API wording in the current preview through the same input handler as a manual edit. Its explanation remains unqualified: it says local rules were used and no AI service was called, and attributes the difference to your edits. No API-origin qualification is supplied by this renderer. The exact explanation was reproduced with RevisionSession.generate/editCandidate and explainRevision; the full installed dialog was not observed.",
+      "userImpact": "The explanation of the current text can contradict the action the user just approved, making it harder to understand the origin of wording and the data boundary. The earlier explicit Send and apply controls still protect choice; this is an explanation/provenance hindrance, not evidence of unauthorized sending. Canonical overlaps: IQ-14 action explanation, IQ-16 consequences, IQ-17 visible state. Course context: EXPL-01, EXPL-03 and PRIV-02.",
+      "recommendation": "Make this existing explanation explicitly describe the initial local Build, with a short qualification that later edits or AI wording may replace it. Rename the unconditional your edits fact to changed after the initial build unless an origin is actually recorded. This copy correction avoids adding a new tracking feature while removing the misleading denial about the current preview.",
+      "acceptance": "After a mocked API rewrite is explicitly placed in the preview, the current explanation must not unconditionally describe it as having used no AI service or as solely the user's edits. It should distinguish the initial local Build from later changes. Verify ordinary local builds and manual edits still receive accurate wording, with no change to preview validation, Send, apply or Undo behavior.",
+      "limitations": "This is supported by the main callback/render wiring and executed lower-level explanation functions, plus the existing mocked API apply fixture. No real API call, installed visual state or participant misunderstanding was observed. The initial local Build statement is historically true; the defect is its unqualified presentation as the explanation of the current API-replaced preview."
+    }
+  ],
+  "verificationGaps": [
+    "No browser was used. The denied chrome-extension protocol was not retried through another surface or mirrored. Installed layout, dialog focus, real keyboard/caret behavior, screen-reader announcements, 200% zoom and narrow-window behavior remain unobserved.",
+    "Real clipboard permissions, deliberate ChatGPT/Gemini capture, browser download/storage/permission behavior, runtime speed and local model inference were not exercised. Model setup used only existing mocks and source inspection; no downloads or installations occurred.",
+    "Native companion installation, credential entry/storage/removal, provider billing, exact live backend identity and real API success were not tested. All API execution used fictional local mocks and made no network request.",
+    "The executed selected suite was node --test --test-reporter=spec with tutorial, tutorial-ui, example-chooser, guided-navigation, preview-rebuild, preview-conflict-recovery, model-setup, api-assistance, explain and workflow tests: 94 passed, 0 failed. In-memory reviewer cases additionally exercised scenarios 3-5 and B-01/B-02. No test or source file was changed.",
+    "This is one independent AI inspection, not a human usability study or independent model-training sample. Findings are reviewer judgments, with no frequency estimate, measured comprehension, accessibility certification, downstream model-quality result or prompt-improvement claim.",
+    "The application identity and frozen commit were supplied by the protocol/coordinator. No Git operations were performed, and no other reviewer or historical heuristic report was read. Only this reviewer's two report files were written."
+  ]
+}

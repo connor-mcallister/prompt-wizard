@@ -1,5 +1,7 @@
 # Heuristic inspection and proposed group walkthroughs
 
+**Latest review:** [the v0.16.2 three-reviewer evaluation](HEURISTIC_REVIEW_V0.16.2.md) records six independently raised findings consolidated into five recommendations: none at 3/3, one at 2/3 and four at 1/3. It is an AI source/semantic inspection, with no product fixes applied. The v0.4 baseline and proposed human walkthroughs below remain historical records.
+
 The [v0.4 heuristic inspection](HEURISTIC_REVIEW_V0.4.md) is complete. It found 14 issues: three severity 3, ten severity 2 and one severity 1. Version 0.5 implements changes for all 14; see [the revision and retest notes](REVISION_0.5.0.md). The baseline archive `dist/ai-librarian-0.4.0.zip` remains unchanged, with 15 extension files and its historical 103 Node checks.
 
 The method was AI-assisted expert inspection of code, rendered-content models and supplied reference records, including three independent agent perspectives. These are not three human reviewers or research participants. Pure-function execution and static interface checks support the findings; no installed-browser walkthrough or participant study was completed. The connected Chrome policy blocks extension-page inspection, and no alternate browser was used. Browser layout, keyboard, screen-reader and live capture behavior remain to be observed.
