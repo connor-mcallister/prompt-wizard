@@ -5,6 +5,7 @@
  */
 import { analyzePrompt, inspectHelpIntent } from './analyze.js';
 import { suggestExtraRefinements } from './addons.js';
+import { taskRequestText, PROMPT_DELIVERABLE } from './task-intent.js';
 
 export const ENGINE_VERSION = 'local-rules-2.0';
 
@@ -63,10 +64,9 @@ export function sanitizePreferences(value = {}) {
 
 export function interpretTask(prompt) {
   const text = String(prompt || '');
-  // The local composer adds this exact leading section heading. Remove only
-  // that wrapper for the anchored deliverable rule; preserve the full source
-  // for other task cues and the review's recorded input.
-  const requestText = text.replace(/^Task:\r?\n/, '');
+  // Interpret the user's task prose, not supplied code, quotations, source
+  // material or later context/help sections. Recorded source stays untouched.
+  const requestText = taskRequestText(text);
   const helpIntent = inspectHelpIntent({ prompt: text });
   const boundedInvestigation = (['diagnosis_only', 'hints_only'].includes(helpIntent.helpMode) || /^Help boundary:\r?$/m.test(text))
     && /^\s*(?:Help me (?:locate the likely problem in|investigate)|Find the bug in)\s+(?:this|the|following|my)\s+(?:function|code|script|program|method|component)\b/i.test(requestText);
@@ -74,7 +74,7 @@ export function interpretTask(prompt) {
     // Match the requested deliverable near the start of the request. Coding or
     // debugging mentioned as the future prompt's topic is not the current task.
     // Exclude direct code artifacts such as a prompt parser or command-prompt app.
-    ['prompt_drafting', /^\s*(?:(?:okay|ok|well|so)[,!:.]?\s+)*(?:please\s+)?(?:(?:can|could|would|will)\s+you\s+)?(?:please\s+)?(?:help\s+me\s+)?(?:write|draft|generate|compose|create|rewrite|revise|refine|improve|edit|give\s+me|provide(?:\s+me(?:\s+with)?)?)\s+(?:(?!(?:function|program|script|command|shell|terminal|using|with|from|based|following|according|that|which|for|to|called|named)\b)[a-z][a-z-]*\s+){0,6}prompts?\b(?!\s+(?:parser|validator|builder|editor|input|field|dialog|box|window|handler|function|component|app|extension|plugin|library|manager|tool|wizard)\b)/i],
+    ['prompt_drafting', PROMPT_DELIVERABLE],
     ['explain_code', /\b(explain|understand|walk\s+me\s+through)\b[\s\S]*\b(function|code|algorithm|class|method|script)\b|\b(function|code)\b[\s\S]*\b(structured|works)\b|\bwhat\s+does\b[\s\S]*\b(function|code|script)\b[\s\S]*\bdo\b/i],
     ['debugging', /\b(debug|debugging|bug|exception|stack\s*trace|failing\s+test)\b|\b(fix|error)\b[\s\S]*\b(code|function|program|script|test|api|syntax|runtime)\b/i],
     ['data_analysis', /\b(analy[sz]e|analysis|visuali[sz]e|chart|regression|trend|clean)\b[\s\S]*\b(data|dataset|spreadsheet|csv|survey|table|statistics)\b|\b(dataset|spreadsheet|csv)\b/i],
@@ -88,7 +88,7 @@ export function interpretTask(prompt) {
     ['agentic', /\b(agent|multi.?step|end.to.end)\b[\s\S]*\b(task|workflow|plan|execute|carry\s+out)\b/i],
   ];
   let matches = rules.flatMap(([id, pattern]) => {
-    const match = (id === 'prompt_drafting' ? requestText : text).match(pattern);
+    const match = requestText.match(pattern);
     return match ? [{ id, cue: match[0].slice(0, 180) }] : [];
   });
   if (boundedInvestigation) {

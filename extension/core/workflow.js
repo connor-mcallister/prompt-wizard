@@ -9,6 +9,10 @@ export function comparisonSignature(input = {}) {
   return JSON.stringify(stable({
     prompt: String(input.prompt ?? ''), context: String(input.context ?? ''), goal: String(input.goal ?? ''),
     answers: copy(input.answers ?? []), helpLevel: input.helpLevel ?? 'unspecified',
+    // Match the selected, nonblank instruction input used by prompt analysis.
+    // Unchecked editors and preview-only edits are not comparison inputs.
+    suggestions: (input.suggestions ?? []).filter(item => item && item.selected !== false && typeof item.text === 'string' && item.text.trim())
+      .map(item => item.text.trim()),
     task: copy(input.task ?? null), preferences: sanitizePreferences(input.preferences),
     product: input.product ?? 'unknown', currentModel: input.currentModel ?? '',
     preset: copy(input.preset ?? null),

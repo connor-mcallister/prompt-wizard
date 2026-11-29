@@ -323,3 +323,41 @@ test('kept API feedback flows through the actual wizard composer exactly once an
   assert.equal(scope.compositionInput().suggestions.some(item => item.id === 'api-suggestion-1'), false);
   assert.equal(fixture.field('prompt').value, prompt);
 });
+
+test('the actual API callback reuses the required task editor, builds once and Undo restores missing intent', async () => {
+  const fixture = controller('help'), scope = fixture.context;
+  scope.history = []; scope.original = null; scope.guidanceLevel = 'beginner';
+  scope.promptBuilderState = sanitizePromptBuilder({ selected: ['context'], values: { context: 'Biology class.' } });
+  scope.createNativeCompanion = () => ({});
+  scope.createApiAssistance = value => ({ ...value, clear() {} });
+  vm.runInContext(['captureWorkspace', 'restoreWorkspace', 'rememberWizardChange', 'rememberOriginal'].map(functionSource).join('\n'), scope);
+  const wiring = source.match(/^apiAssistance = createApiAssistance\(\{[^]*?^\}\);/m);
+  assert.ok(wiring); vm.runInContext(wiring[0], scope);
+  await scope.runReview(); fixture.assertNoControllerError();
+  const task = scope.activeQuestions.find(question => question.id === 'task');
+  assert.ok(task?.requiredForReadiness);
+  scope.apiAssistance.onKeepDetails({
+    answers: [{ questionId: task.id, question: task.prompt, answer: 'Explain photosynthesis.', answerRole: task.answerRole }],
+    suggestions: [],
+  });
+  assert.equal(scope.revisionSession.getAnswers()[0].answerRole, 'task', 'The main callback forwards the local answer role');
+  assert.equal(scope.refinementCards.filter(card => card.question?.id === 'task').length, 1, 'The existing task editor owns the answer');
+  assert.equal(scope.refinementCards.find(card => card.question?.id === 'task').answer.answer, 'Explain photosynthesis.');
+  const candidate = scope.generateRevision(); fixture.assertNoControllerError();
+  assert.ok(candidate); assert.equal(scope.revisionSession.canUse(scope.compositionInput()), true);
+  assert.equal(scope.analysisRecord.analysis.findings.some(finding => finding.id === 'task-clarity'), false);
+  assert.equal(candidate.text.split('Explain photosynthesis.').length - 1, 1);
+  assert.equal(candidate.text.split('Biology class.').length - 1, 1);
+  assert.equal(scope.refinementCards.filter(card => card.question?.id === 'task').length, 1);
+  assert.equal(scope.refinementCards.find(card => card.question?.id === 'task').kind, 'answer');
+  assert.equal(fixture.field('prompt').value, 'help');
+  scope.restoreWorkspace(scope.history.pop());
+  assert.equal(scope.revisionSession.candidate, null);
+  assert.equal(scope.revisionSession.getAnswers()[0].answerRole, 'task');
+  scope.restoreWorkspace(scope.history.pop());
+  assert.equal(scope.revisionSession.getAnswers().length, 0);
+  assert.equal(scope.analysisRecord.analysis.readiness.status, 'clarify');
+  assert.equal(scope.generateRevision(), undefined, 'Undo restores the genuine missing-task requirement');
+  fixture.assertNoControllerError();
+  assert.equal(fixture.field('prompt').value, 'help');
+});

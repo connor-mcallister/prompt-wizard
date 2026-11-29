@@ -1,4 +1,10 @@
-# Build status · AI Librarian 0.16.2
+# Build status · AI Librarian 0.16.3
+
+## Revision 0.16.3
+
+Implements all five recommendations from the [independent three-reviewer inspection of v0.16.2](HEURISTIC_REVIEW_V0.16.2.md): scoped task interpretation, faithful prompt composition, selected-instruction comparison freshness, matching API task-answer reuse, and accurate initial-build explanations after preview changes. No feature expansion or new permissions. See [revision notes and the group walkthrough](REVISION_0.16.3.md).
+
+**514 JavaScript tests, 8 Python integrity tests and 123 script syntax checks passed**, including 18 new regressions for the five recommendations. The extension ZIP contains 58 exact files; the Windows bundle contains 62. Executed verification is recorded in [v0.16.3 validation](../reviews/v0.16.3/validation.json), [fix traceability](../reviews/v0.16.3/heuristic-fixes.json), [Windows bundle checks](../reviews/v0.16.3/windows-install-validation.json) and [companion/preservation checks](../reviews/v0.16.3/api-validation.json). Browser inspection, real model/API use, native installation and Mac compilation retain their prior verification limits; mocked integration checks do not establish those outcomes.
 
 ## Revision 0.16.2
 

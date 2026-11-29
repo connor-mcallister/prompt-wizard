@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createApiAssistance, cleanApiSettings } from '../extension/ui/api-assistance.js';
+import { analyzePrompt } from '../extension/core/analyze.js';
+import { RevisionSession } from '../extension/core/revision-session.js';
 
 // Controller semantics with the real API snapshot/session. These fixtures do not
 // establish native Chrome dialog layout, permissions, credential storage or live APIs.
@@ -58,7 +60,7 @@ function fixture({ saved = {}, reply = {}, review, storageGet, permission = true
   const $ = document.getElementById;
   $('api-dialog');
   const calls = [], kept = [], rewritten = [], writes = [];
-  const state = { input: { prompt: 'Help me plan a birthday party.', context: ['For my sister.'], goal: 'A small practical plan.', answers: [{ questionId: 'budget', question: 'What is your budget?', answer: 'Use supplies I already own.' }], suggestions: [], resolution: { helpLevel: 'unspecified' }, preview: '' }, rewriteAllowed: false };
+  const state = { input: { prompt: 'Help me plan a birthday party.', context: ['For my sister.'], goal: 'A small practical plan.', answers: [{ questionId: 'budget', question: 'What is your budget?', answer: 'Use supplies I already own.' }], suggestions: [], resolution: { helpLevel: 'unspecified' }, preview: '' }, findings: [], rewriteAllowed: false };
   const client = {
     requestAccess: async () => { calls.push({ action: 'access' }); return permission; },
     status: async options => { calls.push({ action: 'status', options }); if (statusGate) await statusGate.promise; return { connections: [FIRST, SECOND], usage: usage(0) }; },
@@ -72,7 +74,7 @@ function fixture({ saved = {}, reply = {}, review, storageGet, permission = true
   };
   const storage = { get: storageGet ?? (async () => ({ [SETTINGS_KEY]: saved })), set: async value => writes.push(JSON.parse(JSON.stringify(value))) };
   const ui = createApiAssistance({ document, client, storage,
-    getInput: () => state.input, canRewrite: () => state.rewriteAllowed,
+    getInput: () => state.input, getFindings: () => state.findings, canRewrite: () => state.rewriteAllowed,
     onKeepDetails: details => kept.push(details), onRewrite: text => rewritten.push(text) });
   return { $, ui, document, nodes, state, calls, kept, rewritten, writes, client,
     reviewCalls: () => calls.filter(call => call.action === 'review'),
@@ -250,4 +252,74 @@ test('an older queued close event does not cancel a newly reopened companion act
   const current = f.calls.find(call => call.action === 'status'); assert.ok(current); assert.equal(current.options.signal.aborted, false);
   assert.equal(f.$('api-dialog').open, true); assert.notEqual(f.document.activeElement, f.$('api-open'));
   gate.resolve(); await check;
+});
+
+test('keeping the matching API task answer resolves help without repeating it in another editor', async () => {
+  const input = { prompt: 'help', context: ['Biology class.'], goal: '', answers: [], suggestions: [] };
+  const analysis = analyzePrompt(input);
+  const task = analysis.findings.find(finding => finding.id === 'task-clarity').clarification;
+  assert.equal(analysis.readiness.status, 'clarify');
+  const f = fixture({ reply: { interpretation: '', questions: [{ question: task.prompt, why: 'The intended task is missing.' }] } });
+  f.state.input = input; f.state.findings = analysis.findings;
+  await f.check(); await f.stage('interpret'); await f.$('api-preview').dispatch('click');
+  assert.equal(f.reviewCalls().length, 0);
+  await f.$('api-send').dispatch('click');
+  const field = f.$('api-result-card').querySelector('textarea');
+  field.value = 'Explain photosynthesis.'; await field.dispatch('input');
+  assert.equal(f.kept.length, 0, 'Typing alone does not keep the answer');
+  await f.$('api-keep').dispatch('click');
+  assert.deepEqual(f.kept[0].answers, [{ questionId: 'task', question: task.prompt,
+    answer: 'Explain photosynthesis.', answerRole: 'task' }]);
+  const session = new RevisionSession();
+  for (const answer of f.kept[0].answers) session.setAnswer(answer.questionId, answer.question, answer.answer, answer.answerRole);
+  const updated = { ...input, answers: session.getAnswers() };
+  assert.notEqual(analyzePrompt(updated).readiness.status, 'clarify');
+  assert.equal(analyzePrompt(updated).findings.some(finding => finding.id === 'task-clarity'), false);
+  const candidate = session.generate(input);
+  assert.equal(session.canUse(input), true);
+  assert.equal(candidate.text.split('Explain photosynthesis.').length - 1, 1);
+  assert.equal(candidate.text.split('Biology class.').length - 1, 1);
+  assert.equal(f.state.input.prompt, 'help');
+  assert.equal(f.reviewCalls().length, 1, 'Keep and Build do not send another request');
+  assert.equal(JSON.stringify(f.writes).includes('photosynthesis'), false);
+});
+
+test('unrelated or expanded API questions cannot supply task intent from their answers', async () => {
+  const input = { prompt: 'help', context: [], goal: '', answers: [], suggestions: [] };
+  const analysis = analyzePrompt(input);
+  const task = analysis.findings.find(finding => finding.id === 'task-clarity').clarification;
+  for (const question of ['Who should read the answer?', `${task.prompt} Also, who will read the result?`]) {
+    const f = fixture({ reply: { interpretation: '', questions: [{ question, why: '' }] } });
+    f.state.input = input; f.state.findings = analysis.findings;
+    await f.check(); await f.$('api-preview').dispatch('click'); await f.$('api-send').dispatch('click');
+    const field = f.$('api-result-card').querySelector('textarea');
+    field.value = 'Explain photosynthesis.'; await field.dispatch('input');
+    await f.$('api-keep').dispatch('click');
+    const kept = f.kept[0].answers[0];
+    assert.match(kept.questionId, /^api-/); assert.equal(kept.answerRole, undefined);
+    const updated = { ...input, answers: [kept] };
+    assert.equal(analyzePrompt(updated).readiness.status, 'clarify');
+    const session = new RevisionSession(); session.generate(updated);
+    assert.equal(session.canUse(updated), false);
+    assert.equal(f.reviewCalls().length, 1);
+  }
+});
+
+test('a matching question is linked only while the local task question is required, including suggestion cards', async () => {
+  const input = { prompt: 'help', context: [], goal: '', answers: [], suggestions: [] };
+  const findings = analyzePrompt(input).findings;
+  const task = findings.find(finding => finding.id === 'task-clarity').clarification;
+  for (const required of [true, false]) {
+    const f = fixture({ reply: { interpretation: '', suggestions: [{ title: 'Clarify the task', detail: 'State what help should do.',
+      instruction: '', question: task.prompt.toUpperCase().replace(/ /g, '  ') }] } });
+    f.state.input = input;
+    f.state.findings = required ? findings : [];
+    await f.check(); await f.stage('suggest'); await f.$('api-preview').dispatch('click'); await f.$('api-send').dispatch('click');
+    const field = f.$('api-result-card').querySelector('textarea');
+    field.value = 'Explain photosynthesis.'; await field.dispatch('input'); await f.$('api-keep').dispatch('click');
+    const kept = f.kept[0].answers[0];
+    assert.equal(kept.questionId === 'task', required);
+    assert.equal(kept.answerRole, required ? 'task' : undefined);
+    assert.equal(f.reviewCalls().length, 1);
+  }
 });

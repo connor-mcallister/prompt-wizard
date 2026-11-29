@@ -8,7 +8,7 @@ Spot missing details, untangle conflicting instructions, and shape a prompt you 
 
 Drafts and previews are temporary. Copy anything you want to keep before closing or reloading the wizard tab.
 
-**Chrome extension** · **Works offline** · **Optional personal AI connection** · **Class prototype v0.16.2**
+**Chrome extension** · **Works offline** · **Optional personal AI connection** · **Class prototype v0.16.3**
 
 [Get started](#get-started) · [Try the demo](#try-the-demo) · [Review with your group](#review-with-your-group)
 
@@ -18,13 +18,13 @@ Drafts and previews are temporary. Copy anything you want to keep before closing
 
 ## Get started
 
-All you need for ordinary review is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.16.2.zip) includes the extension and a short INSTALL.txt guide. Model setup is available on the plugin home page.
+All you need for ordinary review is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.16.3.zip) includes the extension and a short INSTALL.txt guide. Model setup is available on the plugin home page.
 
 1. **Download the project.** Extract it first if you received a ZIP.
 2. **Open Chrome's extensions page:** `chrome://extensions`.
 3. Turn on **Developer mode**, choose **Load unpacked**, and select the project's **`extension` folder**—the one containing `manifest.json`.
 4. Open **AI Librarian · Prompt Wizard** from Chrome's extensions menu. Pin it for easy access.
-5. Check that the sidebar shows **PROTOTYPE 0.16.2**.
+5. Check that the sidebar shows **PROTOTYPE 0.16.3**.
 
 No coding setup or API account is required. For an extension-only ZIP from `dist/`, select its extracted folder containing `manifest.json` instead.
 
@@ -132,6 +132,6 @@ Looking for more detail?
 
 - [Technical guide](docs/TECHNICAL_GUIDE.md) — development, capture, preferences and evidence.
 - [Personal API setup](docs/API_SETUP.md) — optional connections, sharing and usage limits.
-- [Release notes](docs/REVISION_0.16.2.md) — current changes and manual checks.
+- [Release notes](docs/REVISION_0.16.3.md) — current changes and manual checks.
 - [Build status](docs/BUILD_STATUS.md) — what has been checked and what remains unverified.
 - [BERT and API design](docs/CLASSIFIER_AND_API_PLAN.md) — implementation boundaries and earlier planning.

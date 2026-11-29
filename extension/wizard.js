@@ -1182,7 +1182,7 @@ apiAssistance = createApiAssistance({
   canRewrite: () => revisionSession.canUse(compositionInput()) && !analyzePrompt({ prompt: revisionSession.candidate?.text ?? '' }, snapshot).findings.some(finding => ['help-boundary-conflict', 'length-conflict', 'rewrite-scope-conflict'].includes(finding.id)),
   onKeepDetails: ({ answers, suggestions }) => {
     rememberWizardChange();
-    for (const answer of answers) revisionSession.setAnswer(answer.questionId, answer.question, answer.answer);
+    for (const answer of answers) revisionSession.setAnswer(answer.questionId, answer.question, answer.answer, answer.answerRole);
     apiSelectedInstructions.push(...suggestions);
     renderRefinementFlow(); updateRevisionState();
     status('Your AI feedback choices are kept for this draft. Build the revised prompt to include them.');

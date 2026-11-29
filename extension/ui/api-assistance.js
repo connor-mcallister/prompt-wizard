@@ -191,10 +191,23 @@ export function createApiAssistance({ document: doc = globalThis.document, clien
   }
   function keepDetails() {
     if (!isCurrent(resultOptions)) { invalidate(); message('Your inputs changed. Ask for fresh feedback before keeping its details.'); return; }
-    const keptAnswers = (resultValue.questions ?? []).flatMap((item, index) => String(answers.get(index) ?? '').trim() ? [{ questionId: `api-${resultId}-${index}`, question: item.question, answer: answers.get(index).trim() }] : []);
+    // Only the same explicitly asked, still-required local task question can
+    // supply task intent. Other API questions remain ordinary clarifications.
+    const taskQuestion = (resultOptions.options.findings ?? []).find(finding => finding.id === 'task-clarity'
+      && finding.clarification?.id === 'task' && finding.clarification.answerRole === 'task'
+      && finding.clarification.requiredForReadiness === true)?.clarification;
+    const questionText = value => String(value ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+    const keptAnswer = (question, answer, id) => {
+      const matchesTask = taskQuestion && questionText(question) === questionText(taskQuestion.prompt);
+      return { questionId: matchesTask ? taskQuestion.id : id,
+        question: matchesTask ? taskQuestion.prompt : question, answer,
+        ...(matchesTask ? { answerRole: taskQuestion.answerRole } : {}) };
+    };
+    const keptAnswers = (resultValue.questions ?? []).flatMap((item, index) => String(answers.get(index) ?? '').trim()
+      ? [keptAnswer(item.question, answers.get(index).trim(), `api-${resultId}-${index}`)] : []);
     for (const [index, item] of (resultValue.suggestions ?? []).entries()) {
       const answer = String(answers.get(`suggest-${index}`) ?? '').trim();
-      if (item.question && answer) keptAnswers.push({ questionId: `api-${resultId}-suggest-${index}`, question: item.question, answer });
+      if (item.question && answer) keptAnswers.push(keptAnswer(item.question, answer, `api-${resultId}-suggest-${index}`));
     }
     const keptInstructions = [...instructions.values()].map(item => ({ id: `api-${resultId}-suggestion-${item.index}`, purpose: item.title, text: item.instruction }));
     if (!keptAnswers.length && !keptInstructions.length) { message('Answer a question or select an instruction first. You can also close this window and keep your draft.'); return; }

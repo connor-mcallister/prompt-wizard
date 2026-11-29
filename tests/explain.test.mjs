@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { review } from '../extension/core/review.js';
 import { composePrompt } from '../extension/core/compose.js';
+import { RevisionSession } from '../extension/core/revision-session.js';
 import { explainReview, explainCandidate, explainAnalysis, explainRevision, explainSource, configurationFacts, evidenceDescription, displayDate } from '../extension/core/explain.js';
 
 const snapshot = JSON.parse(await readFile(new URL('../extension/data/reference.json', import.meta.url), 'utf8'));
@@ -105,10 +106,49 @@ test('revision explanation preserves actual before/after changes and differentia
   const resolved = composePrompt({ prompt: learner, resolution: { helpLevel: 'diagnosis_only' }, context: 'Keep the given code unchanged.' });
   const view = explainRevision(resolved, `${resolved.text}\n\nMy manually edited final line.`);
   assert.equal(factValue(view, 'Chosen help level'), 'Feedback only; do not complete the task');
-  assert.match(factValue(view, 'Edited after generation'), /^Yes/);
+  assert.match(factValue(view, 'Changed after the initial build'), /^Yes/);
   assert.ok(view.sections.some(item => item.facts.some(f => f.label === 'Before') && item.facts.some(f => f.label === 'In the proposal')));
   assert.ok(view.sections.some(item => item.title === 'The starting draft' && item.paragraphs[0] === learner));
   assert.doesNotMatch(visibleText(view), /diagnosis_only|local_template|inputRecord|requiresResolution/);
+});
+
+test('initial local preview explanation scopes its no-service statement to the Build step', () => {
+  const session = new RevisionSession();
+  const input = { prompt: 'Explain photosynthesis in two sentences.' };
+  const candidate = session.generate(input);
+  const before = structuredClone(session.capture());
+  const view = explainRevision(candidate, candidate.text);
+  assert.equal(view.title, 'How the initial preview was built');
+  assert.equal(factValue(view, 'Changed after the initial build'), 'No');
+  assert.match(view.paragraphs[0], /initial Build.*local rules/);
+  assert.match(view.paragraphs[0], /That step did not call an AI service/);
+  assert.match(view.paragraphs[1], /manual edits or optional AI wording/);
+  assert.match(view.paragraphs[1], /recorded inputs and changes below describe the initial build/);
+  assert.deepEqual(session.capture(), before, 'Explaining the preview must not change the candidate or its validation');
+  assert.equal(session.canUse(input), true);
+});
+
+for (const [origin, wording] of [
+  ['manual edit', 'Explain photosynthesis in three sentences for a beginner.'],
+  ['fictional API wording', 'Describe how plants turn light into stored energy. Use two concise sentences.'],
+]) test(`${origin} gets neutral changed-preview explanation without invented origin`, () => {
+  const session = new RevisionSession();
+  const input = { prompt: 'Explain photosynthesis in two sentences.' };
+  const initial = session.generate(input).text;
+  // Explicit API apply uses this same candidate-edit route after accepting a
+  // proposed reply. This fixture supplies fictional text and makes no request.
+  const candidate = session.editCandidate(wording);
+  const before = structuredClone(session.capture());
+  const view = explainRevision(candidate, candidate.text);
+  assert.equal(factValue(view, 'Changed after the initial build'), 'Yes; the current preview differs from the initial build');
+  assert.match(view.paragraphs[0], /initial Build[\s\S]*That step did not call an AI service/);
+  assert.match(view.paragraphs[1], /may differ from the current preview/);
+  assert.doesNotMatch(visibleText(view), /contains your edits|Edited after generation|It did not call an AI service/);
+  assert.notEqual(candidate.text, initial);
+  assert.equal(candidate.record.text, initial, 'The initial build record must remain available');
+  assert.deepEqual(session.capture(), before);
+  assert.equal(session.canUse(input), true);
+  assert.equal(session.consume(input), wording, 'The explanation must not alter the accepted preview');
 });
 
 test('missing values stay distinct from true zero; scalar and array inputs are safe', () => {
