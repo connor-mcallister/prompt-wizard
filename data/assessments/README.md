@@ -5,7 +5,7 @@ The extension uses the supplied measured LiveBench snapshot. This utility prepar
 From the project root with Python 3.10 or later:
 
 ```powershell
-python tools/assessments.py prepare --target-type librarian --target "Prompt Wizard 0.1" --scenario DEMO-02 --criterion HX-09 --criterion NN-03 --output data/assessments/demo02.json
+python tools/assessments.py prepare --target-type librarian --target "Prompt Wizard 0.16.5" --scenario DEMO-02 --criterion HX-09 --criterion NN-03 --output data/assessments/demo02.json
 ```
 
 Omit `--criterion` to prepare all 40 Horvitz/HAX/Nielsen entries. Other IDs from `extension/data/reference.json` may be selected explicitly. Review applicability for the actual target before judging it.

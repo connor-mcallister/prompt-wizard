@@ -28,7 +28,17 @@ All you need for ordinary review is Chrome and the project folder. On Windows, t
 
 No coding setup or API account is required. For an extension-only ZIP from `dist/`, select its extracted folder containing `manifest.json` instead.
 
-> **Start simple.** Choose **Beginner**. **Intermediate** and **Experienced** add explanation; the checks stay the same. **Why this point?** and **More tools and references** are always available.
+> **Start simple.** Choose **Beginner**. **Intermediate** and **Experienced** add explanation; the checks stay the same. **Why this point?** and deeper tools remain available at every level.
+
+### What needs setup?
+
+| What you want to do | What you need |
+| --- | --- |
+| Review, refine and build a prompt | Nothing extra; works offline. |
+| Copy a prompt and open a browser chat | Internet and the chosen site's access; no API key or helper. You paste and send there. |
+| Show the quiet Librarian reminder on chat sites | Optional site access through **Site reminder → Enable**. Starts off; no API key or model download. |
+| Use local task or wording suggestions | Optional model downloads through **Set up local AI helpers**. |
+| Ask an API service for feedback inside the wizard | Your API key, the companion and **Connect AI service** setup. Each send is deliberate and may cost credits. |
 
 ### Take a quick tour
 
@@ -75,7 +85,7 @@ Choose a guidance level, briefly show how another level changes the explanation,
 ### 2 · Refine — make your choices
 
 1. **See the issue.** Choose **Show the problem** and find the competing hints-only and corrected-code requests. **Edit this part** offers a manual route; for now, choose **Close**.
-2. **Add useful context.** Choose **Add details → Tailor it to the reader**. Enter **“A beginner Java student. Use plain language.”** Choose **Add detail → Close**. The inclusion summary shows what will enter the preview; typing without Add leaves a new detail out.
+2. **Add useful context.** Choose **Add details → Tailor it to the reader**. Enter **“A beginner JavaScript student. Use plain language.”** Choose **Add detail → Close**. The inclusion summary shows what will enter the preview; typing without Add leaves a new detail out.
 3. **Choose the help you want.** Select **Help me resolve it → Hints only**. The preview removes the recognized corrected-code request; the original draft stays unchanged.
 
 ### 3 · Preview — check it before you use it
@@ -144,5 +154,6 @@ Looking for more detail?
 - [Technical guide](docs/TECHNICAL_GUIDE.md) — development, capture, preferences and evidence.
 - [Personal API setup](docs/API_SETUP.md) — optional connections, sharing and usage limits.
 - [Release notes](docs/REVISION_0.16.5.md) — current changes and manual checks.
+- [Group testing checklist](codex/PROMPT_WIZARD_TESTING_GUIDE.md) — current walkthroughs and a results template.
 - [Build status](docs/BUILD_STATUS.md) — what has been checked and what remains unverified.
 - [BERT and API design](docs/CLASSIFIER_AND_API_PLAN.md) — implementation boundaries and earlier planning.

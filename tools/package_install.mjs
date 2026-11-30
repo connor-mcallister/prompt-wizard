@@ -64,11 +64,23 @@ entries.push({ name: 'INSTALL.txt', body: Buffer.from(`PROMPT WIZARD ${version} 
   + '3. Select the extension folder inside this extracted download.\r\n'
   + `4. Open AI Librarian / Prompt Wizard and check PROTOTYPE ${version}.\r\n`
   + 'The ordinary review works without installing any models. Keep the extracted folder: Chrome reads its files.\r\n\r\n'
+  + 'Choose Beginner and Quick tour, or Try an example to practice.\r\n'
+  + 'Drafts and previews are temporary. Copy work you want to keep before closing or reloading.\r\n'
+  + 'To update: replace the files Chrome loads if needed, click Reload on the extension card, and open a fresh wizard tab.\r\n\r\n'
+  + 'BRING IN AN UNSENT DRAFT\r\n'
+  + 'Capture supports ChatGPT and Gemini only. Type a draft without sending it, then open Librarian from that tab.\r\n'
+  + 'Use Chrome\'s toolbar or an enabled Librarian site reminder, then choose Capture draft in the wizard.\r\n'
+  + 'Opening Librarian alone does not read the draft. If Capture is unavailable, copy and paste instead.\r\n\r\n'
   + 'CONTINUE IN A BROWSER CHAT\r\n'
   + 'Build a revised prompt, then choose Open in an AI chat beside the preview.\r\n'
   + 'Choose a service, then Copy & open. Sign in if needed, start New chat if it resumes an old one, and paste there.\r\n'
   + 'You review and send on that site. No API key or companion is needed for this route.\r\n\r\n'
-  + "OPTIONAL FEATURES - SET UP INSIDE CHROME\r\n"
+  + 'OPTIONAL QUIET SITE REMINDER\r\n'
+  + 'Open Optional tools, then More tools and references if needed, Review preferences, and Site reminder.\r\n'
+  + 'Enable asks Chrome for optional access to the seven chat sites. It starts off and reads no draft text.\r\n'
+  + 'The small Librarian button opens the wizard only. Its x hides it for that page until reload.\r\n'
+  + 'Turn off in the same settings removes its buttons and optional site access. No API companion is needed.\r\n\r\n'
+  + "OPTIONAL LOCAL AI HELPERS - SET UP INSIDE CHROME\r\n"
   + "On the plugin home page, choose Set up local AI helpers (runs on this computer).\r\n"
   + "Download Understand the task (about 23 MB) or the separate optional writer (about 0.5 GB).\r\n"
   + "Allow access to the model download sites if Chrome asks. Keep the wizard tab open until setup finishes.\r\n"

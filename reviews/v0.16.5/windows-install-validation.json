@@ -1,8 +1,8 @@
 {
   "build": "0.16.5",
-  "validatedAt": "2026-11-30T22:26:00.759872+00:00",
+  "validatedAt": "2026-11-30T22:39:39.899017+00:00",
   "archive": "dist/prompt-wizard-windows-0.16.5.zip",
-  "sha256": "22475f6b89d202b479afd0a86820eaf46b3d90573d38fd8543358de748af0424",
+  "sha256": "db9bfabc86c248d5715b37b120958fd7d41eba92419a84717f72e0ae61569ad5",
   "files": 67,
   "crc": "pass",
   "exactFileSetAndBytes": "pass",

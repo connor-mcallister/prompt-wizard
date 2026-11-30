@@ -1,5 +1,7 @@
 # Librarian Course Reference Implementation Context
 
+**Historical research context:** This package was prepared against v0.8.0 on November 19. Its requirements, source identifiers and evaluation proposals are retained for traceability; baseline descriptions below do not describe the latest UI or prove a proposal was implemented. For current v0.16.5 operation, use the [user README](../../README.md), [technical guide](../../docs/TECHNICAL_GUIDE.md), [testing guide](../PROMPT_WIZARD_TESTING_GUIDE.md) and [build status](../../docs/BUILD_STATUS.md). Research definitions and their evidence limits are unchanged.
+
 Use this package to implement and evaluate the course-informed additions to AI Librarian / Prompt Wizard. The work concentrates on useful assistance, understandable explanations, appropriate reliance, privacy reasoning, inclusive evaluation, and explicit stakeholder tradeoffs.
 
 **Prepared:** November 19, 2026  

@@ -1,6 +1,6 @@
 {
   "build": "0.16.5",
-  "validatedAt": "2026-11-30T22:25:05.940Z",
+  "validatedAt": "2026-11-30T22:39:06.880Z",
   "referenceSnapshot": "ai-librarian-reference-2026-11-15-v1",
   "node": {
     "tests": 567,
@@ -21,7 +21,7 @@
     "exactBytes": "pass",
     "manifestVersion": "0.16.5",
     "rankingBlockUnchanged": true,
-    "sha256": "d02b7b522ad421bb3261f6869e15e1e8ca3eea4be616c46db6f79935cc42ccc3"
+    "sha256": "efbe0c394534c26b86bc5fe1b6dd5a1bffd11900e70a13d1140d4b858753d1d6"
   },
   "localCheckCount": 47,
   "criteriaCoverage": {
@@ -919,7 +919,7 @@
   "files": [
     {
       "file": "extension/api-setup.html",
-      "sha256": "88e7e97a047adf4a57308281bd08a8d5bf0e5df3e3bdea4198566fa6a666f7c2"
+      "sha256": "30e66e1f4e1dbfc5f93b22842d74aa95d8312d741e3747545e0e3ba271ec30ed"
     },
     {
       "file": "extension/background.js",
@@ -1071,7 +1071,7 @@
     },
     {
       "file": "extension/core/tutorial.js",
-      "sha256": "b742f8f6703b1fe276e920a8e2d2d006b32415ae1a3aef17166199ff765df0b3"
+      "sha256": "4f0464bfcf0dc9f5de4dbe1323f05a3f4599e9face54a86fc50011bab11adeaa"
     },
     {
       "file": "extension/core/workflow.js",
@@ -1083,11 +1083,11 @@
     },
     {
       "file": "extension/install/prompt-wizard-companion-macos.zip",
-      "sha256": "bc8ecf7619186200daedfd7472a480629e31c1b73c5eedaabbd39e2f716258ca"
+      "sha256": "ecc2d81c51fa59e179fc26270c268e7db7d59a8c17188517ce2b4ed4cf14a384"
     },
     {
       "file": "extension/install/prompt-wizard-companion-windows.zip",
-      "sha256": "c7f16c6e0754db4ad8dd40427023f70795720bd6b033f8a8d4ab6b1c8807287d"
+      "sha256": "e6df3c8054eee571d485b1a1ae0ee7669ab470c90b8e370c9c448579d2067db3"
     },
     {
       "file": "extension/manifest.json",
@@ -1163,7 +1163,7 @@
     },
     {
       "file": "extension/wizard.html",
-      "sha256": "dd9da0468cca6750640a893f4c6261a0bdcc77e707c6aede07dc0dffe49c3bf0"
+      "sha256": "97d1e86e725e30289f4d637c81cd1e4f1b9e594349f77953a5e6e3b1239b1348"
     },
     {
       "file": "extension/wizard.js",

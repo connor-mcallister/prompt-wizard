@@ -1,5 +1,7 @@
 # Build status · AI Librarian 0.16.5
 
+**Documentation refresh, November 30:** current specifications, setup/team guides, class rehearsal and manual testing instructions now match v0.16.5. The six-step tour and bundled installer text were refreshed without changing functionality or the version. Current downloads were rebuilt and the same **567 JavaScript tests, 8 Python tests and 133 syntax checks passed**. The original v0.16.5 milestone remains preserved; see [documentation verification](../reviews/v0.16.5/documentation-2026-11-30/verification.json).
+
 ## Revision 0.16.5
 
 Adds an off-by-default **Site reminder** within Optional tools → Review preferences. Explicit opt-in requests access to the seven canonical chat sites, then displays a compact dismissible Librarian launcher. It opens the wizard without reading page text or running Capture/Review. Page dismissal, full Turn off, permission withdrawal and late-operation cleanup keep it optional. Required permissions and existing capture/model/API flows remain separate. See [revision and manual check](REVISION_0.16.5.md).

@@ -42,6 +42,8 @@ Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**
 
 Keep that folder on your computer. Chrome reads the files from it. See the [README walkthrough](../README.md#get-started) for the demo.
 
+The current edition is **v0.16.5**. Check that the sidebar shows that version after updating. Ordinary review and the browser **Open in an AI chat → Copy & open** route need no API key or helper installation. Each group member chooses their own optional model downloads, reminder access and personal API connection on their computer; those settings, permissions and credentials do not travel through Git.
+
 ## Make a change
 
 For group work, give each change its own **branch**: a named set of changes that can be reviewed before joining the shared version.
@@ -59,6 +61,8 @@ Small, focused changes are easier to combine. If two people need to edit the sam
 In Desktop, select **main**, click **Fetch origin**, then **Pull origin** if updates are available. This downloads changes already merged into main. It does not automatically update a separate branch you are still working on. See [GitHub's sync guide](https://docs.github.com/en/desktop/working-with-your-remote-repository-on-github-or-github-enterprise/syncing-your-branch-in-github-desktop).
 
 To try updated extension files, copy any prompt work you want to keep, click **Reload** on the extension's card at `chrome://extensions`, then open a fresh wizard tab. If Chrome is still loading an old downloaded folder, load the clone's `extension` folder instead.
+
+Record the exact build when sharing feedback. For the reminder, open Optional tools, **More tools and references** if needed, then **Review preferences → Site reminder**. It starts off and requires optional site access. Its button opens the wizard without capturing text; **×** hides it for the page and **Turn off** removes reminder access. Do not share API keys or assume another member's browser/model setup is already available.
 
 ## Which files belong together?
 

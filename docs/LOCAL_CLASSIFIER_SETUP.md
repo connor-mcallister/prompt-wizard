@@ -1,6 +1,8 @@
 # Optional local task classifier (BERT-family) · setup and limits
 
-Status: **optional local integrations; real-model behavior has not been revalidated for v0.16.** Aishwarya's supplied notes report a Chrome classifier trial on November 24, 2026, including a suggestion for "my python script crashes with a keyerror" and a 40-request evaluation. The historical results below use different thresholds from the current code. The test requests and example wordings were written by the same author, so those results are provisional. Current automated checks use simulated embeddings and writing outputs; they do not establish model accuracy or speed.
+Status: **optional local integrations; real-model behavior has not been revalidated for v0.16.5.** Aishwarya's supplied notes report a Chrome classifier trial on November 24, 2026, including a suggestion for "my python script crashes with a keyerror" and a 40-request evaluation. The historical results below use different thresholds from the current code. The test requests and example wordings were written by the same author, so those results are provisional. Current automated checks use simulated embeddings and writing outputs; they do not establish model accuracy or speed.
+
+These downloads are optional. **Open in an AI chat** copies a finished preview and opens a web service without a local model or API key. **Site reminder** adds an opt-in launcher with separate optional chat-site access. Neither feature installs or runs the BERT-family classifier or local writer. See [the main walkthrough](../README.md).
 
 ## What it does
 
@@ -14,7 +16,7 @@ After the person presses **Review** (and only if they ticked **Also suggest the 
 
 ## One-time setup inside the plugin
 
-Basic review works immediately. There is no local terminal server to start. Open **Set up local AI helpers** on the home page and choose the download you want. Its **Runs on this computer** description distinguishes these models from **Optional tools**, the menu for extra prompt controls and explanations. **Understand the task** adds task suggestions; **Suggest better wording** adds the separate writer. Chrome may ask for permission to download and store model files. Keep this wizard tab open while downloading; closing the setup dialog itself is fine.
+Basic review works immediately. There is no local terminal server to start. Open **Set up local AI helpers** on the home page and choose the download you want. Its **Runs on this computer** description distinguishes these models from **Optional tools**, the menu for extra prompt controls and explanations. **Understand the task** adds task suggestions; **Suggest better wording** adds the separate writer. Model storage is declared during extension installation; Chrome may ask for optional Hugging Face download access when you choose Download. Keep this wizard tab open while downloading; closing the setup dialog itself is fine.
 
 The download is saved in the extension's Chrome storage, checked before it becomes available, and usable without reloading the draft. The task-model option is enabled for this session after installation; its inference still waits for Review. Cancel, Retry and Remove download are available in the setup dialog. Prompt text is never sent with these requests.
 
@@ -43,6 +45,8 @@ All routes place the task-model files in `extension/models/all-MiniLM-L6-v2/` (g
 ## Manifest change
 
 Scripts remain restricted to bundled code and WebAssembly. The manifest declares `unlimitedStorage` at installation so large model files can be kept locally; Chrome does not accept that permission as optional. In-plugin setup requests only optional download access to `https://huggingface.co/*` and `https://*.hf.co/*` after Download. The storage allowance does not trigger downloads or expand website access. The inference loader still refuses remote model requests. See [Chrome storage guidance](https://developer.chrome.com/docs/extensions/develop/concepts/storage-and-cookies).
+
+The seven optional chat origins in v0.16.5 belong to the separate Site reminder setting. Downloading a model does not enable the reminder or request its chat-site grants. Turning the reminder off does not remove model files or Hugging Face download access.
 
 ## Measure it before trusting it
 
@@ -77,7 +81,7 @@ Forty requests is a smoke test, not proof. Add more requests, written by other p
 - Model: Qwen2.5-0.5B-Instruct, 8-bit ONNX (about 0.5 GB), run offline with WebAssembly. Verify the model license before redistributing it.
 - Direct setup: if the writer is missing when you request **Suggest better wording**, choose **Set up local AI helpers** under **Add the local writing helper** to open its writing-model setup card. Opening that card does not download anything. Choose **Download** there, wait for installation, then return to the preview and request the suggestion again. Your preview stays unchanged.
 - Alternative installation on Windows: double-click **Install writing model (Windows).cmd** in the extracted project folder. No Node or Python is needed. On Mac, use `bash "Install writing model (Mac).command"`; with Node 20+, use `npm run setup:model -- --writing`. Reload the extension and open a fresh wizard tab afterward.
-- Use: Review, build the preview, open "Suggest better wording", click the button. Expect 15-60 seconds on a laptop CPU.
+- Use: Review, build the preview, open **Suggest better wording (optional, runs on this computer)**, then choose its button. Real startup time, generation latency and memory use have not been measured for this release; allow time on the presentation computer and keep manual editing available.
 - Checks: output is a proposal only. The validator compares fenced code, quoted text, number occurrences and supported numeric limits/ranges, and checks the recognized help boundary. It is not a general proof that meaning is preserved. Copy and Apply require the current source preview. Always read the suggestion before using it.
 - Input limit: previews longer than 2,400 characters are refused before the writing model is loaded. Nothing is silently truncated; shorten the preview or edit it manually.
 - Status: logic and UI are covered by mock-generator tests. Generation with the real model has NOT been verified yet; a 0.5B model may still word things badly.

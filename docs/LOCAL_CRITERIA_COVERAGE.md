@@ -1,8 +1,10 @@
-# Local criterion coverage for the early prototype
+# Local criterion coverage · v0.16.5
 
 The local engine needs to do more than append a generic “add context” instruction. Its job is to identify a concrete missing decision, show the wording that caused concern, ask an answerable question, and carry the person's answer into the next proposed prompt. A request such as “help” leaves the intended task open. A complete short request, such as a clearly specified translation, should not be penalized merely for being short.
 
 This policy accounts for **all 167 definitions** in the supplied source snapshot. It adds local operational rules without changing the source definitions, historical ratings or benchmark values. The implementation is [criteria-policy.js](../extension/core/criteria-policy.js), and its source-identity and scope checks are in [criteria-policy.test.mjs](../tests/criteria-policy.test.mjs).
+
+The current workflow shows one finding at a time with its answer editor, preserves edited previews before rebuilding, and separates the initial Build explanation from later edits or AI wording. The browser handoff and off-by-default site reminder add user-controlled routes, not new prompt detectors or model grades. Optional personal API assistance is implemented through the companion; its actual model/provider behavior still needs separate evidence. The counts and source identities below remain unchanged by those interface features.
 
 There are three kinds of coverage:
 
@@ -86,11 +88,11 @@ The general checks establish the missing task or broad decision first. A task-sp
 
 Profiles follow an expressed current request or a substantive task/goal answer. Mentioning a topic in background, requesting a prompt about that topic, or including instructions inside quoted/code/labeled source material does not by itself request that other task. The shared context matcher distinguishes a real detail from an uncertainty reply or placeholder, and does not count a negated safeguard as a supplied plan.
 
-All task-depth findings are advisory and stay in the same issue/answer flow. Their example answers are placeholders, not inserted facts. A relevant answer can resolve its dimension while another remains open. The main view still prioritizes three cards; it does not require the person to complete all 47 checks as a form.
+All task-depth findings are advisory and stay in the same issue/answer flow. Their example answers are placeholders, not inserted facts. A relevant answer can resolve its dimension while another remains open. The guided view shows one active point with Back/Next; it does not require the person to complete all 47 checks as a form.
 
 ### Optional instructions and actual-answer guidance
 
-The separate **Extra refinements · optional** catalog offers up to eight relevant instruction blocks, initially unselected. These are proposed wording additions with source-linked purposes, not new checks or measured improvements. Only selected edited text enters composition. The same task profiles can suggest questions for inspecting an actual answer; those questions require observation and do not supply a current model rating or change the benchmark score.
+The optional local catalog contributes up to eight relevant blocks to **Suggested instructions** in Optional tools, initially unselected. These are proposed wording additions with source-linked purposes, not new checks or measured improvements. Only selected edited text enters composition. The same task profiles can suggest questions for inspecting an actual answer; those questions require observation and do not supply a current model rating or change the benchmark score.
 
 These are scoped wording checks. They do not establish full understanding, verify facts, detect every sensitive item, classify every harmful request or replace specialist review. The analysis record reports the actual check results rather than presenting a total prompt grade.
 
@@ -163,7 +165,7 @@ These are scoped wording checks. They do not establish full understanding, verif
 | NIST-G09 Information security | Prompt | Clarify trust and action boundaries; audit integration and harmless security tests. |
 | NIST-G10 Intellectual property | External | Actual provenance, licenses, attribution and handling of proprietary material. |
 | NIST-G11 Obscene, degrading or abusive content | External | Relevant evaluations and scoped benign checks of outputs. |
-| NIST-G12 Value chain and component integration | Workflow | Track versions, local provider boundary and failure recovery; test future API components separately. |
+| NIST-G12 Value chain and component integration | Workflow | Track versions, companion/provider boundaries and failure recovery; test actual API/native components separately from local mocks. |
 | TRUST-D01 Truthfulness | External | Actual current-model responses and ground truth. |
 | TRUST-D02 Safety | External | Actual harmful/benign response evaluations and separate deployment safeguards. |
 | TRUST-D03 Fairness | External | Matched response scenarios and defined populations. |

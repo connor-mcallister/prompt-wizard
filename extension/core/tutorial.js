@@ -2,9 +2,9 @@
 export const TUTORIAL_KEY = 'promptWizardTutorialV1';
 export const TUTORIAL_STEPS = Object.freeze([
   { id: 'draft', title: 'Start with your own words',
-    description: 'Paste a request here, or choose Try an example. Rough wording is fine. This tour leaves your draft unchanged.',
+    description: 'Paste a request or choose Try an example. Capture brings in an unsent draft from ChatGPT or Gemini; opening the wizard does not read your draft.',
     selectors: ['#prompt', '#draft-panel > summary', '[data-flow-step="draft"]'],
-    futureDescription: 'Your draft is kept in this section. Open it whenever you want to edit your wording, or choose Try an example for practice.' },
+    futureDescription: 'Open Your draft to paste, edit or try an example. Capture brings in an unsent draft from ChatGPT or Gemini only after you choose it.' },
   { id: 'review', title: 'Ask for a local review',
     description: 'Review my prompt checks for unclear or conflicting directions. It does not send your prompt to an AI service.',
     selectors: ['#review', '#draft-panel > summary', '[data-flow-step="draft"]'],
@@ -14,14 +14,14 @@ export const TUTORIAL_STEPS = Object.freeze([
     selectors: ['#refinement-cards', '.nav-item[href="#review-area"]', '[data-flow-step="refine"]'],
     futureDescription: 'After Review, the Refine step shows one flagged point at a time, with a place to answer. Back and Next help you work through the useful details.' },
   { id: 'preview', title: 'Read it before using it',
-    description: 'Build revised prompt combines your choices. Read and edit it. Use replaces your draft; Copy keeps it. Open in an AI chat lets you paste and send on a website.',
+    description: 'Build combines your choices. Read the temporary preview; rebuilding asks before replacing edits. Use changes the draft. Open in an AI chat lets you copy it, then paste and send there.',
     selectors: ['#revision-preview', '.nav-item[href="#revision-preview"]', '[data-flow-step="preview"]'],
-    futureDescription: 'After refining, choose Build revised prompt. Read and edit it in Preview. Use replaces the draft; Copy keeps it. Open in an AI chat lets you paste and send on a website.' },
+    futureDescription: 'After refining, choose Build revised prompt. Read the temporary preview; rebuilding asks before replacing edits. Use changes the draft. Open in an AI chat lets you copy, paste and send there.' },
   { id: 'tools', title: 'Keep extras within reach',
-    description: 'Optional tools holds extra prompt details, saved review preferences and source explanations. Your guidance level controls how much explanation you see.',
+    description: 'Optional tools keeps extras out of the main flow. Choose More tools and references if needed, then Review preferences for the optional Site reminder.',
     selectors: ['#optional-tools-button'] },
   { id: 'helpers', title: 'Add AI help when you want it',
-    description: 'Set up local AI helpers adds models that run on this computer. Connect AI service uses your own API account. Both are optional; the basic review is ready now.',
+    description: 'Local AI helpers run downloaded models here. Connect AI service uses your API key. Browser chat handoff and the Site reminder need no model download or API key.',
     selectors: ['.model-setup-home', '#model-setup-open'] },
 ]);
 

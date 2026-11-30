@@ -1,6 +1,6 @@
 # Imported reference data
 
-The three supplied workbooks remain the canonical project references. Original XLSX, PDF, JSON and working specification files are preserved at the project root. No network refresh is part of this import.
+The supplied workbooks and reference JSON remain the canonical project references at the project root. Working specifications are maintained for the current application; original planning/specification versions are preserved in the original folders, Git history and dated saved drafts. No network refresh is part of this import. The [user README](../README.md) and [build status](../docs/BUILD_STATUS.md) describe current features; this page describes the separate source-data workflow.
 
 `extension/data/reference.json` is the bundled, normalized snapshot. `data/extracted/` preserves every nonempty cell, cached value, formula and named-table boundary from all four supplied XLSX files. These archives allow source-note and table inspection without requiring spreadsheet software. `data/import-audit.json` records original-file SHA-256 hashes, tab/table coverage, counts and checks.
 

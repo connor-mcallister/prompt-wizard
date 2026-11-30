@@ -10,6 +10,6 @@ test_new_snapshot_id_archives_exact_previous_bytes (test_reference.ReferenceTest
 test_simulation_and_missing_artifact_rejected (test_reference.ReferenceTests.test_simulation_and_missing_artifact_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.277s
+Ran 8 tests in 0.249s
 
 OK

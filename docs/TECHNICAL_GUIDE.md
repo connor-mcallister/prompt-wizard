@@ -4,6 +4,17 @@ For the short setup and class demo, start with the [main README](../README.md). 
 
 Working local-first Chrome extension prototype for INFO 693, version **0.16.5**. Choose how much guidance to see, review a request, work through one point at a time and inspect an editable revised prompt. Optional tools keep extra details and evidence available without expanding the main page. Ordinary review needs no API account, build step or paid service. Personal-key API assistance is a separate, optional connection through an installed companion; see [setup](API_SETUP.md).
 
+## Choose the route you need
+
+| Route | Setup | What it does |
+| --- | --- | --- |
+| Ordinary review | Load the extension | Applies local checks and builds an editable prompt from supplied details. |
+| Capture draft | Open from the source ChatGPT/Gemini tab | Deliberately imports one unsent draft; other sites use paste. |
+| Open in an AI chat | A usable preview | Copies the exact preview and opens one of seven web services; paste and send there. No key or companion needed. |
+| Site reminder | Explicit opt-in and optional chat-site access | Adds a small dismissible launcher. Opening it does not capture or review text. |
+| Local AI helpers | Separate model downloads | Offers a correctable task suggestion or local wording proposal. |
+| Personal API assistance | Companion plus own OpenAI/Hicap API connection | Previews and sends a deliberate request for interpretation, suggestions or wording. |
+
 ## Load into Chrome
 
 1. Open `chrome://extensions` in Chrome.
@@ -14,7 +25,7 @@ Working local-first Chrome extension prototype for INFO 693, version **0.16.5**.
 
 The ready-to-share ZIP is `dist/ai-librarian-0.16.5.zip`. Extract it to a folder before using Load unpacked. This is a developer prototype, not a Chrome Web Store release. Copy any edited preview text before updating, because reloading clears the page session. To update an existing installation, click **Reload** on its extension card and open a fresh wizard tab; already open tabs can retain the previous code. The sidebar should say **PROTOTYPE 0.16.5**. If you loaded an extracted ZIP rather than this workspace's `extension` folder, update that extracted folder first.
 
-Version 0.12 adds session-only **Beginner**, **Intermediate** and **Experienced** explanation views, a seven-category example library and direct conflict actions to show the problem or help resolve it. A fresh page starts with the simpler Beginner view. All levels retain the same **47 scoped checks**, **13 task profiles**, critical warnings and access to deeper information. View changes do not rewrite a prompt or rerun analysis. See [the revision notes and retest](REVISION_0.12.0.md), [the classifier/API design plan](CLASSIFIER_AND_API_PLAN.md) and [all-criteria coverage](LOCAL_CRITERIA_COVERAGE.md). Version 0.13 retains that flow and adds the optional local task classifier and separate writing proposal from Aishwarya's edit, with source-freshness and rewrite-preservation fixes. Model files need separate installation. See the [model setup guide](LOCAL_CLASSIFIER_SETUP.md) and [current revision notes](REVISION_0.16.5.md).
+The current flow has session-only **Beginner**, **Intermediate** and **Experienced** explanation views, 15 fictional examples across seven categories, and focused conflict actions. A fresh page starts in Beginner. All levels retain the same **47 scoped checks**, **13 task profiles**, critical warnings and access to deeper information. Changing the view does not rewrite a prompt or rerun analysis. The optional classifier and separate writer need model assets; the browser handoff and reminder do not. See [local model setup](LOCAL_CLASSIFIER_SETUP.md), [current architecture](CLASSIFIER_AND_API_PLAN.md), [criterion coverage](LOCAL_CRITERIA_COVERAGE.md) and [current revision notes](REVISION_0.16.5.md).
 
 A Windows setup bundle is available as `dist/prompt-wizard-windows-0.16.5.zip`. Extract the complete bundle and load its extension folder. Use **Set up local AI helpers** (**Runs on this computer**) on the plugin home page for direct browser-managed model installation. It includes the extension, runtime and instructions. Neither Node nor Python is required for the Windows model helpers; internet is needed for the initial model download. Chrome installation remains the explicit Load unpacked step above. No terminal server is required to run this extension.
 
@@ -40,7 +51,7 @@ Browser downloads belong to this extension identity in this Chrome profile. They
 2. In **Refine**, read a flagged point and answer in that same card. Every fresh Review starts at the first point. Use **Back** and **Next** to move between points; previous answers remain editable. A conflict offers **Show the problem** and **Help me resolve it** so the person can inspect current wording or choose the intended instruction. Known wording can be revised in a proposal after that choice; custom wording can still need manual correction. Questions depend on the requested task and supplied details. Placeholders are never facts added to the prompt. A bare “help” still needs an intended action; background alone does not supply it.
 3. Optionally choose **Add details**, or open it from **Optional tools**. Select a category, edit its field and explicitly Add it. Only added, nonblank information enters composition; unadded or removed values stay editable in this session. Suggested instructions remain optional in the same tools menu. Check the inclusion summary, then choose **Build revised prompt** whenever ready. Build rechecks the current inputs; existing missing-task, conflict and stale-proposal guards remain. Values and edited selected instructions survive rechecking and Undo; an unrelated new source starts fresh.
 4. In **Preview**, inspect and edit the proposal, then choose **Use this revision**, **Copy revision** or **Open in an AI chat**. Use replaces the draft with Undo / Restore available. Copy uses the exact preview. Browser handoff copies that same valid preview and opens a selected service; the person pastes and sends there. It does not consume the proposal. The inclusion record describes that build and is marked when inputs change or the preview is edited manually; it does not certify the content of later edits. Earlier stages and answers remain available to edit. **Copy current draft** remains available if you want to keep your wording.
-5. Open **Optional tools** for Review preferences, Answers and help, Original and Undo, Compare models, or Sources and guidelines. Exact versions, ties, settings, exclusions and source limits remain inspectable. Task-specific answer-checking questions are preparation guidance, not measured model ratings. Building a revision does not rerank models; press Review again for the adopted draft. Opening another tool is separate from copying, and the extension never inserts or submits a prompt to another site.
+5. Open **Optional tools** for added details, instructions, answers, preferences and evidence. In Beginner, choose **More tools and references** to reach Review preferences, Compare models and Sources and guidelines. Building does not rerank models; selected instruction changes mark an earlier comparison out of date until Review. Opening a browser chat never inserts or submits a prompt to its website.
 
 The current workflow can use the supplied documents without an API. It uses prepared rubric records, benchmark data and deliberately implemented checks; it does not reread or understand every document on each review. Composition organizes and lightly rephrases supplied text. Conflicting recognized template instructions change only after your explicit help-level choice. **What changed, and why?** shows the actual changes in plain language. A separate, closed **Technical data for developers** control retains the machine-readable record; it is not needed to use or understand the result.
 
@@ -50,13 +61,13 @@ See [0.13.0 fixes and retest walkthrough](REVISION_0.13.0.md), [0.12.0 changes a
 
 For direct capture, first open ChatGPT or Gemini in a normal Chrome tab and put a draft in its composer. Click the extension toolbar icon on **that source tab**, then click **Capture draft** in the wizard. Capture reads the visible composer once, without conversation history. If the tab was closed, access expired, the site changed, or the composer is ambiguous, paste the draft instead. Live-site capture still needs manual verification; see the checklist below.
 
-**Browser handoff is separate from Capture and API assistance.** A compact preview action opens a seven-service chooser. It uses fixed HTTPS web addresses and the existing preview validity checks; no prompt text is put in a URL, and no website editor is injected or submitted. The person may need to sign in, choose the available model, start New chat, paste and send. A web address does not guarantee a blank thread or exact backend. Clipboard/open failures offer deliberate recovery. No extra manifest permissions or prompt persistence are added. See [v0.16.5](REVISION_0.16.5.md) for verification and the public destination sources.
+**Browser handoff is separate from Capture and API assistance.** The preview action offers ChatGPT, Claude, Gemini, Microsoft Copilot, Perplexity, DeepSeek and Qwen. It uses fixed HTTPS addresses and the existing preview validity checks; no prompt text is put in a URL, and no website editor is injected or submitted. The person may need to sign in, choose a model, start New chat, paste and send. A website does not guarantee a blank thread or exact backend. If copying fails, a readonly field inside the dialog supports manual copy; if opening fails after a successful copy, the dialog offers a separate retry. Pending copies are retired/serialized across changed or closed previews. Handoff adds no permissions or prompt persistence. See [handoff scope and public sources](REVISION_0.16.4.md) and [the latest reminder revision](REVISION_0.16.5.md).
 
 The exact current model starts unknown. Under **Current tool & exact model**, you can enter a label or exact benchmark ID. This is your selection; it does not verify which configuration the website serves.
 
 ## Optional site reminder
 
-Under **Optional tools → Review preferences → Site reminder**, an explicit Enable action requests optional access to the seven canonical chat origins. No chat-site grant is required during installation, and the reminder starts off. After the grant, a dynamic top-frame script adds only its own compact, dismissible launcher. It does not query editors, conversations or model selectors, and does not watch typing or page mutations. Clicking it asks the background worker to open the wizard using the authenticated sender tab; it never runs Capture or Review automatically.
+Open **Optional tools**, then **More tools and references** if needed, and **Review preferences → Site reminder**. An explicit Enable action requests optional access to the seven canonical chat origins. No chat-site grant is required during installation, and the reminder starts off. After the grant, a dynamic top-frame script adds only its own compact, dismissible launcher. It does not query editors, conversations or model selectors, and does not watch typing or page mutations. Clicking it asks the background worker to open the wizard using the authenticated sender tab; it never runs Capture or Review automatically.
 
 Hide dismisses it for the loaded document, including in-page navigation and script reinjection. Turn off unregisters the reminder, removes existing widgets and withdraws only its seven optional chat-origin grants. Model-download hosts and native API access are separate. Browser withdrawal of reminder access also disables it, with no automatic permission re-request. See [v0.16.5](REVISION_0.16.5.md) for scope, verification and the manual check.
 
@@ -108,7 +119,7 @@ npm run package
 npm run save:draft -- --label before-feedback
 ```
 
-The preview runs at `http://127.0.0.1:4173`. It exercises the same local UI and engine without Chrome APIs; its saved presets use that origin's local storage. Capture requires the installed extension. Browser fixture/UI regression scripts additionally require Playwright and Chrome; use an existing installation or set `CODEX_NODE_MODULES` to the bundled Node package directory. No Playwright dependency is required to install/use the extension.
+The development preview runs at `http://127.0.0.1:4173` and exercises local review without Chrome APIs; its saved presets use that origin's local storage. Capture, automatic chat-tab opening, site reminders and native-companion operations require the installed extension. It is a development aid, not an installed-browser verification substitute. Browser fixture/UI regression scripts additionally require Playwright and Chrome; use an existing installation or set `CODEX_NODE_MODULES` to the bundled Node package directory. No Playwright dependency is required to install/use the extension.
 
 ```powershell
 node tests/capture-browser.mjs
@@ -119,7 +130,7 @@ Browser test scripts use fictional local fixtures and an isolated headless brows
 
 Reference rebuilding and review workflow: [data notes](../data/README.md), [human-reviewed assessments](../data/assessments/README.md). The importer uses only Python's standard library and preserves the original XLSX files. To rebuild after an intentional reference update: `python tools/import_reference.py`.
 
-The [manual saved-draft guide](SAVING_DRAFTS.md) explains dated copies. The release ZIP includes required reference data and the local inference runtime, but excludes downloaded model weights and Mac metadata. Models can be installed separately from the source project.
+The [manual saved-draft guide](SAVING_DRAFTS.md) explains dated copies. The release ZIP includes required reference data and the local inference runtime, but excludes downloaded model weights and Mac metadata. Models can be installed separately from the source project. The recorded v0.16.5 checks passed **567 JavaScript tests, 8 Python integrity tests and 133 syntax checks**, with 63 exact extension files and 67 Windows bundle files. These totals are software verification, not user or model-quality outcomes.
 
 ## Manual Chrome integration checklist
 
@@ -137,9 +148,15 @@ Record each site separately with Chrome version, date, page/account context and 
 
 The adapters' synthetic DOM checks and mocked background checks are separate from these live checks. Installation and `activeTab` permission lifecycle in an actual loaded extension also require a manual pass.
 
+For each of the seven browser destinations, separately record whether **Copy & open** copies the exact edited preview, opens the chosen site, and permits a deliberate New chat/paste step. Do not infer logged-in success or exact model selection from the fixed link. Then test the optional reminder: absent before Enable; no automatic capture when clicked; **×** stays hidden through in-page navigation; reload allows it again; Turn off removes it from existing tabs and after reload. Check layout, keyboard navigation and screen-reader labels on the actual presentation machine. All of these installed observations remain pending.
+
 ## Project records
 
 - [Build status and test limits](BUILD_STATUS.md)
+- [v0.16.5 optional site reminder](REVISION_0.16.5.md)
+- [v0.16.4 browser chat handoff](REVISION_0.16.4.md)
+- [v0.16.3 heuristic-review corrections](REVISION_0.16.3.md)
+- [v0.16.2 preview protection and focused practice](REVISION_0.16.2.md)
 - [v0.10 first-point recovery and optional prompt-detail form](REVISION_0.10.0.md)
 - [v0.9 guided stages and offline readiness](REVISION_0.9.0.md)
 - [v0.8 task-specific depth and optional extra refinements](REVISION_0.8.0.md)

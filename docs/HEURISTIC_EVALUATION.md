@@ -1,5 +1,7 @@
 # Heuristic inspection and proposed group walkthroughs
 
+For current v0.16.5 use and group rehearsal, start with the [user README](../README.md), [current testing guide](../codex/PROMPT_WIZARD_TESTING_GUIDE.md) and [build status](BUILD_STATUS.md). The reports below inspect their pinned historical versions. Browser handoff and the optional site reminder were added afterward and are not covered by the v0.16.2 heuristic findings or a completed human/browser study.
+
 **Latest review:** [the v0.16.2 three-reviewer evaluation](HEURISTIC_REVIEW_V0.16.2.md) records six independently raised findings consolidated into five recommendations: none at 3/3, one at 2/3 and four at 1/3. It is an AI source/semantic inspection, with no product fixes applied. The v0.4 baseline and proposed human walkthroughs below remain historical records.
 
 **Subsequent implementation:** [v0.16.3](REVISION_0.16.3.md) implements those five recommendations, with separate regression and release verification. The original evaluation remains unchanged and is not a new installed-browser or human retest.

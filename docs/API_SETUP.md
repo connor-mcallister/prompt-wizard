@@ -6,6 +6,8 @@ The wizard's local checks, questions and prompt builder work without an account 
 
 The home page separates **Set up local AI helpers** (**Runs on this computer**) from **Connect AI service**, the personal API connection described here. **Optional tools** opens extra prompt controls and explanations; it does not install either kind of AI help.
 
+**Current edition: v0.16.5.** If you only want to continue with a finished prompt on ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek or Qwen, use **Open in an AI chat → Copy & open** beside the preview. Paste and send on that site; no API key, model download or companion is needed. The optional **Site reminder** is a launcher setting under Review preferences, not an API connection. See [the README](../README.md) for these simpler routes.
+
 ## What you need
 
 - The Chrome extension loaded from a folder you will keep.
@@ -45,7 +47,7 @@ The Mac companion builds from Swift source and requires Apple's command-line dev
 3. Save it. Saving establishes local credential storage; it does not prove that the provider accepts the key or that a selected model is available.
 4. Choose that connection as your default. One connection can cover the complete review cycle. **Check connection setup** reads the local setup only; it does not make a paid test request.
 
-Use an exact model ID available to your account. A ChatGPT login or password is not an API key. Any eligible ChatGPT-linked API credits need to be activated for the API organization you use. [OpenAI API credits](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)
+Use an exact model ID available to your account. A ChatGPT login or password is not an API key. Any eligible ChatGPT-linked API credits need to be activated for the API organization you use. [OpenAI API credits benefit](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions)
 
 Hicap uses its own key and gateway. Its supported model features can differ from the provider's native API. [Hicap setup](https://docs.hicap.ai/quickstart)
 
@@ -67,6 +69,8 @@ Bring a draft and complete as much of the ordinary review as you find useful. Ch
 Choose **Preview request**, then inspect the destination, model and exact information to be sent. A separate **Send this request** action submits that request. Opening setup, adding a connection and changing settings do not submit your draft.
 
 Feedback appears one point at a time with Back and Next. Answer useful questions, select any instructions you want to include, then choose **Keep these details**. A wording proposal can be placed in the existing editable preview with **Put this in the preview**; read it before choosing the usual Use or Copy action.
+
+A response presenting the same required local task question retains that editor and answer role when kept; unrelated background questions do not supply missing intent. Build includes the kept answers and selected instructions once. If a provider paraphrases the task question, it remains an ordinary clarification, so the local task field may still need your answer. After API wording replaces a preview, **What changed, and why?** distinguishes the initial local Build from the current text rather than attributing every change to you.
 
 If you change the draft, answers, additions, help boundary, model or connection, create a fresh request preview. A response based on earlier inputs should not replace current work. Wording proposals require your review and an explicit apply action; copying or using a local revision does not automatically submit it to an AI service.
 
@@ -108,7 +112,11 @@ Remove a saved connection from **AI assistance** when you no longer want the com
 
 ## Before the demo
 
-Source checks and simulated-provider tests do not establish a successful live connection, reliable model interpretation, or secure operation on every computer. Rehearse on the actual demo machine:
+Source checks and simulated-provider tests do not establish a successful live connection, reliable model interpretation, or secure operation on every computer.
+
+The recorded v0.16.5 release passed 567 JavaScript tests, 8 Python integrity tests and 133 syntax checks. API tests use fictional requests/responses; browser handoff and reminder tests also use simulated boundaries. Those totals do not establish real credential-store operation, provider billing behavior or Mac compilation. See [build status](BUILD_STATUS.md) and [release validation](../reviews/v0.16.5/validation.json).
+
+Rehearse on the actual demo machine:
 
 1. Confirm ordinary review still works with the companion missing or unavailable.
 2. Install and connect using a dedicated test key; keep it out of recordings.
