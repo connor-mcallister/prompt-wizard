@@ -56,7 +56,7 @@ function fixture({ classify, loadWriter, rewrite } = {}) {
   session.generate(compositionInput());
   field('revised-prompt').value = session.candidate.text;
   const scope = {
-    apiAssistance: null,
+    apiAssistance: null, browserHandoff: null,
     localModelSetup: { open: (opener, featureId) => setupCalls.push({ opener, featureId }) },
     $: field, document: { querySelectorAll: () => [], createElement: () => ({ textContent: '' }) },
     navigator: { clipboard: { writeText: async text => { copied.push(text); } } },
@@ -267,4 +267,44 @@ test('late missing-writer results and installed-model load failures do not offer
   const failure = fixture({ loadWriter: async () => ({ ok: false, code: 'WRITER_LOAD_FAILED', message: 'The model could not start.' }) });
   await failure.rewrite(); assert.equal(failure.field('rewrite-setup').hidden, true);
   assert.equal(failure.counts().rewriteCalls, 0);
+});
+
+test('actual browser-handoff wiring uses the edited preview and the same validity lifecycle as Use and Copy', () => {
+  const f = fixture(), scope = f.context, refreshed = [];
+  let options;
+  scope.createBrowserHandoff = value => {
+    options = value;
+    return { sync() { refreshed.push(options.getPreview()); }, clear() {} };
+  };
+  const wiring = source.match(/^browserHandoff = createBrowserHandoff\(\{[^]*?^\}\);/m);
+  assert.ok(wiring, 'Exercise the actual wizard handoff binding');
+  vm.runInContext(wiring[0], scope);
+  const before = structuredClone(scope.revisionSession.capture());
+  assert.equal(options.getPreview().usable, true);
+  assert.equal(options.getPreview().text, f.field('revised-prompt').value);
+  assert.equal(options.getPreview().candidate, scope.revisionSession.candidate);
+  assert.deepEqual(scope.revisionSession.capture(), before, 'Reading handoff state cannot consume the proposal');
+
+  const edited = 'Explain photosynthesis using exactly one analogy.\n\nPreserve this final newline.\n';
+  f.editPreview(edited);
+  assert.equal(refreshed.at(-1).usable, true);
+  assert.equal(refreshed.at(-1).text, edited);
+  assert.equal(f.field('use-revision').disabled, false); assert.equal(f.field('copy-revision').disabled, false);
+  assert.equal(scope.history.length, 0); assert.equal(f.field('prompt').value, 'Explain photosynthesis to a beginner.');
+
+  f.field('revised-prompt').value = 'Unsynchronized text';
+  assert.equal(options.getPreview().usable, false, 'A missed input event cannot hand off text absent from the candidate');
+  f.field('revised-prompt').value = edited;
+  f.field('added-context').value = 'A newly changed audience.';
+  scope.updateRevisionState();
+  assert.equal(refreshed.at(-1).usable, false);
+  assert.equal(f.field('use-revision').disabled, true); assert.equal(f.field('copy-revision').disabled, true);
+
+  f.field('added-context').value = '';
+  f.editPreview('Give hints only because I need my own solution. Also provide the corrected code and explain how to fix it.');
+  assert.equal(options.getPreview().usable, false, 'Conflict validation also gates browser handoff');
+  f.editPreview(''); assert.equal(options.getPreview().usable, false);
+  scope.revisionSession.reset(); scope.updateRevisionState();
+  assert.equal(refreshed.at(-1).candidate, null); assert.equal(refreshed.at(-1).usable, false);
+  assert.equal(scope.history.length, 0, 'Handoff availability must not add Undo entries');
 });

@@ -30,6 +30,7 @@ import { createNativeCompanion } from './core/native-companion.js';
 import { createApiAssistance } from './ui/api-assistance.js';
 import { createTutorial } from './ui/tutorial.js';
 import { PreviewRebuildGuard } from './core/preview-rebuild.js';
+import { createBrowserHandoff } from './ui/browser-handoff.js';
 
 const $ = id => document.getElementById(id);
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -56,6 +57,7 @@ let guidanceLevel = 'beginner';
 let exampleChoice = null, returnExampleFocus = true;
 let apiAssistance = null, apiSelectedInstructions = [];
 let localModelSetup = null;
+let browserHandoff = null;
 let activeProblem = null, returnProblemFocus = true;
 const tools = createToolsDialog({ dialog: $('optional-tools-dialog'), menu: $('tools-menu'), title: $('optional-tools-title'),
   back: $('tools-back'), closeButton: $('close-tools'), panes: [...document.querySelectorAll('[data-tool-pane]')],
@@ -257,6 +259,7 @@ function updateRevisionState() {
   if ($('revision-conflict-summary').textContent !== conflictSummary) $('revision-conflict-summary').textContent = conflictSummary;
   $('use-revision').disabled = !usable;
   $('copy-revision').disabled = !usable;
+  browserHandoff?.sync();
   const availability = candidate ? previewState.summary : '';
   if ($('revision-availability').textContent !== availability) $('revision-availability').textContent = availability;
   if (analysisRecord) $('analysis-stale').hidden = analysisRecord.signature === analysisSignature();
@@ -921,6 +924,7 @@ async function capture() {
   finally { $('capture').disabled = false; }
 }
 function resetSession(announce = true) {
+  browserHandoff?.clear();
   apiAssistance?.clear(); apiSelectedInstructions = [];
   tools.close(false);
   returnExampleFocus = false; returnProblemFocus = false;
@@ -1173,6 +1177,14 @@ const tutorial = createTutorial({
   } : chrome.storage.local,
 });
 window.addEventListener('pagehide', () => tutorial.dispose());
+
+browserHandoff = createBrowserHandoff({
+  document,
+  getPreview: () => ({ candidate: revisionSession.candidate, text: $('revised-prompt').value,
+    usable: Boolean(revisionSession.candidate && revisionSession.candidate.text === $('revised-prompt').value && revisionSession.canUse(compositionInput())) }),
+  onStatus: message => status(message),
+  returnFallback: () => $('revised-prompt'),
+});
 
 apiAssistance = createApiAssistance({
   document, client: createNativeCompanion(), getGuidanceLevel: () => guidanceLevel,

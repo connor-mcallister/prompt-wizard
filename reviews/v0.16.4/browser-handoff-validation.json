@@ -1,0 +1,18 @@
+{
+  "build": "0.16.4",
+  "method": "Real controller and actual wizard binding exercised with fictional in-memory controls and clipboard/tab seams. Not an installed-browser or authenticated service walkthrough.",
+  "regressionRecord": "reviews/v0.16.4/validation.json",
+  "newRegressionTests": 17,
+  "tests": [
+    {"file": "tests/browser-destinations.test.mjs", "added": 4, "scope": "Seven frozen public HTTPS destinations, fixed address-only tab payload, rejection of arbitrary URLs/desktop protocols and deliberate handling of absent integration/tab failure"},
+    {"file": "tests/browser-handoff.test.mjs", "added": 12, "scope": "Explicit chooser, exact whitespace/edited preview, no candidate mutation, valid-only gate, modal manual-copy recovery, opening retry, concurrent clicks, stale source/identity/text/service, serialized retired clipboard writes, discard/reset, queued close and Escape"},
+    {"file": "tests/model-proposals.test.mjs", "added": 1, "scope": "Actual wizard getPreview binding, current input-handler edits, Use/Copy validation parity, missed DOM input, source staleness, conflict/empty/missing candidate, sync and no Undo mutation"}
+  ],
+  "destinations": ["chatgpt", "claude", "gemini", "copilot", "perplexity", "deepseek", "qwen"],
+  "publicSourceRecord": "reviews/v0.16.4/destination-sources.json",
+  "capture": {"supported": ["ChatGPT", "Gemini"], "existingMockTestsPassed": 9, "liveSelectors": "not_observed", "installedActiveTabLifecycle": "not_observed", "adapterExpansion": false},
+  "clipboard": {"exactCurrentPreview": "verified_with_fictional_seam", "retiredWriteSerialization": "verified_with_deferred_completion", "realPermissionAndClipboard": "not_observed", "manualFallback": "readonly_error_only_field_inside_modal"},
+  "navigation": {"transport": "chrome.tabs.create with fixed URL and active flag only", "promptInUrl": false, "automaticPaste": false, "automaticSend": false, "guaranteedBlankThread": false, "specificModelSelection": "user chooses on destination site if available"},
+  "workspace": {"sourceChangedByHandoff": false, "previewConsumed": false, "undoEntryAdded": false, "promptPersistenceAdded": false, "comparisonModelChanged": false},
+  "limits": ["Native focus, keyboard, screen-reader and short/narrow-window behavior require installed observation", "Clipboard completion outside this controller or other applications remains normal browser/OS behavior", "Opening begins only after current-copy checks; a tab request already issued cannot be canceled retroactively", "No private session, account, credential, model inference or prompt submission was used", "New-chat page state, sign-in success, account availability and downstream output quality remain unobserved", "No extension-page browser restriction bypass"]
+}

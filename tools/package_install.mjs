@@ -64,6 +64,10 @@ entries.push({ name: 'INSTALL.txt', body: Buffer.from(`PROMPT WIZARD ${version} 
   + '3. Select the extension folder inside this extracted download.\r\n'
   + `4. Open AI Librarian / Prompt Wizard and check PROTOTYPE ${version}.\r\n`
   + 'The ordinary review works without installing any models. Keep the extracted folder: Chrome reads its files.\r\n\r\n'
+  + 'CONTINUE IN A BROWSER CHAT\r\n'
+  + 'Build a revised prompt, then choose Open in an AI chat beside the preview.\r\n'
+  + 'Choose a service, then Copy & open. Sign in if needed, start New chat if it resumes an old one, and paste there.\r\n'
+  + 'You review and send on that site. No API key or companion is needed for this route.\r\n\r\n'
   + "OPTIONAL FEATURES - SET UP INSIDE CHROME\r\n"
   + "On the plugin home page, choose Set up local AI helpers (runs on this computer).\r\n"
   + "Download Understand the task (about 23 MB) or the separate optional writer (about 0.5 GB).\r\n"

@@ -8,7 +8,7 @@ Spot missing details, untangle conflicting instructions, and shape a prompt you 
 
 Drafts and previews are temporary. Copy anything you want to keep before closing or reloading the wizard tab.
 
-**Chrome extension** · **Works offline** · **Optional personal AI connection** · **Class prototype v0.16.3**
+**Chrome extension** · **Review works offline** · **Optional personal AI connection** · **Class prototype v0.16.4**
 
 [Get started](#get-started) · [Try the demo](#try-the-demo) · [Review with your group](#review-with-your-group)
 
@@ -18,13 +18,13 @@ Drafts and previews are temporary. Copy anything you want to keep before closing
 
 ## Get started
 
-All you need for ordinary review is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.16.3.zip) includes the extension and a short INSTALL.txt guide. Model setup is available on the plugin home page.
+All you need for ordinary review is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.16.4.zip) includes the extension and a short INSTALL.txt guide. Model setup is available on the plugin home page.
 
 1. **Download the project.** Extract it first if you received a ZIP.
 2. **Open Chrome's extensions page:** `chrome://extensions`.
 3. Turn on **Developer mode**, choose **Load unpacked**, and select the project's **`extension` folder**—the one containing `manifest.json`.
 4. Open **AI Librarian · Prompt Wizard** from Chrome's extensions menu. Pin it for easy access.
-5. Check that the sidebar shows **PROTOTYPE 0.16.3**.
+5. Check that the sidebar shows **PROTOTYPE 0.16.4**.
 
 No coding setup or API account is required. For an extension-only ZIP from `dist/`, select its extracted folder containing `manifest.json` instead.
 
@@ -86,14 +86,19 @@ In **Full revised prompt**, try adding a wording preference, such as:
 
 Choose **Build revised prompt** again to see the protection for edited previews. **Keep editing** retains your exact preview. Choosing to rebuild explicitly replaces it from the current draft and added details; **Undo** can restore the previous preview.
 
-Choose **Copy revision** and paste into a text editor to finish the demo.
+Choose **Copy revision** and paste into a text editor to finish the demo. To continue in a browser chat, choose **Open in an AI chat**, select a service, then **Copy & open**. On that site, sign in if needed, choose **New chat** if it resumes an old conversation, and paste your prompt. Review it there before sending. No API key or companion installation is needed for this route.
 
 | Choose… | What happens |
 | --- | --- |
 | **Copy revision** | Copies the exact preview; your draft stays unchanged. |
 | **Use this revision** | Replaces the draft inside the wizard and supports Undo. |
+| **Open in an AI chat** | Offers seven web services; copies the exact valid preview and opens the selected site. You paste and send there. |
 
-Neither action sends a prompt to an AI service. The focused Code example supplies its code and behavior so you can practice the help-boundary choice. Other optional suggestions may remain; you do not need to answer every question to finish.
+These actions do not automatically submit a prompt to an AI service. The browser action opens only the service address; it does not put prompt text in the link. You choose the actual model on that site. If copying is blocked, the dialog provides a manual copy route. The focused Code example supplies its code and behavior so you can practice the help-boundary choice. Other optional suggestions may remain; you do not need to answer every question to finish.
+
+### Bring in a draft from a chat site
+
+**Capture draft** brings an unsent draft into the wizard from **ChatGPT or Gemini only**. Type in that site's message box without sending, click this extension's toolbar button in that same tab, then choose **Capture draft** in the wizard. It reads the visible message box once. If capture is unavailable, copy and paste instead. Live capture still needs testing on the intended computer; the outbound service links do not add capture support for other sites.
 
 ## Review with your group
 
@@ -132,6 +137,6 @@ Looking for more detail?
 
 - [Technical guide](docs/TECHNICAL_GUIDE.md) — development, capture, preferences and evidence.
 - [Personal API setup](docs/API_SETUP.md) — optional connections, sharing and usage limits.
-- [Release notes](docs/REVISION_0.16.3.md) — current changes and manual checks.
+- [Release notes](docs/REVISION_0.16.4.md) — current changes and manual checks.
 - [Build status](docs/BUILD_STATUS.md) — what has been checked and what remains unverified.
 - [BERT and API design](docs/CLASSIFIER_AND_API_PLAN.md) — implementation boundaries and earlier planning.

@@ -1,4 +1,10 @@
-# Build status · AI Librarian 0.16.3
+# Build status · AI Librarian 0.16.4
+
+## Revision 0.16.4
+
+Adds **Open in an AI chat** beside a usable preview: a seven-service browser chooser, exact-preview copying, fixed HTTPS destination opening and a manual paste/send step on the chosen site. It is separate from API/model routing and leaves the draft, preview and Undo history intact. Capture help now clearly describes bringing an unsent draft in from ChatGPT or Gemini only. No new permissions, automatic submission or desktop-app handoff. See [revision and walkthrough](REVISION_0.16.4.md).
+
+**531 JavaScript tests, 8 Python integrity tests and 127 syntax checks passed.** Seventeen new checks cover destinations, controller recovery and actual wizard wiring. The extension ZIP contains 60 exact files; the Windows bundle contains 64. Execution totals and package results belong to [v0.16.4 validation](../reviews/v0.16.4/validation.json), [handoff checks](../reviews/v0.16.4/browser-handoff-validation.json), [Windows verification](../reviews/v0.16.4/windows-install-validation.json) and [companion/preservation checks](../reviews/v0.16.4/api-validation.json). Public destination checks are recorded [separately](../reviews/v0.16.4/destination-sources.json). Installed Chrome interaction, actual clipboard/focus behavior, login/new-chat success and live Capture remain unobserved; no private accounts, authenticated model calls, credential storage or native installation were exercised. Earlier verification limits remain in place.
 
 ## Revision 0.16.3
 
