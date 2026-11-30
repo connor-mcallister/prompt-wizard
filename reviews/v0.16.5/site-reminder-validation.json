@@ -1,0 +1,15 @@
+{
+  "build": "0.16.5",
+  "method": "Local source, real manager/message/controller code and classic widget script executed with fictional Chrome APIs and in-memory DOM. No installed site or permission walkthrough.",
+  "fullRegressionRecord": "reviews/v0.16.5/validation.json",
+  "newRegressionTests": 36,
+  "testFiles": [
+    {"file": "tests/site-reminder-manager.test.mjs", "added": 12, "scope": "Exact seven HTTPS origins; no default-off tab queries/injection/writes/prompts; dynamic top-frame registration; id-only removal; grant withdrawal; queued disable/registration failure; wizard-only configuration; authenticated source-only opening without capture; actual revocation event integration"},
+    {"file": "tests/site-reminder-settings.test.mjs", "added": 12, "scope": "Closed opt-in settings; direct user-gesture request; denied access; disable before removal; late grant/configuration; partial/no-op/synchronous failures and retry; HF access preservation; revoke/read/missing-API states; no initialization prompts"},
+    {"file": "tests/site-reminder-widget.test.mjs", "added": 12, "scope": "Seven hosts; strict boolean and current-grant gate; no page reads/focus; explicit open only; duplicate/late open; page dismissal through reinjection; cleanup races; own-widget error/status and event handling"}
+  ],
+  "scope": {"defaultEnabled": false, "requiredPermissionsChanged": false, "optionalChatOriginsAdded": 7, "staticContentScriptsAdded": false, "canonicalServices": ["ChatGPT", "Claude", "Gemini", "Microsoft Copilot", "Perplexity", "DeepSeek", "Qwen"]},
+  "behavior": {"automaticCapture": false, "automaticReview": false, "automaticPermissionPrompt": false, "typingOrPageMutationMonitoring": false, "promptOrConversationReadByReminder": false, "popupOrAnimation": false, "automaticFocus": false, "storedPreference": "one nonsecret boolean", "pageDismissal": "isolated script memory until document reload", "disable": "unregister, remove mounted widgets and withdraw only reminder origins", "cleanupAfterRevocation": "tab IDs only, message to this extension's existing listeners; no URL/title reading or new injection"},
+  "platformReferences": ["https://developer.chrome.com/docs/extensions/reference/api/permissions", "https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts"],
+  "limits": ["Chrome grants broad capability on the selected origins; the implemented reminder uses it only for its widget and opening the wizard", "No actual chat-site grant, signed-in page, conversation, prompt capture or submission was accessed", "Actual layout, CSS/site compatibility, keyboard/focus, screen reader and permission UI remain unobserved", "No local model inference, live provider request, credentials or installation", "Model-download permissions and API native access remain separate; existing nine Capture checks still pass"]
+}

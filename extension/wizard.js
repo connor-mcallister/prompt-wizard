@@ -31,6 +31,7 @@ import { createApiAssistance } from './ui/api-assistance.js';
 import { createTutorial } from './ui/tutorial.js';
 import { PreviewRebuildGuard } from './core/preview-rebuild.js';
 import { createBrowserHandoff } from './ui/browser-handoff.js';
+import { createSiteReminderSettings } from './ui/site-reminder.js';
 
 const $ = id => document.getElementById(id);
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -1185,6 +1186,9 @@ browserHandoff = createBrowserHandoff({
   onStatus: message => status(message),
   returnFallback: () => $('revised-prompt'),
 });
+
+const siteReminderSettings = createSiteReminderSettings({ document });
+window.addEventListener('pagehide', () => siteReminderSettings.dispose());
 
 apiAssistance = createApiAssistance({
   document, client: createNativeCompanion(), getGuidanceLevel: () => guidanceLevel,

@@ -1,4 +1,10 @@
-# Build status · AI Librarian 0.16.4
+# Build status · AI Librarian 0.16.5
+
+## Revision 0.16.5
+
+Adds an off-by-default **Site reminder** within Optional tools → Review preferences. Explicit opt-in requests access to the seven canonical chat sites, then displays a compact dismissible Librarian launcher. It opens the wizard without reading page text or running Capture/Review. Page dismissal, full Turn off, permission withdrawal and late-operation cleanup keep it optional. Required permissions and existing capture/model/API flows remain separate. See [revision and manual check](REVISION_0.16.5.md).
+
+**567 JavaScript tests, 8 Python integrity tests and 133 syntax checks passed**, including 36 new reminder checks. The extension archive contains 63 exact files; the Windows bundle contains 67. Execution results are recorded in [v0.16.5 validation](../reviews/v0.16.5/validation.json), [reminder checks](../reviews/v0.16.5/site-reminder-validation.json), [Windows bundle checks](../reviews/v0.16.5/windows-install-validation.json) and [companion/preservation checks](../reviews/v0.16.5/api-validation.json). Tests exercise fictional permission, registration, page and message boundaries; no actual site access, private page, live capture/model/API call or installation was used. Installed layout, permission prompts, keyboard/focus and screen-reader behavior still need observation.
 
 ## Revision 0.16.4
 

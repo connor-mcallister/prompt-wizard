@@ -8,7 +8,7 @@ Spot missing details, untangle conflicting instructions, and shape a prompt you 
 
 Drafts and previews are temporary. Copy anything you want to keep before closing or reloading the wizard tab.
 
-**Chrome extension** · **Review works offline** · **Optional personal AI connection** · **Class prototype v0.16.4**
+**Chrome extension** · **Review works offline** · **Optional personal AI connection** · **Class prototype v0.16.5**
 
 [Get started](#get-started) · [Try the demo](#try-the-demo) · [Review with your group](#review-with-your-group)
 
@@ -18,13 +18,13 @@ Drafts and previews are temporary. Copy anything you want to keep before closing
 
 ## Get started
 
-All you need for ordinary review is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.16.4.zip) includes the extension and a short INSTALL.txt guide. Model setup is available on the plugin home page.
+All you need for ordinary review is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.16.5.zip) includes the extension and a short INSTALL.txt guide. Model setup is available on the plugin home page.
 
 1. **Download the project.** Extract it first if you received a ZIP.
 2. **Open Chrome's extensions page:** `chrome://extensions`.
 3. Turn on **Developer mode**, choose **Load unpacked**, and select the project's **`extension` folder**—the one containing `manifest.json`.
 4. Open **AI Librarian · Prompt Wizard** from Chrome's extensions menu. Pin it for easy access.
-5. Check that the sidebar shows **PROTOTYPE 0.16.4**.
+5. Check that the sidebar shows **PROTOTYPE 0.16.5**.
 
 No coding setup or API account is required. For an extension-only ZIP from `dist/`, select its extracted folder containing `manifest.json` instead.
 
@@ -100,6 +100,12 @@ These actions do not automatically submit a prompt to an AI service. The browser
 
 **Capture draft** brings an unsent draft into the wizard from **ChatGPT or Gemini only**. Type in that site's message box without sending, click this extension's toolbar button in that same tab, then choose **Capture draft** in the wizard. It reads the visible message box once. If capture is unavailable, copy and paste instead. Live capture still needs testing on the intended computer; the outbound service links do not add capture support for other sites.
 
+### A quiet reminder on chat pages · optional
+
+Want a small shortcut on those sites? Open **Optional tools**, choose **More tools and references** if needed, then **Review preferences → Site reminder → Enable**. Chrome asks for optional access to the seven supported chat sites. It starts off; ordinary review and the toolbar button work without enabling it.
+
+The small **Librarian** button opens the wizard. It does not read your draft, start a review or submit anything. There are no pop-ups, animation or reminders triggered by typing. Its **×** hides it for that loaded page; it stays hidden through in-page navigation and reinjection until you reload. **Turn off** in the same settings removes the buttons and withdraws this reminder's optional site access.
+
 ## Review with your group
 
 Try another example category or a fictional request of your own. As you explore, consider:
@@ -137,6 +143,6 @@ Looking for more detail?
 
 - [Technical guide](docs/TECHNICAL_GUIDE.md) — development, capture, preferences and evidence.
 - [Personal API setup](docs/API_SETUP.md) — optional connections, sharing and usage limits.
-- [Release notes](docs/REVISION_0.16.4.md) — current changes and manual checks.
+- [Release notes](docs/REVISION_0.16.5.md) — current changes and manual checks.
 - [Build status](docs/BUILD_STATUS.md) — what has been checked and what remains unverified.
 - [BERT and API design](docs/CLASSIFIER_AND_API_PLAN.md) — implementation boundaries and earlier planning.

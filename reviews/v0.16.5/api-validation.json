@@ -1,0 +1,35 @@
+{
+  "build": "0.16.5",
+  "validatedAt": "2026-11-30T22:26:00.759872+00:00",
+  "companions": [
+    {
+      "platform": "windows",
+      "archive": "dist/prompt-wizard-companion-windows-0.16.5.zip",
+      "sha256": "c7f16c6e0754db4ad8dd40427023f70795720bd6b033f8a8d4ab6b1c8807287d",
+      "files": 5,
+      "crc": "pass",
+      "sourceBytes": "pass",
+      "exactFileSet": "pass"
+    },
+    {
+      "platform": "macos",
+      "archive": "dist/prompt-wizard-companion-macos-0.16.5.zip",
+      "sha256": "bc8ecf7619186200daedfd7472a480629e31c1b73c5eedaabbd39e2f716258ca",
+      "files": 4,
+      "crc": "pass",
+      "sourceBytes": "pass",
+      "exactFileSet": "pass"
+    }
+  ],
+  "preservedOriginalFiles": 1189,
+  "priorSavedMilestoneFilesVerified": 399,
+  "preservedInspectionFiles": 15,
+  "requiredPermissionsUnchanged": true,
+  "optionalChatOriginsAdded": 7,
+  "realSiteGrantExercised": false,
+  "referenceSnapshotUnchanged": true,
+  "liveApiRequest": "not_executed",
+  "credentialStoreAccess": "not_executed",
+  "nativeInstallation": "not_executed",
+  "macCompilation": "not_executed"
+}
