@@ -3,7 +3,7 @@ import { sanitizePreferences } from './review.js';
 import { composePrompt, inspectPromptConflict } from './compose.js';
 import { validateRewrite } from './rewriter.js';
 import { analyzePrompt } from './analyze.js';
-import { API_MODEL_PATTERN, companionError } from './native-companion.js';
+import { isApiProviderModel, geminiModelId, companionError } from './native-companion.js';
 
 export const API_POLICY_VERSION = '1';
 export const API_STAGES = Object.freeze([
@@ -12,9 +12,19 @@ export const API_STAGES = Object.freeze([
   { id: 'rewrite', label: 'Suggest better wording', description: 'Propose a clearer prompt using your current details and boundaries.' },
 ]);
 export const API_PROVIDERS = Object.freeze({
-  openai: { label: 'OpenAI', endpoint: 'https://api.openai.com/v1/responses' },
-  hicap: { label: 'Hicap', endpoint: 'https://api.hicap.ai/v1/chat/completions' },
+  openai: Object.freeze({ label: 'OpenAI (ChatGPT models)', endpoint: 'https://api.openai.com/v1/responses' }),
+  gemini: Object.freeze({ label: 'Google Gemini', endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/' }),
+  hicap: Object.freeze({ label: 'Hicap', endpoint: 'https://api.hicap.ai/v1/chat/completions' }),
 });
+
+/** Fixed destination rebuilt for every preview; credentials are added natively. */
+export function apiEndpoint(provider, model) {
+  if (!Object.hasOwn(API_PROVIDERS, provider)) throw new Error('Choose a supported API service.');
+  if (!isApiProviderModel(provider, model)) throw new Error('Enter the exact model ID from your service.');
+  return provider === 'gemini'
+    ? `${API_PROVIDERS.gemini.endpoint}${encodeURIComponent(geminiModelId(model))}:generateContent`
+    : API_PROVIDERS[provider].endpoint;
+}
 const canonical = value => JSON.stringify(stable(value));
 const copy = value => JSON.parse(JSON.stringify(value));
 function stable(value) { return Array.isArray(value) ? value.map(stable) : value && typeof value === 'object'
@@ -72,14 +82,14 @@ function stageRules(stage) {
 }
 
 export function buildApiPreview({ input = {}, connection, model, stage = 'interpret', findings = [], guidanceLevel = 'beginner' } = {}) {
-  if (!connection || !/^[a-zA-Z0-9_-]{1,80}$/.test(connection.id ?? '') || !API_PROVIDERS[connection.provider]) throw new Error('Choose a saved personal API connection first.');
+  if (!connection || !/^[a-zA-Z0-9_-]{1,80}$/.test(connection.id ?? '') || !Object.hasOwn(API_PROVIDERS, connection.provider)) throw new Error('Choose a saved personal API connection first.');
   if (!API_STAGES.some(item => item.id === stage)) throw new Error('Choose one API help task.');
   const selectedModel = model ?? connection.model;
-  if (!API_MODEL_PATTERN.test(selectedModel ?? '')) throw new Error('Enter the exact model ID from your service.');
+  const endpoint = apiEndpoint(connection.provider, selectedModel);
   const snapshot = apiSnapshot(input, findings, guidanceLevel);
   if (!snapshot.prompt.trim()) throw new Error('Add a draft before asking for API help.');
   const destination = { connectionId: connection.id, label: text(connection.label, 60), provider: connection.provider,
-    model: selectedModel, stage, endpoint: API_PROVIDERS[connection.provider].endpoint };
+    model: selectedModel, stage, endpoint };
   const request = { policyVersion: API_POLICY_VERSION, system: `${API_BASIC_RULES}\n${stageRules(stage)}`, input: JSON.stringify(snapshot, null, 2), maxOutputTokens: 1600 };
   if (request.input.length > 32000) throw new Error('The combined draft, answers and feedback exceed the API request limit. Shorten them before previewing again.');
   const frozen = { destination, request };

@@ -1,0 +1,156 @@
+{
+  "build": "0.16.8",
+  "dateLocal": "2026-12-02",
+  "startingSource": {
+    "version": "0.16.7",
+    "branch": "working-draft",
+    "commit": "74a27334994d4ffe527766988b9bd5182986217a",
+    "uncommittedChanges": true
+  },
+  "node": {
+    "tests": 633,
+    "pass": 633,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "networkScope": "Windows installer cases used a temporary loopback fixture."
+  },
+  "windowsNative": {
+    "compiled": true,
+    "pureChecks": 88,
+    "noCredentialsStateNetworkOrInstallation": true
+  },
+  "python": {
+    "tests": 8,
+    "pass": 8,
+    "sourceImportConsistency": "pass"
+  },
+  "syntax": {
+    "files": 139,
+    "pass": 139
+  },
+  "connectedChrome": {
+    "wizardTabListed": true,
+    "installedExtensionURLBlocked": true,
+    "installedPageAccessed": false
+  },
+  "browserFixtures": {
+    "autofill": {
+      "checks": 25,
+      "pass": 25,
+      "scope": "Fictional composers and eight adapter shapes."
+    },
+    "accessibility": {
+      "viewportsCssPixels": [
+        320,
+        430
+      ],
+      "modelVariants": [
+        "fictional short ID",
+        "120-character ID"
+      ],
+      "checksPerVariant": 12,
+      "assertions": [
+        "No tested horizontal overflow",
+        "First seven actual Tab stops visible with a focus indicator and clear of the header",
+        "Associated guidance, draft, preview and API answer labels",
+        "Dialog and result focus with Escape returning to opener",
+        "Request preview made no review call, explicit Send made one mocked call",
+        "No page errors or attempted external requests"
+      ],
+      "fixture": "accessibility-browser.mjs",
+      "isolatedChromeVersion": "157.0.8103.79"
+    }
+  },
+  "baseline": {
+    "restrictedNode": {
+      "tests": 622,
+      "pass": 615,
+      "fail": 5,
+      "skipped": 2,
+      "cause": "Windows loopback and filesystem link restrictions."
+    },
+    "windowsInstallerFixtureRetry": {
+      "pass": 8,
+      "fail": 0
+    }
+  },
+  "limits": [
+    "No optional extras installed, credential store accessed, paid calls made or real inference run.",
+    "No live signed-in browser handoff, Capture or autofill.",
+    "No screen-reader validation, actual browser zoom check or installed wizard layout observation.",
+    "Mac source packaged but uncompiled."
+  ],
+  "manifestUnchangedExceptVersion": true,
+  "packages": [
+    {
+      "file": "dist/ai-librarian-0.16.8.zip",
+      "files": 66,
+      "sha256": "54e7422206614635a1febbc50a85ec78968090bf76eca7b2ddb6df5301211eaa",
+      "crc": "pass",
+      "exactCurrentFiles": "pass"
+    },
+    {
+      "file": "dist/prompt-wizard-windows-0.16.8.zip",
+      "files": 70,
+      "sha256": "b8cddfcb1a51443c81fd9ff662e6bc4ce43be2605f85544cb1cfee08368e231b",
+      "crc": "pass",
+      "exactCurrentFiles": "pass"
+    },
+    {
+      "file": "dist/prompt-wizard-companion-windows-0.16.8.zip",
+      "files": 5,
+      "sha256": "0ee7c757f8f740c31f89cf37c2c978686edb22a7ff8fa60815905b22a51f54fa",
+      "crc": "pass",
+      "exactCurrentFiles": "pass"
+    },
+    {
+      "file": "dist/prompt-wizard-companion-macos-0.16.8.zip",
+      "files": 4,
+      "sha256": "5c8123a2be446a09b8ad1e3fe47ea2664601d5c4a05838ae3a71fa375545572a",
+      "crc": "pass",
+      "exactCurrentFiles": "pass"
+    }
+  ],
+  "docs": {
+    "localLinksChecked": 337,
+    "missing": []
+  },
+  "preservation": {
+    "historicalWorkingFilesUnchanged": 231,
+    "changedHistoricalWorkingFiles": [],
+    "changedOldSnapshotManifests": [],
+    "protectedManifestFiles": 6562,
+    "sourceSnapshots": 15,
+    "mismatches": [],
+    "selectedCoreAndIntegrationFilesIdenticalToV0167": [
+      "extension/background.js",
+      "extension/capture.js",
+      "extension/site-reminder.js",
+      "extension/data/reference.json",
+      "extension/core/analyze.js",
+      "extension/core/compose.js",
+      "extension/core/classifier.js",
+      "extension/core/embedder.js",
+      "extension/core/generator.js",
+      "extension/core/rewriter.js",
+      "extension/core/browser-models.js",
+      "extension/core/chat-autofill-client.js",
+      "extension/core/chat-autofill.js",
+      "extension/core/browser-handoff.js",
+      "extension/core/api-review.js",
+      "extension/core/site-reminder.js",
+      "extension/core/revision-session.js",
+      "extension/ui/browser-handoff.js",
+      "extension/ui/site-reminder.js"
+    ]
+  },
+  "verifiedAtUTC": "2026-12-02T05:53:38.479341+00:00",
+  "reviewEvidence": {
+    "accessibility-browser.log": "b1138c5eeb678a9713e33cb8c1c92c48fbbbfa3e05e317090119e1880f679882",
+    "accessibility-browser.mjs": "194f26413187b509b781a80b37313089db920a4084112644092aeb7edc203df1",
+    "autofill-browser.log": "160abc2c74d06dce2c7b15cc3b292d06a3e7a2fab66ba3a53dab64ca57595961",
+    "node-tests.log": "2ac0e052bd95b6107f51db74d00e25c412d6640fe190cfbf8e8040fbdf9f68cd",
+    "syntax.json": "92e6e071cddf70a1749eae3d71fab3811f0ce61d4457b5ceacb235aa659a3702"
+  }
+}

@@ -1,0 +1,31 @@
+AI Librarian / Prompt Wizard version history
+
+0.1.0 — Initial Chrome prototype with local prompt review, saved model-comparison evidence, preference presets, editable additions, and one-time draft capture on ChatGPT and Gemini.
+0.2.0 — Added full local prompt composition from the draft and selected details, with an editable preview, explicit Use, Copy and Discard actions, and protection against using a stale preview.
+0.3.0 — Linked findings to the project’s review criteria, added diagnosis-only, hints-only and full-answer choices, and blocked Use when conflicting help instructions remained.
+0.4.0 — Replaced technical result dumps with readable explanations, comparison tables, source cards and before-and-after edits. Kept underlying data available through an optional developer view.
+0.5.0 — Addressed the earlier heuristic review with safer draft replacement and reset, workspace Undo, clearer stale-result and evidence notices, and better dialog and focus feedback.
+0.6.0 — Expanded to 21 local text checks, separated missing-task blockers from advisory suggestions, and documented how all 167 supplied criteria relate to prompt checks, workflow controls or external evidence.
+0.7.0 — Put each flagged point and its answer in one card. Prioritized the first refinements and fixed recognition of the brainstorming request used in testing.
+0.7.1 — Updated the built-in example to use the supplied four-paragraph school-project prompt.
+0.7.2 — Fixed a false conflict between asking for hints and mentioning “my own solution.” Current preview checks still block genuine conflicts and show the relevant wording.
+0.8.0 — Expanded to 47 checks across 13 task profiles and offered task-specific questions and optional editable instructions.
+0.9.0 — Introduced the guided Draft, Refine and Preview flow, with one active point at a time, Back and Next, and retained answers available for editing.
+0.10.0 — Opened new reviews at the highest-priority point and added seven optional prompt details, including audience, answer format, limits and evidence.
+0.11.0 — Moved optional details outside the findings sequence, added an Optional tools menu, and showed which selected details went into the initial build.
+0.12.0 — Added Beginner, Intermediate and Experienced explanations, categorized practice examples, and a direct route from conflict excerpts to the wording that needs attention.
+0.13.0 — Continued from the contributed local-model version in Working Draft. Hardened MiniLM task and local writing proposal freshness, improved preservation checks, and added verified dated source snapshots.
+0.13.1 — Added double-click Windows installers for the optional models and the first Windows setup bundle.
+0.14.0 — Added guided browser downloads for the optional local models, with progress, cancellation, retry, removal and file-integrity checks.
+0.15.0 — Added optional personal OpenAI and Hicap API assistance through a native companion, with OS credential storage, an exact request preview, explicit Send and per-task connection/model choices.
+0.16.0 — Added a skippable, replayable Quick tour and a direct setup path when the optional local writer was missing.
+0.16.1 — Corrected the Chrome storage permission declaration for optional model downloads.
+0.16.2 — Asked before rebuilding an edited preview, clarified that drafts and previews are temporary, and made practice examples easier to preview. A separate three-reviewer inspection of this version recorded five recommendations.
+0.16.3 — Implemented those recommendations across task interpretation, input preservation, stale model comparisons, reuse of a matching API clarification, and initial-build explanations.
+0.16.4 — Added browser chat handoff to seven services, with exact preview copying and manual paste and sending.
+0.16.5 — Added the opt-in site reminder for seven chat sites. A refresh under the same version updated the tour, setup and rehearsal documentation, and installer text.
+0.16.6 — Added Grok to browser handoff and optional protected autofill for an empty chat box. The same-version demo refresh clarified status messages and the Windows-first recording plan.
+0.16.7 — Added direct Google Gemini API assistance alongside OpenAI and Hicap and aligned private-file exclusions across packages and saved drafts. Personal connection choices stayed local to each installation.
+0.16.8 — Fixed preview, Undo and stale-rebuild handling, guarded against late API and clipboard feedback, and strengthened the check for an empty chat box. Improved keyboard focus, labels, contrast and narrow-dialog layout.
+
+The saved 0.16.8 milestone contains one Chrome extension archive for each of these 27 numbered versions. The build record distinguishes software and fictional-page checks from pending live model, credential-store, signed-in browser and Mac checks.

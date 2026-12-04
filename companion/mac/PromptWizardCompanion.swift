@@ -14,9 +14,20 @@ let root = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponen
 let stateFile = root.appendingPathComponent("state.json")
 let manifestFile = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/Google/Chrome/NativeMessagingHosts/" + hostName + ".json")
 let modelPattern = "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,119}$"
+let geminiModelPattern = "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$"
 let idPattern = "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
 func today() -> String { let format = DateFormatter(); format.locale = Locale(identifier: "en_US_POSIX"); format.timeZone = TimeZone(secondsFromGMT: 0); format.dateFormat = "yyyy-MM-dd"; return format.string(from: Date()) }
 func matches(_ value: String, _ expression: String) -> Bool { value.range(of: expression, options: .regularExpression) != nil }
+func geminiModelId(_ model: String) -> String? {
+  guard model.utf16.count <= 120, !model.contains("\r"), !model.contains("\n"), !model.contains("\0") else { return nil }
+  let name = model.hasPrefix("models/") ? String(model.dropFirst(7)) : model
+  guard let range = name.range(of: geminiModelPattern, options: .regularExpression), range.lowerBound == name.startIndex, range.upperBound == name.endIndex else { return nil }
+  return name
+}
+func validProviderModel(_ provider: String, _ model: String) -> Bool {
+  return ["openai", "gemini", "hicap"].contains(provider) && model.utf16.count <= 120 && matches(model, modelPattern)
+    && (provider != "gemini" || geminiModelId(model) != nil)
+}
 func string(_ object: [String: Any], _ key: String, _ max: Int) throws -> String { guard let value = object[key] as? String, value.utf16.count <= max else { throw Failure(code: "invalid_request") }; return value }
 func integer(_ value: Any?) -> Int? { guard let number = value as? NSNumber, CFGetTypeID(number) != CFBooleanGetTypeID(), number.doubleValue == Double(number.intValue) else { return nil }; return number.intValue }
 func only(_ object: [String: Any], _ keys: Set<String>) throws { guard Set(object.keys).isSubset(of: keys) else { throw Failure(code: "invalid_request") } }
@@ -62,7 +73,7 @@ func load() throws -> SavedState {
     let data = try Data(contentsOf: stateFile); guard data.count <= 524288 else { throw Failure(code: "state_error") }
     var state = try JSONDecoder().decode(SavedState.self, from: data)
     guard state.schemaVersion == 1, state.connections.count <= 8, state.recent.count <= 1000, (0...1000).contains(state.usage.limit), state.usage.used >= 0, matches(state.usage.day, "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"), Set(state.connections.map { $0.id }).count == state.connections.count else { throw Failure(code: "state_error") }
-    for c in state.connections { guard matches(c.id, idPattern), ["openai", "hicap"].contains(c.provider), matches(c.model, modelPattern), !c.label.isEmpty, c.label.utf16.count <= 60 else { throw Failure(code: "state_error") } }
+    for c in state.connections { guard matches(c.id, idPattern), validProviderModel(c.provider, c.model), !c.label.isEmpty, c.label.utf16.count <= 60 else { throw Failure(code: "state_error") } }
     for id in state.recent { guard matches(id, idPattern) else { throw Failure(code: "state_error") } }
     if today() > state.usage.day { state.usage.day = today(); state.usage.used = 0 }
     return state
@@ -88,17 +99,21 @@ func configure(_ previous: Connection?, _ dailyLimit: Int) throws -> (Connection
   let alert = NSAlert(); alert.messageText = "Save your API connection"; alert.informativeText = "Your key is saved in macOS Keychain. The extension does not receive it. Requests go directly to your selected service. Saving does not make a paid test request."
   alert.addButton(withTitle: "Save connection"); alert.addButton(withTitle: "Cancel")
   let stack = NSStackView(); stack.orientation = .vertical; stack.alignment = .leading; stack.spacing = 7; stack.frame = NSRect(x: 0, y: 0, width: 440, height: 290)
-  let provider = NSPopUpButton(frame: NSRect(x: 0, y: 0, width: 440, height: 25)); provider.addItems(withTitles: ["OpenAI", "Hicap"]); provider.selectItem(at: previous?.provider == "hicap" ? 1 : 0); provider.isEnabled = previous == nil
+  let providerIds = ["openai", "gemini", "hicap"]
+  let provider = NSPopUpButton(frame: NSRect(x: 0, y: 0, width: 440, height: 25)); provider.addItems(withTitles: ["OpenAI (ChatGPT models)", "Google Gemini", "Hicap (multiple models)"]); provider.selectItem(at: previous.flatMap { providerIds.firstIndex(of: $0.provider) } ?? 0); provider.isEnabled = previous == nil
   let label = NSTextField(string: previous?.label ?? "My AI connection"), model = NSTextField(string: previous?.model ?? ""), key = NSSecureTextField(string: ""), limit = NSTextField(string: String(dailyLimit))
   for (title, field) in [("Service", provider as NSView), ("Connection name", label as NSView), ("Exact model ID from your service", model as NSView), (previous == nil ? "API key" : "Replacement key (blank keeps saved key)", key as NSView), ("Maximum attempts/day (UTC), 0–1000", limit as NSView)] {
+    field.setAccessibilityLabel(title)
     stack.addArrangedSubview(NSTextField(labelWithString: title)); stack.addArrangedSubview(field); field.widthAnchor.constraint(equalToConstant: 440).isActive = true
   }
   alert.accessoryView = stack
   while true {
     guard alert.runModal() == .alertFirstButtonReturn else { throw Failure(code: "cancelled") }
     let secret = key.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !label.stringValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, label.stringValue.utf16.count <= 60, matches(model.stringValue, modelPattern), secret.utf16.count <= 2048, !secret.contains("\n"), !secret.contains("\r"), !secret.contains("\0"), (previous != nil || !secret.isEmpty), let cap = Int(limit.stringValue), (0...1000).contains(cap) else { alert.informativeText = "Check the connection name, exact model ID, key and daily allowance (0–1000)."; continue }
-    let connection = Connection(id: previous?.id ?? UUID().uuidString.lowercased(), label: label.stringValue.trimmingCharacters(in: .whitespacesAndNewlines), provider: provider.indexOfSelectedItem == 0 ? "openai" : "hicap", model: model.stringValue)
+    guard providerIds.indices.contains(provider.indexOfSelectedItem) else { throw Failure(code: "invalid_request") }
+    let selectedProvider = providerIds[provider.indexOfSelectedItem]
+    guard !label.stringValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, label.stringValue.utf16.count <= 60, validProviderModel(selectedProvider, model.stringValue), secret.utf16.count <= 2048, !secret.contains("\n"), !secret.contains("\r"), !secret.contains("\0"), (previous != nil || !secret.isEmpty), let cap = Int(limit.stringValue), (0...1000).contains(cap) else { alert.informativeText = "Check the connection name, exact model ID, key and daily allowance (0–1000). Gemini accepts an ID or models/ID."; continue }
+    let connection = Connection(id: previous?.id ?? UUID().uuidString.lowercased(), label: label.stringValue.trimmingCharacters(in: .whitespacesAndNewlines), provider: selectedProvider, model: model.stringValue)
     key.stringValue = ""; return (connection, secret, cap)
   }
 }
@@ -111,9 +126,25 @@ final class BoundedRequest: NSObject, URLSessionDataDelegate, URLSessionTaskDele
 }
 func extract(_ body: [String: Any], _ provider: String) throws -> String {
   var text = ""
-  if provider == "hicap" {
+  if provider == "gemini" {
+    if let feedbackValue = body["promptFeedback"] {
+      guard let feedback = feedbackValue as? [String: Any], feedback["blockReason"] == nil || feedback["blockReason"] as? String == "BLOCK_REASON_UNSPECIFIED" else { throw Failure(code: "malformed_response") }
+    }
+    guard let candidates = body["candidates"] as? [[String: Any]], candidates.count == 1,
+      candidates[0]["finishReason"] as? String == "STOP", let content = candidates[0]["content"] as? [String: Any],
+      content["role"] as? String == "model", let parts = content["parts"] as? [[String: Any]], !parts.isEmpty else { throw Failure(code: "malformed_response") }
+    for part in parts {
+      guard Set(part.keys).isSubset(of: ["text", "thought", "thoughtSignature"]), let value = part["text"] as? String else { throw Failure(code: "malformed_response") }
+      if let thought = part["thought"] {
+        guard let flag = thought as? NSNumber, CFGetTypeID(flag) == CFBooleanGetTypeID(), !flag.boolValue else { throw Failure(code: "malformed_response") }
+      }
+      if let signature = part["thoughtSignature"], !(signature is String) { throw Failure(code: "malformed_response") }
+      // Signature metadata is never exposed as model feedback or retained.
+      text += value; guard text.utf16.count <= 32000 else { throw Failure(code: "malformed_response") }
+    }
+  } else if provider == "hicap" {
     guard let choices = body["choices"] as? [[String: Any]], choices.count == 1, choices[0]["finish_reason"] as? String == "stop", let message = choices[0]["message"] as? [String: Any], message["refusal"] == nil || message["refusal"] is NSNull, let content = message["content"] as? String else { throw Failure(code: "malformed_response") }; text = content
-  } else {
+  } else if provider == "openai" {
     guard body["status"] as? String == "completed", let output = body["output"] as? [[String: Any]] else { throw Failure(code: "malformed_response") }
     for item in output where item["type"] as? String == "message" {
       for part in item["content"] as? [[String: Any]] ?? [] {
@@ -121,16 +152,31 @@ func extract(_ body: [String: Any], _ provider: String) throws -> String {
         if part["type"] as? String == "output_text" { text += part["text"] as? String ?? "" }
       }
     }
-  }
+  } else { throw Failure(code: "malformed_response") }
   guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, text.utf16.count <= 32000 else { throw Failure(code: "malformed_response") }; return text
 }
+struct ProviderRequest { let endpoint: String; let header: String; let prefix: String; let body: [String: Any] }
+// Formatting never accepts a key or an arbitrary URL; secrets are added only
+// to the fixed service header immediately before dispatch.
+func buildProviderRequest(_ provider: String, _ model: String, _ input: [String: Any]) throws -> ProviderRequest {
+  guard validProviderModel(provider, model) else { throw Failure(code: "invalid_request") }
+  if provider == "gemini" {
+    guard let name = geminiModelId(model) else { throw Failure(code: "invalid_request") }
+    return ProviderRequest(endpoint: "https://generativelanguage.googleapis.com/v1beta/models/" + name + ":generateContent", header: "x-goog-api-key", prefix: "", body: [
+      "systemInstruction": ["parts": [["text": input["system"]!]]],
+      "contents": [["role": "user", "parts": [["text": input["input"]!]]]],
+      "generationConfig": ["maxOutputTokens": input["maxOutputTokens"]!, "responseMimeType": "application/json"]
+    ])
+  }
+  if provider == "openai" {
+    return ProviderRequest(endpoint: "https://api.openai.com/v1/responses", header: "Authorization", prefix: "Bearer ", body: ["model": model, "instructions": input["system"]!, "input": input["input"]!, "max_output_tokens": input["maxOutputTokens"]!, "store": false])
+  }
+  return ProviderRequest(endpoint: "https://api.hicap.ai/v1/chat/completions", header: "api-key", prefix: "", body: ["model": model, "messages": [["role": "system", "content": input["system"]!], ["role": "user", "content": input["input"]!]], "max_tokens": input["maxOutputTokens"]!, "stream": false])
+}
 func send(_ connection: Connection, _ model: String, _ key: String, _ input: [String: Any]) throws -> [String: Any] {
-  let endpoint = connection.provider == "openai" ? "https://api.openai.com/v1/responses" : "https://api.hicap.ai/v1/chat/completions"
-  let body: [String: Any] = connection.provider == "openai"
-    ? ["model": model, "instructions": input["system"]!, "input": input["input"]!, "max_output_tokens": input["maxOutputTokens"]!, "store": false]
-    : ["model": model, "messages": [["role": "system", "content": input["system"]!], ["role": "user", "content": input["input"]!]], "max_tokens": input["maxOutputTokens"]!, "stream": false]
-  var request = URLRequest(url: URL(string: endpoint)!, timeoutInterval: 90); request.httpMethod = "POST"; request.httpBody = try JSONSerialization.data(withJSONObject: body); request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-  request.setValue(connection.provider == "openai" ? "Bearer " + key : key, forHTTPHeaderField: connection.provider == "openai" ? "Authorization" : "api-key")
+  let plan = try buildProviderRequest(connection.provider, model, input)
+  var request = URLRequest(url: URL(string: plan.endpoint)!, timeoutInterval: 90); request.httpMethod = "POST"; request.httpBody = try JSONSerialization.data(withJSONObject: plan.body); request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+  request.setValue(plan.prefix + key, forHTTPHeaderField: plan.header)
   let delegate = BoundedRequest(), configuration = URLSessionConfiguration.ephemeral; configuration.httpShouldSetCookies = false; configuration.urlCache = nil; configuration.timeoutIntervalForRequest = 90; configuration.timeoutIntervalForResource = 90
   let session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil); let task = session.dataTask(with: request); task.resume()
   defer { session.invalidateAndCancel() }
@@ -141,7 +187,7 @@ func send(_ connection: Connection, _ model: String, _ key: String, _ input: [St
   if (400..<500).contains(response.statusCode) { throw Failure(code: "provider_request") }
   guard (200..<300).contains(response.statusCode), !delegate.failed, let result = try JSONSerialization.jsonObject(with: delegate.data) as? [String: Any] else { throw Failure(code: "provider_unavailable") }
   var value: [String: Any] = ["text": try extract(result, connection.provider), "provider": connection.provider, "model": model]
-  if let served = result["model"] as? String, matches(served, modelPattern) { value["servedModel"] = served }
+  if let served = result[connection.provider == "gemini" ? "modelVersion" : "model"] as? String, validProviderModel(connection.provider, served) { value["servedModel"] = served }
   return value
 }
 func locked<T>(_ action: () throws -> T) throws -> T {
@@ -164,6 +210,7 @@ func dispatch(_ message: [String: Any]) throws -> [String: Any] {
     }
     guard let connection = state.connections.first(where: { $0.id == message["connectionId"] as? String }) else { throw Failure(code: "missing_connection") }
     if action == "remove" { try deleteKey(connection.id); state.connections.removeAll { $0.id == connection.id }; remember(&state, id); try save(state); return status(state) }
+    guard validProviderModel(connection.provider, message["model"] as! String) else { throw Failure(code: "invalid_request") }
     guard state.usage.used < state.usage.limit else { throw Failure(code: "limit") }
     let key = try readKey(connection.id); state.usage.used += 1; remember(&state, id); try save(state)
     var result = try send(connection, message["model"] as! String, key, message["request"] as! [String: Any]); result["usage"] = ["used": state.usage.used, "limit": state.usage.limit, "day": state.usage.day]; return result
@@ -175,10 +222,41 @@ func errorMessage(_ code: String) -> String {
 func main() throws {
   let args = Array(CommandLine.arguments.dropFirst())
   if args == ["--self-test"] {
+    var checks = 0
+    func check(_ value: Bool) throws { guard value else { throw Failure(code: "self_test") }; checks += 1 }
     try validate(["version": 1, "id": "11111111-1111-1111-1111-111111111111", "action": "status"])
     let text = try extract(["status": "completed", "output": [["type": "message", "content": [["type": "output_text", "text": "hello"]]]]], "openai")
-    guard text == "hello" else { throw Failure(code: "self_test") }
-    print("PASS macOS companion pure validation/response checks; no state, credentials or network used."); return
+    try check(text == "hello")
+    try check(validProviderModel("openai", "model/example-1") && validProviderModel("hicap", "model/example-1"))
+    try check(validProviderModel("gemini", "gemini-fixture") && validProviderModel("gemini", "models/gemini-fixture"))
+    try check(!validProviderModel("other", "gemini-fixture"))
+    let input: [String: Any] = ["system": "A rule", "input": "A fictional prompt", "maxOutputTokens": 1600]
+    for model in ["", "models/", "models/models/test", "../bad", "models/../bad", "gemini/other", "gemini:other", "gemini?key=bad", "gemini#bad", "gemini\n", "gemini\r", "gemini\0", "gemini\u{2028}", String(repeating: "x", count: 121)] {
+      try check(!validProviderModel("gemini", model))
+      var refused = false; do { _ = try buildProviderRequest("gemini", model, input) } catch { refused = true }; try check(refused)
+    }
+    let plan = try buildProviderRequest("gemini", "models/gemini-fixture", input)
+    try check(plan.endpoint == "https://generativelanguage.googleapis.com/v1beta/models/gemini-fixture:generateContent" && plan.header == "x-goog-api-key" && plan.prefix.isEmpty)
+    let instruction = plan.body["systemInstruction"] as? [String: Any], contents = plan.body["contents"] as? [[String: Any]], config = plan.body["generationConfig"] as? [String: Any]
+    try check((instruction?["parts"] as? [[String: Any]])?.first?["text"] as? String == "A rule")
+    try check(contents?.first?["role"] as? String == "user" && (contents?.first?["parts"] as? [[String: Any]])?.first?["text"] as? String == "A fictional prompt")
+    try check(integer(config?["maxOutputTokens"]) == 1600 && config?["responseMimeType"] as? String == "application/json" && plan.body.count == 3 && config?.count == 2)
+    let openai = try buildProviderRequest("openai", "model/example-1", input), hicap = try buildProviderRequest("hicap", "model/example-1", input)
+    try check(openai.endpoint == "https://api.openai.com/v1/responses" && openai.header == "Authorization" && openai.prefix == "Bearer ")
+    try check(hicap.endpoint == "https://api.hicap.ai/v1/chat/completions" && hicap.header == "api-key" && hicap.prefix.isEmpty)
+    func gemini(_ reason: String, _ parts: [[String: Any]]) -> [String: Any] { return ["candidates": [["finishReason": reason, "content": ["role": "model", "parts": parts]]]] }
+    let complete = gemini("STOP", [["text": "{\"ok\":"], ["text": "true}", "thought": false, "thoughtSignature": "opaque-fixture-signature"]])
+    try check(try extract(complete, "gemini") == "{\"ok\":true}")
+    var unspecified = complete; unspecified["promptFeedback"] = ["blockReason": "BLOCK_REASON_UNSPECIFIED"]
+    try check(try extract(unspecified, "gemini") == "{\"ok\":true}")
+    func reject(_ value: [String: Any]) throws { var refused = false; do { _ = try extract(value, "gemini") } catch { refused = true }; try check(refused) }
+    try reject([:]); try reject(["candidates": []]); try reject(["candidates": [complete["candidates"]!, complete["candidates"]!]])
+    for reason in ["MAX_TOKENS", "SAFETY", "RECITATION", "OTHER", ""] { try reject(gemini(reason, [["text": "partial"]])) }
+    let invalidParts: [[String: Any]] = [["text": 2], ["text": "thought", "thought": true], ["text": "bad", "thought": 0], ["text": "bad", "thoughtSignature": 2], ["text": "tool", "functionCall": ["name": "ignored"]], ["inlineData": ["mimeType": "image/png"]], ["text": ""], ["text": String(repeating: "x", count: 32001)]]
+    for part in invalidParts { try reject(gemini("STOP", [part])) }
+    var blocked = complete; blocked["promptFeedback"] = ["blockReason": "SAFETY"]; try reject(blocked)
+    var malformedFeedback = complete; malformedFeedback["promptFeedback"] = NSNull(); try reject(malformedFeedback)
+    print("PASS \(checks) macOS companion pure validation/response checks; no state, credentials or network used."); return
   }
   if args.count == 2 && args[0] == "--register" {
     guard matches(args[1], "^[a-p]{32}$") else { throw Failure(code: "invalid_request") }

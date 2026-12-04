@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createNativeCompanion, COMPANION_HOST, companionError } from '../extension/core/native-companion.js';
+import { createNativeCompanion, COMPANION_HOST, companionError, geminiModelId } from '../extension/core/native-companion.js';
 
 const ID = '95fa1081-0204-4be6-8704-d6f472cff8ef';
 const status = () => ({ connections: [{ id: 'personal-1', provider: 'hicap', label: 'My Hicap', model: 'claude-sonnet-4' }], usage: { used: 0, limit: 20, day: '2026-11-27' }, policyVersion: '1' });
@@ -84,4 +84,29 @@ test('documented companion error categories give specific safe guidance without 
   }
   assert.equal(companionError('Bearer secret injected into code').code, 'provider');
   assert.ok(!companionError('Bearer secret injected into code').message.includes('secret'));
+});
+
+test('Gemini status and review replies keep bounded nonsecret connection and served-model metadata', async () => {
+  const data = status(); data.connections[0] = { id: 'gemini-personal', provider: 'gemini', label: 'My Gemini', model: 'models/gemini-fixture', apiKey: 'do-not-return' };
+  const f = fixture({ reply: data }); const pending = f.client.status();
+  await new Promise(resolve => setImmediate(resolve)); f.answer();
+  const saved = await pending; assert.equal(saved.connections[0].provider, 'gemini');
+  assert.equal(saved.connections[0].model, 'models/gemini-fixture'); assert.equal(JSON.stringify(saved).includes('do-not-return'), false);
+  const request = f.client.review({ connectionId: 'gemini-personal', model: 'models/gemini-fixture', stage: 'interpret', request: { system: 'rules', input: 'fictional', policyVersion: '1', maxOutputTokens: 1600 } });
+  await new Promise(resolve => setImmediate(resolve));
+  f.answer({ text: '{}', provider: 'gemini', model: 'models/gemini-fixture', servedModel: 'gemini-fixture-001', usage: status().usage, apiKey: 'do-not-return' });
+  const reply = await request; assert.equal(reply.servedModel, 'gemini-fixture-001'); assert.equal(reply.provider, 'gemini');
+  assert.equal(JSON.stringify(reply).includes('do-not-return'), false);
+});
+
+test('malformed Gemini model resources are rejected from saved connection metadata', async () => {
+  for (const model of ['models/', 'models/models/x', 'model/path', 'gemini\n', 'gemini\u2028', 'x?key=secret', 'x:y', 'x'.repeat(121)]) {
+    assert.equal(geminiModelId(model), null);
+    const data = status(); Object.assign(data.connections[0], { provider: 'gemini', model });
+    const f = fixture({ reply: data }); const pending = f.client.status();
+    await new Promise(resolve => setImmediate(resolve)); f.answer();
+    await assert.rejects(pending, /unexpected reply/);
+  }
+  assert.equal(geminiModelId('models/gemini-fixture'), 'gemini-fixture');
+  assert.equal(geminiModelId('gemini-fixture'), 'gemini-fixture');
 });

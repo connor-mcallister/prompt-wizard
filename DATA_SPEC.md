@@ -1,6 +1,6 @@
-# Data and evidence specification · v0.16.5
+# Data and evidence specification · v0.16.8
 
-**Current implementation description · Updated November 30, 2026**
+**Current implementation description · Updated December 1, 2026**
 
 This document describes the data used by the working extension. It replaces the November 15 proposed-schema description as the current guide; earlier source copies and the original references remain preserved. See [START_HERE](START_HERE.md) for provenance and [recommendation logic](RECOMMENDATION_LOGIC.md) for interpretation rules.
 
@@ -56,15 +56,17 @@ Initial presets include Balanced review, Writing help and Coding help. Temporary
 
 ## Site reminder and browser handoff
 
-The reminder starts off. Its preference is a strict boolean; page dismissal is held only in that document's isolated script memory. Enabling requests the seven canonical chat-origin grants. Dynamic top-frame injection adds the widget without querying draft fields or conversations. The worker derives its source tab from authenticated sender metadata; it does not trust an arbitrary tab ID supplied by a page. Cleanup can use tab IDs to message this extension's existing listeners after access withdrawal, without reading tab URLs/titles or injecting into other sites.
+The reminder starts off. Its preference is a strict boolean; page dismissal is held only in that document's isolated script memory. Enabling requests the seven existing canonical chat-origin grants. Dynamic top-frame injection adds the widget without querying draft fields or conversations. The worker derives its source tab from authenticated sender metadata; it does not trust an arbitrary tab ID supplied by a page. Cleanup can use tab IDs to message this extension's existing listeners after access withdrawal, without reading tab URLs/titles or injecting into other sites.
 
-Turn off removes existing widgets, unregisters future reminder injection and withdraws only the reminder origins. Model-download hosts and native API permissions remain separate. A browser permission withdrawal disables the reminder rather than silently re-requesting access. These optional grants are broader platform capabilities than the widget's implemented behavior; the reminder does not read page text or collect browsing history.
+Turn off removes existing widgets, unregisters future reminder injection and withdraws only the reminder origins. Model-download hosts and native API permissions remain separate. A browser permission withdrawal disables the reminder rather than silently re-requesting access. These optional grants are broader platform capabilities than the widget's implemented behavior; the reminder does not read page text or collect browsing history. Autofill uses the selected origin's grant for the separately requested placement; disabling the reminder can therefore require granting that origin again for autofill.
 
-Browser handoff uses fixed HTTPS service addresses. Prompt text is copied from the current valid preview, never placed in the destination URL. The person pastes and sends on the service, where its own policies apply. Opening a link does not verify a model, create a guaranteed new thread or change the benchmark comparison.
+The reminder's original seven-origin list is explicit and independent of the eight-service handoff registry. Existing enabled preferences remain compatible on upgrade. Grok autofill access is separate and is not removed by reminder Turn off.
+
+Browser handoff uses fixed HTTPS service addresses for eight destinations, including Grok and Qwen. Prompt text is copied from the current valid preview, never placed in the destination URL. Copy & open keeps paste manual. The separate optional Fill empty chat box action requests access to the selected origin and places the current exact preview only after preparation of one empty composer. No prompt is needed during preparation; transient operation state is cleared on completion/cancellation/disconnection. Pending interaction guards do not retain typed text or collect conversations. Once placed, the destination can access the prompt before Send under its own policies. Site access persists until removed, and the seven reminder-site grants can also be withdrawn through the reminder's Turn off action. Grok's independent grant is not affected. The person always sends on the service. Opening a link does not verify a model, create a guaranteed new thread or change the benchmark comparison.
 
 ## Personal API boundary
 
-OpenAI and Hicap connections are implemented through the optional native companion. The extension receives connection status/identifiers, not keys. Before every explicit Send, the request preview captures destination/model, stage, common review policy, draft, included context/answers/instructions, requested outcome, current preview and help boundary. Input or setting changes invalidate an earlier preview/result. No automatic paid retry or owner-funded shared gateway is provided.
+OpenAI, Google Gemini and Hicap connections are implemented through the optional native companion. The extension receives connection status/identifiers, not keys. Before every explicit Send, the request preview captures destination/model, stage, common review policy, draft, included context/answers/instructions, requested outcome, current preview and help boundary. Input or setting changes invalidate an earlier preview/result. No automatic paid retry or owner-funded shared gateway is provided.
 
 The companion persists local usage attempts and bounds request/output sizes. Its default allowance is twenty attempted requests per UTC day on this machine, including failed submitted attempts, with no automatic paid retry. These are accident-prevention limits, not an account-wide dollar cap. Provider authentication and inference necessarily send approved data to the selected service; a local reset cannot recall a request or establish provider deletion. See [API setup](docs/API_SETUP.md) for current installation, privacy and cost scope.
 

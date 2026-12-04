@@ -9,6 +9,7 @@ const ignoredNames = new Set([
   '.git', '.svn', 'node_modules', 'output', '__pycache__', '.pytest_cache',
   '.cache', '.venv', 'venv', '__macosx', '.ds_store', 'thumbs.db', '.aws', '.ssh',
   '.npmrc', '.pypirc', '.netrc', 'credentials', 'credentials.json', 'secrets.json',
+  'state.json', 'private-settings.json', 'personal-config.json',
 ]);
 
 export function snapshotLabel(value = 'manual-save') {
@@ -44,6 +45,7 @@ function skipReason(relative, name) {
   const lower = name.toLowerCase();
   if (ignoredNames.has(lower) || lower.startsWith('._') || lower.startsWith('~$') || lower.endsWith('.pyc')) return 'local or temporary file';
   if ((lower === '.env' || lower.startsWith('.env.')) && lower !== '.env.example') return 'local configuration';
+  if (lower.endsWith('.local.json')) return 'local configuration';
   if (/\.(?:pem|key|p12|pfx)$/.test(lower)) return 'credential file';
   if (rel === 'extension/models') return 'downloaded model files';
   if (rel === 'data/assessments/artifacts' || /^data\/assessments\/[^/]+-private\.json$/.test(rel)) return 'local assessment material';

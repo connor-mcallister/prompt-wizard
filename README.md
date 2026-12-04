@@ -8,7 +8,7 @@ Spot missing details, untangle conflicting instructions, and shape a prompt you 
 
 Drafts and previews are temporary. Copy anything you want to keep before closing or reloading the wizard tab.
 
-**Chrome extension** · **Review works offline** · **Optional personal AI connection** · **Class prototype v0.16.5**
+**Chrome extension** · **Review works offline** · **Optional personal AI connection** · **Class prototype v0.16.8**
 
 [Get started](#get-started) · [Try the demo](#try-the-demo) · [Review with your group](#review-with-your-group)
 
@@ -18,15 +18,15 @@ Drafts and previews are temporary. Copy anything you want to keep before closing
 
 ## Get started
 
-All you need for ordinary review is Chrome and the project folder. On Windows, the [Windows setup ZIP](dist/prompt-wizard-windows-0.16.5.zip) includes the extension and a short INSTALL.txt guide. Model setup is available on the plugin home page.
+Load this working draft's `extension` folder in Chrome. The included Windows and Mac helpers are optional. [VERSION_HISTORY.txt](VERSION_HISTORY.txt) summarizes the earlier releases.
 
 1. **Download the project.** Extract it first if you received a ZIP.
 2. **Open Chrome's extensions page:** `chrome://extensions`.
 3. Turn on **Developer mode**, choose **Load unpacked**, and select the project's **`extension` folder**—the one containing `manifest.json`.
 4. Open **AI Librarian · Prompt Wizard** from Chrome's extensions menu. Pin it for easy access.
-5. Check that the sidebar shows **PROTOTYPE 0.16.5**.
+5. Check that the sidebar shows **PROTOTYPE 0.16.8**.
 
-No coding setup or API account is required. For an extension-only ZIP from `dist/`, select its extracted folder containing `manifest.json` instead.
+No coding setup or API account is required for ordinary review.
 
 > **Start simple.** Choose **Beginner**. **Intermediate** and **Experienced** add explanation; the checks stay the same. **Why this point?** and deeper tools remain available at every level.
 
@@ -36,6 +36,7 @@ No coding setup or API account is required. For an extension-only ZIP from `dist
 | --- | --- |
 | Review, refine and build a prompt | Nothing extra; works offline. |
 | Copy a prompt and open a browser chat | Internet and the chosen site's access; no API key or helper. You paste and send there. |
+| Fill an empty chat box for me | Optional selected-site access through **Fill empty chat box**. You inspect the placed text and send it yourself. |
 | Show the quiet Librarian reminder on chat sites | Optional site access through **Site reminder → Enable**. Starts off; no API key or model download. |
 | Use local task or wording suggestions | Optional model downloads through **Set up local AI helpers**. |
 | Ask an API service for feedback inside the wizard | Your API key, the companion and **Connect AI service** setup. Each send is deliberate and may cost credits. |
@@ -64,9 +65,11 @@ If the writing helper is missing when you ask for **Suggest better wording**, th
 
 ### Connect your own AI service · optional
 
-Want more flexible feedback? Choose **Connect AI service**. A small companion app handles your personal OpenAI or Hicap key through your computer's credential store. One connection can cover all three tasks: **Understand my request**, **Find ways to improve it**, and **Suggest better wording**.
+Want more flexible feedback? Choose **Connect AI service**. A small companion app handles your personal OpenAI, Google Gemini or Hicap key through your computer's credential store. One connection can cover all three tasks: **Understand my request**, **Find ways to improve it**, and **Suggest better wording**.
 
 Choose **Preview request** to inspect what will be shared, then **Send this request** when ready. Feedback stays a proposal. Advanced users can choose a different connection or model for each task; ordinary review still works with no connection.
+
+Everyone uses the same release. On a fresh install, choose **Add a connection**, select **OpenAI**, **Google Gemini** or **Hicap**, and start with one available model. Your own Hicap choice is saved locally; it does not create a different shared version or preconfigure teammates. Keys and personal connection choices are not embedded in the download.
 
 The companion needs a one-time installation. Keys are entered in its own window and are not returned to the extension. API mode sends the approved prompt information to the selected service and can incur provider charges. [Set up a personal connection](docs/API_SETUP.md).
 
@@ -94,7 +97,7 @@ In **Full revised prompt**, try adding a wording preference, such as:
 
 > Use plain language when offering each hint.
 
-Choose **Build revised prompt** again to see the protection for edited previews. **Keep editing** retains your exact preview. Choosing to rebuild explicitly replaces it from the current draft and added details; **Undo** can restore the previous preview.
+To rehearse rebuild protection, change a draft detail, choose **Refine and rebuild** beside the preview, then choose **Build revised prompt**. **Keep editing** retains your exact preview. If you approve rebuilding, **Undo** can restore the previous preview.
 
 Choose **Copy revision** and paste into a text editor to finish the demo. To continue in a browser chat, choose **Open in an AI chat**, select a service, then **Copy & open**. On that site, sign in if needed, choose **New chat** if it resumes an old conversation, and paste your prompt. Review it there before sending. No API key or companion installation is needed for this route.
 
@@ -102,9 +105,11 @@ Choose **Copy revision** and paste into a text editor to finish the demo. To con
 | --- | --- |
 | **Copy revision** | Copies the exact preview; your draft stays unchanged. |
 | **Use this revision** | Replaces the draft inside the wizard and supports Undo. |
-| **Open in an AI chat** | Offers seven web services; copies the exact valid preview and opens the selected site. You paste and send there. |
+| **Open in an AI chat** | Offers eight web services, including Grok and Qwen. **Copy & open** keeps manual paste; **Fill empty chat box** offers protected placement after optional site access. You send there. |
 
-These actions do not automatically submit a prompt to an AI service. The browser action opens only the service address; it does not put prompt text in the link. You choose the actual model on that site. If copying is blocked, the dialog provides a manual copy route. The focused Code example supplies its code and behavior so you can practice the help-boundary choice. Other optional suggestions may remain; you do not need to answer every question to finish.
+For less pasting, choose **Fill empty chat box** in that same dialog. Chrome may ask for access to the selected site. It opens a new tab and tries to place the exact current preview into one clearly identified, empty message box. Existing text, uncertain fields or page interaction stop the attempt; use **Copy & open** and paste instead. It never presses Send. Once text is placed, the site can access it even before you send. Site access stays granted until you remove it in Chrome; it is not a one-time permission. Real signed-in site compatibility still needs rehearsal.
+
+These actions do not automatically submit a prompt to an AI service. Both browser routes use only the service address; neither puts prompt text in the link. You choose the actual model on that site. If copying is blocked, the dialog provides a manual copy route. The focused Code example supplies its code and behavior so you can practice the help-boundary choice. Other optional suggestions may remain; you do not need to answer every question to finish.
 
 ### Bring in a draft from a chat site
 
@@ -112,9 +117,11 @@ These actions do not automatically submit a prompt to an AI service. The browser
 
 ### A quiet reminder on chat pages · optional
 
-Want a small shortcut on those sites? Open **Optional tools**, choose **More tools and references** if needed, then **Review preferences → Site reminder → Enable**. Chrome asks for optional access to the seven supported chat sites. It starts off; ordinary review and the toolbar button work without enabling it.
+The reminder stays on the original seven sites; Grok is available for handoff/autofill only. Existing reminder settings stay compatible. Turning off the reminder withdraws those seven site grants, so autofill there may ask again; it does not remove Grok's separate autofill grant.
 
-The small **Librarian** button opens the wizard. It does not read your draft, start a review or submit anything. There are no pop-ups, animation or reminders triggered by typing. Its **×** hides it for that loaded page; it stays hidden through in-page navigation and reinjection until you reload. **Turn off** in the same settings removes the buttons and withdraws this reminder's optional site access.
+Want a small shortcut on those sites? Open **Optional tools**, choose **More tools and references** if needed, then **Review preferences → Site reminder → Enable**. Chrome asks for optional access to the seven existing supported chat sites. It starts off; ordinary review and the toolbar button work without enabling it.
+
+The small **Librarian** button opens the wizard. It does not read your draft, start a review or submit anything. There are no pop-ups, animation or reminders triggered by typing. Its **×** hides it for that loaded page; it stays hidden through in-page navigation and reinjection until you reload. **Turn off** in the same settings removes the buttons and withdraws those seven site grants, so a later autofill there may ask for access again. Grok's independent autofill grant is unchanged.
 
 ## Review with your group
 
@@ -153,7 +160,7 @@ Looking for more detail?
 
 - [Technical guide](docs/TECHNICAL_GUIDE.md) — development, capture, preferences and evidence.
 - [Personal API setup](docs/API_SETUP.md) — optional connections, sharing and usage limits.
-- [Release notes](docs/REVISION_0.16.5.md) — current changes and manual checks.
+- [Release notes](docs/REVISION_0.16.8.md) — preview protection, API recovery and keyboard improvements.
 - [Group testing checklist](codex/PROMPT_WIZARD_TESTING_GUIDE.md) — current walkthroughs and a results template.
 - [Build status](docs/BUILD_STATUS.md) — what has been checked and what remains unverified.
 - [BERT and API design](docs/CLASSIFIER_AND_API_PLAN.md) — implementation boundaries and earlier planning.

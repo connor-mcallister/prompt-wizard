@@ -33,11 +33,13 @@ const excludedNames = new Set([
   '.git', '.svn', 'node_modules', 'output', '__pycache__', '.cache', '.pytest_cache',
   '__macosx', '.ds_store', 'thumbs.db', '.npmrc', '.netrc', '.pypirc', '.ssh', '.aws',
   'credentials', 'credentials.json', 'secrets.json',
+  'state.json', 'private-settings.json', 'personal-config.json',
 ]);
 function exclude(name, atExtensionRoot) {
   const lower = name.toLowerCase();
   return (atExtensionRoot && lower === 'models') || excludedNames.has(lower)
     || lower.startsWith('._') || lower.startsWith('~$') || lower === '.env' || lower.startsWith('.env.')
+    || lower.endsWith('.local.json')
     || /\.(?:pyc|pem|key|p12|pfx)$/.test(lower);
 }
 
@@ -90,7 +92,7 @@ entries.push({ name: 'INSTALL.txt', body: Buffer.from(`PROMPT WIZARD ${version} 
   + "\r\nOPTIONAL PERSONAL API CONNECTION\r\n"
   + "Choose Connect AI service on the home page, then Setup instructions.\r\n"
   + "Download/extract the companion, run its installer and supply this extension's ID.\r\n"
-  + "Choose Add a connection and enter your key in the companion window.\r\n"
+  + "Choose Add a connection. In the companion window select OpenAI, Google Gemini or Hicap, enter the exact model ID and your own key.\r\n"
   + "Windows uses its built-in .NET compiler. No terminal server needs to stay open.\r\n"
   + "Keys go in the operating system credential store; no key is included in this bundle.\r\n"
   + "API help uses your paid account only after Preview request and Send this request.\r\n"

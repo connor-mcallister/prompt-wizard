@@ -2,7 +2,11 @@ import { CHAT_DESTINATIONS } from './browser-handoff.js';
 
 export const REMINDER_KEY = 'promptWizardSiteReminderV1';
 export const REMINDER_SCRIPT_ID = 'prompt-wizard-site-reminder';
-export const REMINDER_ORIGINS = Object.freeze(CHAT_DESTINATIONS.map(item => `${new URL(item.url).origin}/*`));
+// Keep the v0.16.5 grant set stable. Adding a handoff destination must not turn
+// off an existing reminder preference by silently requiring another host grant.
+const REMINDER_DESTINATIONS = new Set(['chatgpt', 'claude', 'gemini', 'copilot', 'perplexity', 'deepseek', 'qwen']);
+export const REMINDER_ORIGINS = Object.freeze(CHAT_DESTINATIONS.filter(item => REMINDER_DESTINATIONS.has(item.id))
+  .map(item => `${new URL(item.url).origin}/*`));
 
 export function isReminderUrl(value) {
   try {

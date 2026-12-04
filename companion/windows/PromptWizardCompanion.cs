@@ -42,6 +42,7 @@ namespace PromptWizard {
     const int MaxResponse = 262144;
     const string Policy = "1";
     static readonly Regex ModelPattern = new Regex("^[A-Za-z0-9][A-Za-z0-9._:/-]{0,119}$", RegexOptions.CultureInvariant);
+    static readonly Regex GeminiModelPattern = new Regex("^[A-Za-z0-9][A-Za-z0-9._-]{0,119}\\z", RegexOptions.CultureInvariant);
     static readonly Regex IdPattern = new Regex("^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$", RegexOptions.CultureInvariant);
     static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = MaxFrame, RecursionLimit = 32 };
     static string DataDirectory { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PromptWizardCompanion"); } }
@@ -49,6 +50,17 @@ namespace PromptWizard {
     static object Status(State state) { return new { connections = state.connections, usage = state.usage, policyVersion = Policy }; }
     static string Today() { return DateTime.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture); }
     static State EmptyState() { return new State { schemaVersion = 1, connections = new List<Connection>(), usage = new Usage { day = Today(), used = 0, limit = 20 }, recent = new List<string>() }; }
+
+    static string GeminiModelId(string model) {
+      if (model == null || model.Length > 120 || model.IndexOfAny(new[] { '\r', '\n', '\0' }) >= 0) return null;
+      string name = model.StartsWith("models/", StringComparison.Ordinal) ? model.Substring(7) : model;
+      return GeminiModelPattern.IsMatch(name) ? name : null;
+    }
+    public static bool IsProviderModelValid(string provider, string model) {
+      return (provider == "openai" || provider == "hicap" || provider == "gemini")
+        && model != null && model.Length <= 120 && ModelPattern.IsMatch(model)
+        && (provider != "gemini" || GeminiModelId(model) != null);
+    }
 
     [STAThread]
     public static int Main(string[] args) {
@@ -174,7 +186,7 @@ namespace PromptWizard {
         State state = Json.Deserialize<State>(File.ReadAllText(StatePath, Encoding.UTF8));
         if (state == null || state.schemaVersion != 1 || state.connections == null || state.connections.Count > 8 || state.usage == null || state.recent == null || state.recent.Count > 1000 || state.usage.used < 0 || state.usage.limit < 0 || state.usage.limit > 1000 || !Regex.IsMatch(state.usage.day ?? "", "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$")) throw Error("state_error");
         var ids = new HashSet<string>();
-        foreach (var c in state.connections) if (c == null || !IdPattern.IsMatch(c.id ?? "") || !ids.Add(c.id) || (c.provider != "openai" && c.provider != "hicap") || !ModelPattern.IsMatch(c.model ?? "") || String.IsNullOrWhiteSpace(c.label) || c.label.Length > 60) throw Error("state_error");
+        foreach (var c in state.connections) if (c == null || !IdPattern.IsMatch(c.id ?? "") || !ids.Add(c.id) || !IsProviderModelValid(c.provider, c.model) || String.IsNullOrWhiteSpace(c.label) || c.label.Length > 60) throw Error("state_error");
         foreach (var id in state.recent) if (!IdPattern.IsMatch(id ?? "")) throw Error("state_error");
         if (String.CompareOrdinal(Today(), state.usage.day) > 0) { state.usage.day = Today(); state.usage.used = 0; }
         return state;
@@ -216,6 +228,7 @@ namespace PromptWizard {
       if (action == "remove") {
         Credentials.Delete(selected.id); state.connections.Remove(selected); Remember(state, id); SaveState(state); return Status(state);
       }
+      if (!IsProviderModelValid(selected.provider, (string)message["model"])) throw Error("invalid_request");
       if (state.usage.used >= state.usage.limit) throw Error("limit");
       string key = Credentials.Read(selected.id); if (String.IsNullOrWhiteSpace(key)) throw Error("missing_key");
       // Reserve before dispatch and hold the cross-process mutex throughout the call.
@@ -228,16 +241,36 @@ namespace PromptWizard {
     }
     static void Remember(State state, string id) { state.recent.Add(id); if (state.recent.Count > 1000) state.recent.RemoveAt(0); }
     sealed class RemoteText { public string text; public string servedModel; }
+    sealed class ProviderRequest { public string endpoint, header, prefix; public object body; }
+    // Pure request formatting. No key is accepted here, and the endpoint cannot
+    // be supplied by the extension or a saved connection.
+    static ProviderRequest BuildProviderRequest(string provider, string model, Dictionary<string, object> input) {
+      if (!IsProviderModelValid(provider, model)) throw Error("invalid_request");
+      if (provider == "gemini") return new ProviderRequest {
+        endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + Uri.EscapeDataString(GeminiModelId(model)) + ":generateContent",
+        header = "x-goog-api-key", prefix = "",
+        body = new {
+          systemInstruction = new { parts = new[] { new { text = (string)input["system"] } } },
+          contents = new[] { new { role = "user", parts = new[] { new { text = (string)input["input"] } } } },
+          generationConfig = new { maxOutputTokens = (int)input["maxOutputTokens"], responseMimeType = "application/json" }
+        }
+      };
+      if (provider == "openai") return new ProviderRequest {
+        endpoint = "https://api.openai.com/v1/responses", header = "Authorization", prefix = "Bearer ",
+        body = new { model = model, instructions = (string)input["system"], input = (string)input["input"], max_output_tokens = (int)input["maxOutputTokens"], store = false }
+      };
+      return new ProviderRequest {
+        endpoint = "https://api.hicap.ai/v1/chat/completions", header = "api-key", prefix = "",
+        body = new { model = model, messages = new[] { new { role = "system", content = (string)input["system"] }, new { role = "user", content = (string)input["input"] } }, max_tokens = (int)input["maxOutputTokens"], stream = false }
+      };
+    }
     static RemoteText Send(string provider, string model, string key, Dictionary<string, object> input) {
-      string endpoint = provider == "openai" ? "https://api.openai.com/v1/responses" : "https://api.hicap.ai/v1/chat/completions";
-      object body = provider == "openai"
-        ? (object)new { model = model, instructions = (string)input["system"], input = (string)input["input"], max_output_tokens = (int)input["maxOutputTokens"], store = false }
-        : new { model = model, messages = new[] { new { role = "system", content = (string)input["system"] }, new { role = "user", content = (string)input["input"] } }, max_tokens = (int)input["maxOutputTokens"], stream = false };
-      var request = (HttpWebRequest)WebRequest.Create(endpoint);
+      ProviderRequest plan = BuildProviderRequest(provider, model, input);
+      var request = (HttpWebRequest)WebRequest.Create(plan.endpoint);
       request.Method = "POST"; request.ContentType = "application/json"; request.AllowAutoRedirect = false;
       request.Timeout = 90000; request.ReadWriteTimeout = 90000; request.AutomaticDecompression = DecompressionMethods.None;
-      request.Headers[provider == "openai" ? "Authorization" : "api-key"] = provider == "openai" ? "Bearer " + key : key;
-      byte[] bytes = Encoding.UTF8.GetBytes(Json.Serialize(body)); request.ContentLength = bytes.Length;
+      request.Headers[plan.header] = plan.prefix + key;
+      byte[] bytes = Encoding.UTF8.GetBytes(Json.Serialize(plan.body)); request.ContentLength = bytes.Length;
       using (var deadline = new System.Threading.Timer(delegate { try { request.Abort(); } catch {} }, null, 90000, Timeout.Infinite)) try {
         using (Stream output = request.GetRequestStream()) output.Write(bytes, 0, bytes.Length);
         using (var response = (HttpWebResponse)request.GetResponse()) {
@@ -248,8 +281,9 @@ namespace PromptWizard {
             while ((count = stream.Read(chunk, 0, chunk.Length)) > 0) { if (collected.Length + count > MaxResponse) throw Error("malformed_response"); collected.Write(chunk, 0, count); }
             var parser = new JavaScriptSerializer { MaxJsonLength = MaxResponse, RecursionLimit = 64 };
             var data = parser.DeserializeObject(new UTF8Encoding(false, true).GetString(collected.ToArray())) as Dictionary<string, object>;
-            string served = data != null && data.ContainsKey("model") ? data["model"] as string : null;
-            return new RemoteText { text = ExtractText(data, provider), servedModel = served != null && ModelPattern.IsMatch(served) ? served : null };
+            string servedField = provider == "gemini" ? "modelVersion" : "model";
+            string served = data != null && data.ContainsKey(servedField) ? data[servedField] as string : null;
+            return new RemoteText { text = ExtractText(data, provider), servedModel = IsProviderModelValid(provider, served) ? served : null };
           }
         }
       } catch (WebException error) {
@@ -261,13 +295,32 @@ namespace PromptWizard {
     }
     static string ExtractText(Dictionary<string, object> data, string provider) {
       if (data == null) throw Error("malformed_response"); string text = "";
-      if (provider == "hicap") {
+      if (provider == "gemini") {
+        var feedback = data.ContainsKey("promptFeedback") ? data["promptFeedback"] as Dictionary<string, object> : null;
+        if (data.ContainsKey("promptFeedback") && feedback == null) throw Error("malformed_response");
+        if (feedback != null && feedback.ContainsKey("blockReason") && feedback["blockReason"] as string != "BLOCK_REASON_UNSPECIFIED") throw Error("malformed_response");
+        var candidates = data.ContainsKey("candidates") ? data["candidates"] as object[] : null;
+        var candidate = candidates != null && candidates.Length == 1 ? candidates[0] as Dictionary<string, object> : null;
+        var content = candidate != null && candidate.ContainsKey("content") ? candidate["content"] as Dictionary<string, object> : null;
+        var parts = content != null && content.ContainsKey("parts") ? content["parts"] as object[] : null;
+        if (candidate == null || !candidate.ContainsKey("finishReason") || candidate["finishReason"] as string != "STOP" || content == null
+          || !content.ContainsKey("role") || content["role"] as string != "model" || parts == null || parts.Length == 0) throw Error("malformed_response");
+        foreach (object entry in parts) {
+          var part = entry as Dictionary<string, object>;
+          if (part == null || !part.ContainsKey("text") || !(part["text"] is string)) throw Error("malformed_response");
+          foreach (string name in part.Keys) if (name != "text" && name != "thought" && name != "thoughtSignature") throw Error("malformed_response");
+          if (part.ContainsKey("thought") && (!(part["thought"] is bool) || (bool)part["thought"])) throw Error("malformed_response");
+          if (part.ContainsKey("thoughtSignature") && !(part["thoughtSignature"] is string)) throw Error("malformed_response");
+          text += (string)part["text"];
+          if (text.Length > 32000) throw Error("malformed_response");
+        }
+      } else if (provider == "hicap") {
         var choices = data.ContainsKey("choices") ? data["choices"] as object[] : null;
         var choice = choices != null && choices.Length == 1 ? choices[0] as Dictionary<string, object> : null;
         var message = choice != null && choice.ContainsKey("message") ? choice["message"] as Dictionary<string, object> : null;
         if (message == null || (message.ContainsKey("refusal") && message["refusal"] != null) || !message.ContainsKey("content") || !(message["content"] is string) || !choice.ContainsKey("finish_reason") || !String.Equals(choice["finish_reason"] as string, "stop", StringComparison.Ordinal)) throw Error("malformed_response");
         text = (string)message["content"];
-      } else {
+      } else if (provider == "openai") {
         if (!data.ContainsKey("status") || !String.Equals(data["status"] as string, "completed", StringComparison.Ordinal)) throw Error("malformed_response");
         var output = data.ContainsKey("output") ? data["output"] as object[] : null; if (output == null) throw Error("malformed_response");
         foreach (object item in output) {
@@ -280,7 +333,7 @@ namespace PromptWizard {
             if (part != null && part.ContainsKey("type") && part["type"] as string == "output_text" && part.ContainsKey("text") && part["text"] is string) text += (string)part["text"];
           }
         }
-      }
+      } else throw Error("malformed_response");
       if (String.IsNullOrWhiteSpace(text) || text.Length > 32000) throw Error("malformed_response"); return text;
     }
     static int SelfTest() {
@@ -313,12 +366,58 @@ namespace PromptWizard {
         }
         bool incompleteRejected = false; try { ExtractText(Json.DeserializeObject("{\"status\":\"incomplete\",\"output\":[]}") as Dictionary<string, object>, "openai"); } catch (SafeError) { incompleteRejected = true; } check(incompleteRejected);
         bool refusalRejected = false; try { ExtractText(Json.DeserializeObject("{\"status\":\"completed\",\"output\":[{\"type\":\"message\",\"content\":[{\"type\":\"output_text\",\"text\":\"partial\"},{\"type\":\"refusal\",\"refusal\":\"refused\"}]}]}") as Dictionary<string, object>, "openai"); } catch (SafeError) { refusalRejected = true; } check(refusalRejected);
+        // Provider formatting and parser fixtures are pure: no credential store,
+        // native state, network request, account model or installation is used.
+        check(IsProviderModelValid("openai", "model/example-1"));
+        check(IsProviderModelValid("hicap", "model/example-1"));
+        check(IsProviderModelValid("gemini", "gemini-fixture"));
+        check(IsProviderModelValid("gemini", "models/gemini-fixture"));
+        check(!IsProviderModelValid("other", "gemini-fixture"));
+        foreach (string invalidModel in new[] { "", "models/", "models/models/test", "../bad", "models/../bad", "gemini/other", "gemini:other", "gemini?key=bad", "gemini#bad", "gemini\n", "gemini\r", "gemini\0", "gemini\u2028", new string('x', 121) }) {
+          check(!IsProviderModelValid("gemini", invalidModel));
+          bool rejected = false; try { BuildProviderRequest("gemini", invalidModel, request); } catch (SafeError) { rejected = true; } check(rejected);
+        }
+        var google = BuildProviderRequest("gemini", "models/gemini-fixture", request);
+        check(google.endpoint == "https://generativelanguage.googleapis.com/v1beta/models/gemini-fixture:generateContent");
+        check(google.header == "x-goog-api-key" && google.prefix == "" && !google.endpoint.Contains("?"));
+        var googleBody = Json.DeserializeObject(Json.Serialize(google.body)) as Dictionary<string, object>;
+        var systemPart = ((object[])((Dictionary<string, object>)googleBody["systemInstruction"])["parts"])[0] as Dictionary<string, object>;
+        var userContent = ((object[])googleBody["contents"])[0] as Dictionary<string, object>;
+        var userPart = ((object[])userContent["parts"])[0] as Dictionary<string, object>;
+        var config = googleBody["generationConfig"] as Dictionary<string, object>;
+        check((string)systemPart["text"] == (string)request["system"]);
+        check((string)userContent["role"] == "user" && (string)userPart["text"] == (string)request["input"]);
+        check((int)config["maxOutputTokens"] == 1600 && (string)config["responseMimeType"] == "application/json");
+        check(googleBody.Count == 3 && config.Count == 2 && !googleBody.ContainsKey("tools"));
+        var direct = BuildProviderRequest("openai", "model/example-1", request);
+        check(direct.endpoint == "https://api.openai.com/v1/responses" && direct.header == "Authorization" && direct.prefix == "Bearer ");
+        var gateway = BuildProviderRequest("hicap", "model/example-1", request);
+        check(gateway.endpoint == "https://api.hicap.ai/v1/chat/completions" && gateway.header == "api-key" && gateway.prefix == "");
+        bool unknownProvider = false; try { BuildProviderRequest("other", "gemini-fixture", request); } catch (SafeError) { unknownProvider = true; } check(unknownProvider);
+        Func<string, object[], Dictionary<string, object>> gemini = (finish, parts) => Json.DeserializeObject(Json.Serialize(new {
+          candidates = new[] { new { finishReason = finish, content = new { role = "model", parts = parts } } }
+        })) as Dictionary<string, object>;
+        var success = gemini("STOP", new object[] { new { text = "{\"ok\":" }, new { text = "true}", thought = false, thoughtSignature = "opaque-fixture-signature" } });
+        check(ExtractText(success, "gemini") == "{\"ok\":true}");
+        success["promptFeedback"] = new Dictionary<string, object> { { "blockReason", "BLOCK_REASON_UNSPECIFIED" } };
+        check(ExtractText(success, "gemini") == "{\"ok\":true}");
+        Action<Dictionary<string, object>> rejectGemini = body => { bool rejected = false; try { ExtractText(body, "gemini"); } catch (SafeError) { rejected = true; } check(rejected); };
+        rejectGemini(new Dictionary<string, object>());
+        rejectGemini(new Dictionary<string, object> { { "candidates", new object[0] } });
+        var duplicate = gemini("STOP", new object[] { new { text = "hello" } }); duplicate["candidates"] = new object[] { ((object[])duplicate["candidates"])[0], ((object[])duplicate["candidates"])[0] }; rejectGemini(duplicate);
+        foreach (string reason in new[] { "MAX_TOKENS", "SAFETY", "RECITATION", "OTHER", "" }) rejectGemini(gemini(reason, new object[] { new { text = "partial" } }));
+        foreach (object part in new object[] { null, new { text = 2 }, new { text = "thought", thought = true }, new { text = "wrong type", thought = 0 }, new { text = "bad signature", thoughtSignature = 2 }, new { text = "tool", functionCall = new { name = "ignored" } }, new { inlineData = new { mimeType = "image/png" } }, new { text = "" }, new { text = new string('x', 32001) } }) rejectGemini(gemini("STOP", new object[] { part }));
+        var blocked = gemini("STOP", new object[] { new { text = "partial" } }); blocked["promptFeedback"] = new Dictionary<string, object> { { "blockReason", "SAFETY" } }; rejectGemini(blocked);
+        var malformedFeedback = gemini("STOP", new object[] { new { text = "hello" } }); malformedFeedback["promptFeedback"] = null; rejectGemini(malformedFeedback);
+        var wrongRole = gemini("STOP", new object[] { new { text = "hello" } }); ((Dictionary<string, object>)((Dictionary<string, object>)((object[])wrongRole["candidates"])[0])["content"])["role"] = "user"; rejectGemini(wrongRole);
+        var noReason = gemini("STOP", new object[] { new { text = "hello" } }); ((Dictionary<string, object>)((object[])noReason["candidates"])[0]).Remove("finishReason"); rejectGemini(noReason);
         Console.WriteLine("PASS " + count + " native companion checks; no state, credentials or network used."); return 0;
       } catch { Console.WriteLine("FAIL native companion self-test."); return 1; }
     }
   }
 
   sealed class ConnectionForm : Form {
+    static readonly string[] ProviderIds = new[] { "openai", "gemini", "hicap" };
     readonly TextBox label = new TextBox(), model = new TextBox(), key = new TextBox();
     readonly ComboBox provider = new ComboBox(); readonly NumericUpDown limit = new NumericUpDown();
     readonly Connection previous;
@@ -332,7 +431,7 @@ namespace PromptWizard {
       panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); Controls.Add(panel);
       panel.Controls.Add(new Label { Text = "Save your own API connection", AutoSize = true, Font = new Font(SystemFonts.MessageBoxFont.FontFamily, 14, FontStyle.Bold) });
       panel.Controls.Add(new Label { Text = "Your key goes to Windows Credential Manager. The Chrome extension does not receive it. Requests go directly to the service you choose.", AutoSize = true, MaximumSize = new Size(490, 0), Margin = new Padding(0, 8, 0, 12) });
-      Add(panel, "Service", provider); provider.DropDownStyle = ComboBoxStyle.DropDownList; provider.Items.AddRange(new object[] { "OpenAI", "Hicap" }); provider.SelectedIndex = existing != null && existing.provider == "hicap" ? 1 : 0;
+      Add(panel, "Service", provider); provider.DropDownStyle = ComboBoxStyle.DropDownList; provider.Items.AddRange(new object[] { "OpenAI (ChatGPT models)", "Google Gemini", "Hicap (multiple models)" }); provider.SelectedIndex = existing == null ? 0 : Array.IndexOf(ProviderIds, existing.provider);
       if (existing != null) provider.Enabled = false; // Changing provider requires a new connection, never reuses a different service's key.
       Add(panel, "Connection name", label); label.MaxLength = 60; label.Text = existing == null ? "My AI connection" : existing.label;
       Add(panel, "Exact model ID from your service's model list", model); model.MaxLength = 120; model.Text = existing == null ? "" : existing.model;
@@ -343,12 +442,18 @@ namespace PromptWizard {
       var save = new Button { Text = "Save connection", AutoSize = true }; var cancel = new Button { Text = "Cancel", AutoSize = true, DialogResult = DialogResult.Cancel };
       actions.Controls.Add(save); actions.Controls.Add(cancel); panel.Controls.Add(actions); AcceptButton = save; CancelButton = cancel;
       save.Click += delegate {
-        if (String.IsNullOrWhiteSpace(label.Text) || !Regex.IsMatch(model.Text, "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,119}$") || (existing == null && String.IsNullOrWhiteSpace(key.Text)) || key.Text.IndexOfAny(new[] { '\r', '\n', '\0' }) >= 0) { MessageBox.Show(this, "Enter a connection name, an exact model ID and an API key. Keys cannot contain line breaks.", "Check the connection", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
-        Connection = new Connection { id = existing == null ? Guid.NewGuid().ToString() : existing.id, provider = provider.SelectedIndex == 0 ? "openai" : "hicap", label = label.Text.Trim(), model = model.Text.Trim() };
+        string selectedProvider = provider.SelectedIndex >= 0 && provider.SelectedIndex < ProviderIds.Length ? ProviderIds[provider.SelectedIndex] : "";
+        if (String.IsNullOrWhiteSpace(label.Text) || !Host.IsProviderModelValid(selectedProvider, model.Text) || (existing == null && String.IsNullOrWhiteSpace(key.Text)) || key.Text.IndexOfAny(new[] { '\r', '\n', '\0' }) >= 0) { MessageBox.Show(this, "Choose a service, enter a connection name, an exact model ID and an API key. Gemini accepts a model ID or models/ID. Keys cannot contain line breaks.", "Check the connection", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
+        Connection = new Connection { id = existing == null ? Guid.NewGuid().ToString() : existing.id, provider = selectedProvider, label = label.Text.Trim(), model = model.Text.Trim() };
         DialogResult = DialogResult.OK; Close();
       };
     }
-    static void Add(TableLayoutPanel panel, string title, Control input) { panel.Controls.Add(new Label { Text = title, AutoSize = true, Margin = new Padding(0, 8, 0, 3) }); input.Dock = DockStyle.Top; panel.Controls.Add(input); }
+    static void Add(TableLayoutPanel panel, string title, Control input) {
+      panel.Controls.Add(new Label { Text = title, AutoSize = true, Margin = new Padding(0, 8, 0, 3) });
+      input.AccessibleName = title;
+      input.Dock = DockStyle.Top;
+      panel.Controls.Add(input);
+    }
     protected override void Dispose(bool disposing) { if (disposing) key.Text = ""; base.Dispose(disposing); }
   }
   static class Credentials {

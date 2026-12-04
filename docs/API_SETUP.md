@@ -6,12 +6,12 @@ The wizard's local checks, questions and prompt builder work without an account 
 
 The home page separates **Set up local AI helpers** (**Runs on this computer**) from **Connect AI service**, the personal API connection described here. **Optional tools** opens extra prompt controls and explanations; it does not install either kind of AI help.
 
-**Current edition: v0.16.5.** If you only want to continue with a finished prompt on ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek or Qwen, use **Open in an AI chat → Copy & open** beside the preview. Paste and send on that site; no API key, model download or companion is needed. The optional **Site reminder** is a launcher setting under Review preferences, not an API connection. See [the README](../README.md) for these simpler routes.
+**Current edition: v0.16.8.** If you only want to continue with a finished prompt on ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Qwen or Grok, use **Open in an AI chat → Copy & open** beside the preview. Paste and send on that site; no API key, model download or companion is needed. The separate **Fill empty chat box** action can place a current preview after optional selected-site access; existing text or an uncertain field falls back to paste. It never presses Send. A service can access placed text before sending, and the browser site grant remains until removed. The optional **Site reminder** is a launcher setting under Review preferences, not an API connection. See [the README](../README.md) for these simpler routes.
 
 ## What you need
 
 - The Chrome extension loaded from a folder you will keep.
-- API access to **OpenAI** or **Hicap**, including an available model and usage allowance.
+- API access to **OpenAI**, **Google Gemini** or **Hicap**, including an available model and usage allowance.
 - The optional **Prompt Wizard companion**, installed once on your computer.
 
 Your API key is entered in the companion's own window. Do not paste it into a prompt, this project, a screenshot or a shared chat.
@@ -43,18 +43,25 @@ The Mac companion builds from Swift source and requires Apple's command-line dev
 ## Make your first connection
 
 1. Choose **Connect AI service** to open **AI assistance**.
-2. Choose **Add a connection**. The companion opens a separate window for the service, a friendly connection name, model ID and masked API key.
+2. Choose **Add a connection**. In the companion's separate window, select **OpenAI**, **Google Gemini** or **Hicap**, then enter a friendly name, an exact available model ID and your masked API key. For your own Hicap setup, select Hicap here; it is not baked into the shared release.
 3. Save it. Saving establishes local credential storage; it does not prove that the provider accepts the key or that a selected model is available.
 4. Choose that connection as your default. One connection can cover the complete review cycle. **Check connection setup** reads the local setup only; it does not make a paid test request.
 
-Use an exact model ID available to your account. A ChatGPT login or password is not an API key. Any eligible ChatGPT-linked API credits need to be activated for the API organization you use. [OpenAI API credits benefit](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions)
+Start with one connection and one model; leave advanced settings alone until a first deliberate request works. Everyone installs the same release, which contains no personal key, connection preset or account-specific model default. Saved connections belong to the current computer user, with only nonsecret selections in this Chrome extension. They do not travel to group members through Git or the release ZIP.
 
-Hicap uses its own key and gateway. Its supported model features can differ from the provider's native API. [Hicap setup](https://docs.hicap.ai/quickstart)
+Use an exact model ID available to your account. A ChatGPT or Gemini website login/subscription is not an API key or an automatic API connection. Any eligible ChatGPT-linked API credits need to be activated for the API organization you use. [OpenAI API credits benefit](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions)
+
+For direct Google Gemini access, create or select a Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey), following [Google's key guidance](https://ai.google.dev/gemini-api/docs/api-key). Select **Google Gemini** in the companion; do not use a Hicap key for that connection.
+
+Hicap uses its own key and gateway. Its supported model features can differ from the provider's native API. [Hicap developer setup](https://hicap.ai/for-developers)
 
 | Service | Where to prepare your connection |
 | --- | --- |
 | **OpenAI** | Create a dedicated key in [API keys](https://platform.openai.com/api-keys), check your API billing allowance, and choose a supported ID from the [model documentation](https://developers.openai.com/api/docs/models). |
-| **Hicap** | Use the [Hicap dashboard](https://platform.hicap.ai/) for your key and the [model catalog](https://hicap.ai/models) for available IDs. |
+| **Google Gemini** | Use [Google AI Studio](https://aistudio.google.com/apikey) for your Gemini API key, and an exact model ID supported by your account. |
+| **Hicap** | Use the [Hicap dashboard](https://platform.hicap.ai/) for your own key and its available model IDs. Check [developer setup](https://hicap.ai/for-developers) for its gateway instructions. |
+
+Direct Anthropic/Claude API keys are not supported by this edition. A Hicap connection can request a Claude model only if that account and gateway actually offer it. The separate **Open in an AI chat → Claude** website link does not configure an API connection or verify which backend responds.
 
 ## Use extra AI help
 
@@ -84,7 +91,7 @@ Most people can keep one connection for all three tasks. Choose **Advanced: use 
 - **Separate personal keys:** add separate named connections, then select the connection for each task.
 - **One default:** leave a task on the default connection when you do not need a special choice.
 
-These are explicit choices. Automatic task-to-model routing remains separate work. Changing models does not change the wizard's core guidance: preserve the person's intent, ask about missing details, respect help boundaries, avoid inventing facts, explain recommendations and keep changes reviewable. Settings cannot eliminate a model's biases; the same examples still need comparison across models.
+These are explicit choices of saved connection and supported model ID, not additional API privileges, automatic routing or extra browser-site access. A Hicap override reuses the saved Hicap credential; a direct Gemini request uses its separate Google connection. Automatic task-to-model routing remains separate work. Changing models does not change the wizard's core guidance: preserve the person's intent, ask about missing details, respect help boundaries, avoid inventing facts, explain recommendations and keep changes reviewable. Settings cannot eliminate a model's biases; the same examples still need comparison across models.
 
 ## Where your key and prompt go
 
@@ -92,7 +99,7 @@ The intended personal-connection path is:
 
 **Wizard → installed companion → selected API service → response proposal.**
 
-The companion keeps the key in **Windows Credential Manager** or **macOS Keychain**. The extension receives connection details, not the secret key. Keys must stay out of Chrome storage, prompts, exports, logs, Git and distribution ZIPs. The companion sends the key to the selected API service over HTTPS to authenticate requests; do not interpret local storage as "the key never leaves the computer."
+The companion keeps the key in **Windows Credential Manager** or **macOS Keychain**. The extension receives connection details, not the secret key. Keys must stay out of Chrome storage, prompts, exports, logs, Git and distribution ZIPs. The companion sends the key to the selected API service over HTTPS to authenticate requests; do not interpret local storage as "the key never leaves the computer." Direct Gemini calls go to Google's fixed API endpoint, not Hicap; Hicap calls use the gateway. Provider selection adds no browser key field or arbitrary-endpoint setting.
 
 This personal mode does not route keys or prompts through the project authors' servers. With Hicap, Hicap receives the prompt and forwards inference content to its selected model backend. Provider retention and logging policies still apply; the app cannot promise zero retention across every model. [Hicap data handling](https://docs.hicap.ai/faq)
 
@@ -114,7 +121,7 @@ Remove a saved connection from **AI assistance** when you no longer want the com
 
 Source checks and simulated-provider tests do not establish a successful live connection, reliable model interpretation, or secure operation on every computer.
 
-The recorded v0.16.5 release passed 567 JavaScript tests, 8 Python integrity tests and 133 syntax checks. API tests use fictional requests/responses; browser handoff and reminder tests also use simulated boundaries. Those totals do not establish real credential-store operation, provider billing behavior or Mac compilation. See [build status](BUILD_STATUS.md) and [release validation](../reviews/v0.16.5/validation.json).
+The recorded v0.16.5 release passed 567 JavaScript tests, 8 Python integrity tests and 133 syntax checks. API tests use fictional requests/responses; browser handoff and reminder tests also use simulated boundaries. Those totals do not establish real credential-store operation, provider billing behavior or Mac compilation. See [build status](BUILD_STATUS.md) and release validation.
 
 Rehearse on the actual demo machine:
 

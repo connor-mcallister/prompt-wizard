@@ -13,10 +13,21 @@ if (manifest.version !== version) throw new Error('Package and extension version
 if (version.localeCompare('0.15.0', 'en', { numeric: true }) >= 0) await import('./package_companion.mjs');
 const archiveName = `ai-librarian-${version}.zip`;
 const files = [];
+// Personal settings belong in Chrome/OS storage. Defense in depth if a local
+// configuration or credential file is accidentally copied into the source.
+const excludedNames = new Set(['.git', '.svn', 'node_modules', 'output', '__pycache__', '.cache',
+  '__macosx', '.ds_store', 'thumbs.db', '.npmrc', '.netrc', '.pypirc', '.ssh', '.aws',
+  'credentials', 'credentials.json', 'secrets.json', 'state.json', 'private-settings.json', 'personal-config.json']);
+function exclude(name, atRoot) {
+  const lower = name.toLowerCase();
+  return atRoot && lower === 'models' || excludedNames.has(lower)
+    || lower.startsWith('._') || lower.startsWith('~$') || lower === '.env' || lower.startsWith('.env.')
+    || lower.endsWith('.local.json') || /\.(?:pyc|pem|key|p12|pfx)$/.test(lower);
+}
 async function walk(dir) {
   for (const item of await fs.readdir(dir, { withFileTypes: true })) {
     // Optional weights are installed separately; share the runnable rules and runtime.
-    if ((dir === root && item.name === 'models') || item.name === '.DS_Store' || item.name === '__MACOSX' || item.name.startsWith('._') || item.isSymbolicLink()) continue;
+    if (exclude(item.name, dir === root) || item.isSymbolicLink()) continue;
     const full = path.join(dir, item.name);
     if (item.isDirectory()) await walk(full);
     else files.push(full);

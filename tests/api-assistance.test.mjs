@@ -25,7 +25,11 @@ class Element {
   setAttribute(name, value) { this.attributes.set(name, String(value)); }
   getAttribute(name) { return this.attributes.get(name) ?? null; }
   addEventListener(type, listener) { const listeners = this.events.get(type) ?? []; listeners.push(listener); this.events.set(type, listeners); }
-  async dispatch(type) { await Promise.all((this.events.get(type) ?? []).map(listener => listener({ type, target: this, currentTarget: this }))); }
+  async dispatch(type) {
+    const event = { type, target: this, currentTarget: this, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+    await Promise.all((this.events.get(type) ?? []).map(listener => listener(event)));
+    return event;
+  }
   focus() { this.document.activeElement = this; }
   querySelectorAll(tag) { return this.children.flatMap(child => [...(child.tagName === tag.toUpperCase() ? [child] : []), ...child.querySelectorAll(tag)]); }
   querySelector(tag) { return this.querySelectorAll(tag)[0] ?? null; }
@@ -45,7 +49,8 @@ const response = value => JSON.stringify({ interpretation: 'You want help planni
 const deferred = () => { let resolve, reject; const promise = new Promise((a, b) => { resolve = a; reject = b; }); return { promise, resolve, reject }; };
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
-function fixture({ saved = {}, reply = {}, review, storageGet, permission = true, statusGate } = {}) {
+function fixture({ saved = {}, reply = {}, review, configure, remove, storageGet, storageSet,
+  permission = true, statusGate, connections = [FIRST, SECOND], keepFocusId, rewriteFocusId, rejectRewrite = false } = {}) {
   const nodes = new Map(), document = { activeElement: null };
   document.createElement = tag => new Element(tag, document);
   document.createTextNode = text => { const node = new Element('#text', document); node.textContent = text; return node; };
@@ -62,20 +67,27 @@ function fixture({ saved = {}, reply = {}, review, storageGet, permission = true
   const calls = [], kept = [], rewritten = [], writes = [];
   const state = { input: { prompt: 'Help me plan a birthday party.', context: ['For my sister.'], goal: 'A small practical plan.', answers: [{ questionId: 'budget', question: 'What is your budget?', answer: 'Use supplies I already own.' }], suggestions: [], resolution: { helpLevel: 'unspecified' }, preview: '' }, findings: [], rewriteAllowed: false };
   const client = {
-    requestAccess: async () => { calls.push({ action: 'access' }); return permission; },
-    status: async options => { calls.push({ action: 'status', options }); if (statusGate) await statusGate.promise; return { connections: [FIRST, SECOND], usage: usage(0) }; },
-    configure: async (fields, options) => { calls.push({ action: 'configure', fields, options }); return { connections: [FIRST, SECOND], usage: usage(0) }; },
-    remove: async id => { calls.push({ action: 'remove', id }); return { connections: [SECOND], usage: usage(0) }; },
+    requestAccess: async () => { calls.push({ action: 'access' }); return typeof permission === 'function' ? permission() : permission; },
+    status: async options => { calls.push({ action: 'status', options }); if (statusGate) await statusGate.promise; return { connections, usage: usage(0) }; },
+    configure: async (fields, options) => { calls.push({ action: 'configure', fields, options }); return configure ? configure() : { connections, usage: usage(0) }; },
+    remove: async (id, options) => { calls.push({ action: 'remove', id, options }); return remove ? remove() : { connections: [SECOND], usage: usage(0) }; },
     review: async (fields, options) => {
       calls.push({ action: 'review', fields, options });
       if (review) return review(fields, options);
-      return { text: response(reply), provider: fields.connectionId === SECOND.id ? 'hicap' : 'openai', model: fields.model, usage: usage(1) };
+      return { text: response(reply), provider: connections.find(item => item.id === fields.connectionId)?.provider ?? 'openai', model: fields.model, usage: usage(1) };
     },
   };
-  const storage = { get: storageGet ?? (async () => ({ [SETTINGS_KEY]: saved })), set: async value => writes.push(JSON.parse(JSON.stringify(value))) };
+  const storage = { get: storageGet ?? (async () => ({ [SETTINGS_KEY]: saved })), set: async value => {
+    writes.push(JSON.parse(JSON.stringify(value)));
+    await storageSet?.(value);
+  } };
   const ui = createApiAssistance({ document, client, storage,
     getInput: () => state.input, getFindings: () => state.findings, canRewrite: () => state.rewriteAllowed,
-    onKeepDetails: details => kept.push(details), onRewrite: text => rewritten.push(text) });
+    onKeepDetails: details => { kept.push(details); return keepFocusId && $(keepFocusId); },
+    onRewrite: text => {
+      if (rejectRewrite) return false;
+      rewritten.push(text); return rewriteFocusId && $(rewriteFocusId);
+    } });
   return { $, ui, document, nodes, state, calls, kept, rewritten, writes, client,
     reviewCalls: () => calls.filter(call => call.action === 'review'),
     check: async () => { await ui.open({ currentTarget: $('api-open') }); await $('api-check').dispatch('click'); },
@@ -209,7 +221,7 @@ test('stopping a request aborts waiting and leaves the draft usable without retr
 
 test('rewrite requires a usable current local preview and an explicit apply action', async () => {
   const rewrite = 'Please help me create a practical birthday-party plan.';
-  const f = fixture({ reply: { interpretation: '', revisedPrompt: rewrite } }); await f.check(); await f.stage('rewrite');
+  const f = fixture({ rewriteFocusId: 'revised-prompt', reply: { interpretation: '', revisedPrompt: rewrite } }); await f.check(); await f.stage('rewrite');
   await f.$('api-preview').dispatch('click'); assert.equal(f.$('api-send').disabled, true); assert.match(f.$('api-status').textContent, /Build|resolve/i);
   f.state.rewriteAllowed = true; f.state.input.preview = 'Help me plan a birthday party.';
   await f.$('api-preview').dispatch('click'); await f.$('api-send').dispatch('click');
@@ -217,6 +229,7 @@ test('rewrite requires a usable current local preview and an explicit apply acti
   const apply = f.$('api-result-card').querySelector('button'); assert.equal(apply.textContent, 'Put this in the preview');
   await apply.dispatch('click'); assert.deepEqual(f.rewritten, [rewrite]);
   assert.equal(f.state.input.prompt, 'Help me plan a birthday party.'); assert.equal(f.$('api-dialog').open, false);
+  await f.$('api-dialog').flush(); assert.equal(f.document.activeElement, f.$('revised-prompt'));
 });
 
 test('permission refusal leaves basic work intact and never opens credential or provider requests', async () => {
@@ -252,6 +265,108 @@ test('an older queued close event does not cancel a newly reopened companion act
   const current = f.calls.find(call => call.action === 'status'); assert.ok(current); assert.equal(current.options.signal.aborted, false);
   assert.equal(f.$('api-dialog').open, true); assert.notEqual(f.document.activeElement, f.$('api-open'));
   gate.resolve(); await check;
+});
+
+test('Done stops the previous request before its queued close event and ignores its late reply', async () => {
+  const oldRequest = deferred(), newSetup = deferred();
+  const f = fixture({ review: () => oldRequest.promise, configure: () => newSetup.promise });
+  await f.check(); await f.$('api-preview').dispatch('click');
+  const send = f.$('api-send').dispatch('click'); await tick();
+  assert.equal(f.document.activeElement, f.$('api-stop'));
+  await f.$('api-close').dispatch('click');
+  assert.equal(f.reviewCalls()[0].options.signal.aborted, true);
+  assert.equal(f.$('api-shared-input').value, '');
+  await f.ui.open({ currentTarget: f.$('api-open') });
+  const setup = f.$('api-connect').dispatch('click'); await tick();
+  await f.$('api-dialog').flush();
+  oldRequest.resolve({ text: response({}), provider: 'openai', model: FIRST.model, usage: usage(1) }); await send;
+  assert.equal(f.$('api-result').hidden, true);
+  assert.equal(f.$('api-stop').hidden, false);
+  assert.match(f.$('api-status').textContent, /Opening the companion/);
+  newSetup.resolve({ connections: [FIRST, SECOND], usage: usage(1) }); await setup;
+  assert.match(f.$('api-status').textContent, /Connection settings saved/);
+});
+
+test('Escape cancels pending setup permission before native work and returns focus', async () => {
+  const gate = deferred(), f = fixture({ permission: () => gate.promise });
+  await f.ui.open({ currentTarget: f.$('api-open') });
+  const setup = f.$('api-connect').dispatch('click'); await tick();
+  const event = await f.$('api-dialog').dispatch('cancel');
+  assert.equal(event.defaultPrevented, true);
+  assert.equal(f.$('api-dialog').open, false);
+  await f.$('api-dialog').flush();
+  assert.equal(f.document.activeElement, f.$('api-open'));
+  gate.resolve(true); await setup;
+  assert.deepEqual(f.calls.map(call => call.action), ['access']);
+  assert.match(f.$('api-status').textContent, /Stopped waiting for the companion/);
+});
+
+test('a stopped remove cannot change the reopened dialog or its settings', async () => {
+  const gate = deferred(), f = fixture({ remove: () => gate.promise }); await f.check();
+  const remove = f.$('api-remove').dispatch('click'); await tick();
+  await f.$('api-stop').dispatch('click');
+  assert.equal(f.calls.find(call => call.action === 'remove').options.signal.aborted, true);
+  assert.match(f.$('api-status').textContent, /Check connection setup/);
+  assert.equal(f.document.activeElement, f.$('api-preview'));
+  await f.$('api-close').dispatch('click'); await f.ui.open({ currentTarget: f.$('api-open') });
+  await f.$('api-dialog').flush();
+  await f.$('api-preview').dispatch('click');
+  gate.resolve({ connections: [SECOND], usage: usage(0) }); await remove;
+  assert.match(f.$('api-share-destination').textContent, /My OpenAI/);
+  assert.match(f.$('api-status').textContent, /Review what will be shared/);
+  assert.equal(f.writes.length, 1);
+});
+
+test('a completed check cannot publish success or focus after closing during storage', async () => {
+  const gate = deferred(), f = fixture({ storageSet: () => gate.promise });
+  const check = f.check(); await tick();
+  assert.equal(f.writes.length, 1);
+  await f.$('api-close').dispatch('click');
+  await f.ui.open({ currentTarget: f.$('api-open') });
+  await f.$('api-dialog').flush();
+  await f.$('api-preview').dispatch('click');
+  gate.resolve(); await check;
+  assert.equal(f.document.activeElement, f.$('api-share-title'));
+  assert.match(f.$('api-status').textContent, /Review what will be shared/);
+});
+
+test('native setup cancellation and check success use action-specific messages', async () => {
+  const f = fixture({ configure: () => { throw Object.assign(new Error('private diagnostic'), { code: 'cancelled' }); } });
+  await f.check();
+  assert.match(f.$('api-status').textContent, /Saved connections found/);
+  await f.$('api-connect').dispatch('click');
+  assert.match(f.$('api-status').textContent, /Connection setup was cancelled/);
+  assert.doesNotMatch(f.$('api-status').textContent, /private diagnostic|install/i);
+  assert.equal(f.reviewCalls().length, 0);
+});
+
+test('keyboard focus follows result cards, choices, and the next draft action', async () => {
+  const f = fixture({ keepFocusId: 'generate-revision', reply: { questions: [{ question: 'How many guests?', why: 'Plan supplies.' }] } });
+  await f.check(); await f.$('api-preview').dispatch('click');
+  await f.$('api-share-back').dispatch('click');
+  assert.equal(f.document.activeElement, f.$('api-preview'));
+  await f.$('api-preview').dispatch('click'); await f.$('api-send').dispatch('click');
+  assert.match(f.document.activeElement.textContent, /How the AI understood/);
+  await f.$('api-next').dispatch('click');
+  assert.equal(f.document.activeElement.textContent, 'How many guests?');
+  const answer = f.$('api-result-card').querySelector('textarea'); answer.value = 'Six.'; await answer.dispatch('input');
+  await f.$('api-next').dispatch('click');
+  assert.equal(f.$('api-next').disabled, true);
+  assert.equal(f.document.activeElement.textContent, 'Keep in mind');
+  await f.$('api-keep').dispatch('click'); await f.$('api-dialog').flush();
+  assert.equal(f.document.activeElement, f.$('generate-revision'));
+});
+
+test('refused wording does not close the dialog or claim it was applied', async () => {
+  const f = fixture({ rejectRewrite: true, reply: { interpretation: '', revisedPrompt: 'Please help me plan a birthday party.' } });
+  await f.check(); await f.stage('rewrite');
+  f.state.rewriteAllowed = true; f.state.input.preview = 'Help me plan a birthday party.';
+  await f.$('api-preview').dispatch('click'); await f.$('api-send').dispatch('click');
+  await f.$('api-result-card').querySelector('button').dispatch('click');
+  assert.equal(f.$('api-dialog').open, true);
+  assert.equal(f.document.activeElement, f.$('api-preview'));
+  assert.deepEqual(f.rewritten, []);
+  assert.match(f.$('api-status').textContent, /preview needs attention/);
 });
 
 test('keeping the matching API task answer resolves help without repeating it in another editor', async () => {
@@ -322,4 +437,49 @@ test('a matching question is linked only while the local task question is requir
     assert.equal(kept.answerRole, required ? 'task' : undefined);
     assert.equal(f.reviewCalls().length, 1);
   }
+});
+
+test('a personal Hicap default can use all three explicit model choices without adding another key or connection', async () => {
+  const models = { interpret: 'family/interpret-fixture', suggest: 'family/suggest-fixture', rewrite: 'family/rewrite-fixture' };
+  const saved = { defaultConnectionId: SECOND.id, overrides: Object.fromEntries(Object.entries(models).map(([stage, model]) =>
+    [stage, { connectionId: '', model }])) };
+  const f = fixture({ saved, connections: [SECOND] }); f.state.rewriteAllowed = true;
+  await f.check();
+  for (const [stage, model] of Object.entries(models)) {
+    await f.stage(stage); await f.$('api-preview').dispatch('click');
+    assert.match(f.$('api-share-destination').textContent, /Hicap/);
+    await f.$('api-send').dispatch('click');
+    const call = f.reviewCalls().at(-1);
+    assert.equal(call.fields.connectionId, SECOND.id); assert.equal(call.fields.model, model);
+    assert.equal(call.fields.stage, stage); assert.equal('apiKey' in call.fields, false);
+  }
+  assert.equal(f.reviewCalls().length, 3);
+  assert.equal(f.calls.some(item => item.action === 'configure'), false, 'Stage choices do not create more key entries');
+  const stored = f.writes.at(-1)[SETTINGS_KEY];
+  assert.deepEqual(stored, saved); assert.equal(Object.hasOwn(stored, 'provider'), false);
+});
+
+test('a fresh shared user has no personal Hicap defaults, stage choices or automatic connection', async () => {
+  const personal = fixture({ saved: { defaultConnectionId: SECOND.id, overrides: { suggest: { model: 'family/personal-model', connectionId: SECOND.id } } }, connections: [SECOND] });
+  await personal.check(); assert.equal(personal.$('api-connection').value, SECOND.id);
+  const fresh = fixture({ connections: [] }); await fresh.check();
+  assert.equal(fresh.$('api-connection-field').hidden, true); assert.equal(fresh.$('api-preview').disabled, true);
+  assert.match(fresh.$('api-destination').textContent, /No service connected/);
+  const stored = fresh.writes.at(-1)[SETTINGS_KEY];
+  assert.equal(stored.defaultConnectionId, '');
+  assert.ok(Object.values(stored.overrides).every(value => value.connectionId === '' && value.model === ''));
+  assert.equal(JSON.stringify(stored).includes('personal-model'), false); assert.equal(JSON.stringify(stored).includes(SECOND.id), false);
+  assert.equal(fresh.reviewCalls().length, 0); assert.equal(fresh.calls.some(item => item.action === 'configure'), false);
+});
+
+test('Google Gemini is clearly named and uses its own connection and exact model without rewriting the draft', async () => {
+  const gemini = { id: '33333333-3333-3333-3333-333333333333', provider: 'gemini', label: 'My Google connection', model: 'models/gemini-fixture' };
+  const f = fixture({ connections: [gemini] }); const before = structuredClone(f.state.input);
+  await f.check(); assert.match(f.$('api-connection').textContent, /Google Gemini/);
+  assert.match(f.$('api-destination').textContent, /Google Gemini/);
+  await f.$('api-preview').dispatch('click'); assert.match(f.$('api-share-destination').textContent, /Google Gemini/);
+  await f.$('api-send').dispatch('click');
+  assert.equal(f.reviewCalls()[0].fields.connectionId, gemini.id);
+  assert.equal(f.reviewCalls()[0].fields.model, gemini.model); assert.deepEqual(f.state.input, before);
+  assert.equal(f.$('api-result').hidden, false); assert.equal(f.kept.length, 0); assert.equal(f.rewritten.length, 0);
 });

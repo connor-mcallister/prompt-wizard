@@ -1,8 +1,8 @@
 # What works without an AI service
 
-**Current source: v0.16.5.** Ordinary review does not need an API account, model download or paid service. Local rules and bundled reference data support the main flow. The explanation screen describes the actual checks, source records and calculations; it does not ask AI to invent a reason afterward.
+**Current source: v0.16.8.** Ordinary review does not need an API account, model download or paid service. Local rules and bundled reference data support the main flow. The explanation screen describes the actual checks, source records and calculations; it does not ask AI to invent a reason afterward.
 
-Optional local models and personal-key API assistance are implemented enhancements, with separate setup and verification limits. Browser **Open in an AI chat** needs neither: it copies a valid preview, opens a fixed service website, and leaves paste/send to the person. The off-by-default Site reminder is another separate option: a small launcher after optional site access, without reading drafts or running Review. See [the README](../README.md) for these routes.
+Optional local models and personal-key API assistance are implemented enhancements, with separate setup and verification limits. Browser **Open in an AI chat** needs neither: it offers eight fixed service websites. Copy & open leaves paste manual; separate optional Fill empty chat box uses selected-site access and protected placement. Sending stays with the person. The off-by-default Site reminder is another separate option: a small launcher after optional site access, without reading drafts or running Review. See [the README](../README.md) for these routes.
 
 The extension already has a structured copy of the supplied references. It does not reread every PDF, workbook or specification each time someone reviews a prompt. The development importer prepares the reference records; the review code applies the checks and comparison rules the project has implemented. Adding a document alone does not automatically add new reasoning abilities or new assessment evidence.
 
@@ -29,7 +29,7 @@ All new depth findings are advisory. Existing missing-task, unresolved-conflict 
 
 **Suggested instructions** in Optional tools includes task-specific refinements, with up to eight extra blocks from the local catalog. The person chooses whether to include one; it is not inserted automatically or treated as a fact. Selected edits survive Build and Undo even if a later catalog no longer offers them. Changing selected instructions marks an earlier model comparison out of date. A different source starts fresh. Task-specific guidance can also identify what to check in an actual answer, without claiming that any model has met those checks.
 
-Every supplied criterion has a [coverage policy](LOCAL_CRITERIA_COVERAGE.md): 22 primarily support prompt checks, 32 correspond to wizard controls, and 113 need other evidence. The full set contains 167 definitions, not 167 independent detectors. Current model response quality, provider disclosures, specialist risks and observed usability cannot be established by a draft-text rule. No-cue results therefore do not become passes, scores or current model ratings. The underlying source snapshot, measured values and ranking calculation are unchanged. See [the v0.8 revision notes](REVISION_0.8.0.md) for examples and manual retest tasks.
+Every supplied criterion has a [coverage policy](LOCAL_CRITERIA_COVERAGE.md): 22 primarily support prompt checks, 32 correspond to wizard controls, and 113 need other evidence. The full set contains 167 definitions, not 167 independent detectors. Current model response quality, provider disclosures, specialist risks and observed usability cannot be established by a draft-text rule. No-cue results therefore do not become passes, scores or current model ratings. The underlying source snapshot, measured values and ranking calculation are unchanged. See the v0.8 revision notes for examples and manual retest tasks.
 
 ## What the sources establish
 
@@ -51,7 +51,7 @@ The document-based implementation can improve without adding an API: add a clear
 
 ## Implemented optional AI, with local authority retained
 
-Local helpers can suggest a task or wording after their separate downloads. Personal API assistance can propose interpretation, deeper feedback or wording through an installed companion and the person's OpenAI/Hicap account. These optional routes do not replace the local evidence lookup, filters, numerical comparison or current-preview safeguards. A model suggestion cannot establish missing benchmark evidence.
+Local helpers can suggest a task or wording after their separate downloads. Personal API assistance can propose interpretation, deeper feedback or wording through an installed companion and the person's OpenAI/Gemini/Hicap account. These optional routes do not replace the local evidence lookup, filters, numerical comparison or current-preview safeguards. A model suggestion cannot establish missing benchmark evidence.
 
 API assistance shows the destination/model and complete included payload in a request preview, with a separate Send action. A failed, cancelled or stale response leaves local work available. Kept feedback enters the existing answer/instruction workflow; a matching required task question reuses the local task editor. API wording enters the preview only after explicit apply. The explanation distinguishes the initial local Build from later changes. Live provider and credential behavior remain unverified by the simulated tests; see [API setup](API_SETUP.md).
 
@@ -59,7 +59,7 @@ A fresh installation needs no configured AI service. The main flow continues to 
 
 ## Plain-language acceptance walkthrough
 
-The [v0.4 inspection](HEURISTIC_REVIEW_V0.4.md) led to v0.5 repairs; the later [v0.16.2 three-reviewer AI inspection](HEURISTIC_REVIEW_V0.16.2.md) led to [five v0.16.3 corrections](REVISION_0.16.3.md). These source inspections are not human participants. The tasks below remain proposed human checks; software inspection does not replace them.
+The v0.4 inspection led to v0.5 repairs; the later v0.16.2 three-reviewer AI inspection led to five v0.16.3 corrections. These source inspections are not human participants. The tasks below remain proposed human checks; software inspection does not replace them.
 
 Status: proposed manual checks, not completed evaluation findings. Use fictional prompts. Ask a group member who has not read the code to try the flow and explain what they understand in their own words.
 
@@ -72,7 +72,7 @@ Status: proposed manual checks, not completed evaluation findings. Use fictional
 | Unsupported writing task | Understand that missing task evidence is not a low score. Continue with available prompt help or keep the existing model. |
 | Revised-prompt explanation | Identify the supplied context and selected additions that entered the proposal. Compare any replaced wording with the original, reject an unwanted change and use Undo/Restore. |
 | No provider configured | Complete a local review and revision. Understand that no service received the prompt and that AI assistance is optional. |
-| Browser handoff | Explain that Copy & open copies the exact preview and opens a service; paste/send and New chat remain under the person's control. Recover from a blocked clipboard without losing edits. |
+| Browser handoff | Explain manual Copy & open versus optional Fill empty chat box. Both use the exact preview; autofill refuses nonempty/uncertain fields and requires selected-site access. Inspect and send manually. Recover from refusal, denied access or a blocked clipboard without losing edits. |
 | Site reminder | Find its optional setting, explain the site access request, hide it for the page and turn it off globally. Opening the launcher should not import a draft or start Review. |
 | Reset and a new session | Clear prompt/review content while retaining only deliberately saved preferences. Recognize the active preset and any temporary changes. |
 

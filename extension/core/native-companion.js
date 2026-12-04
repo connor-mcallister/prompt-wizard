@@ -2,6 +2,20 @@
 export const COMPANION_HOST = 'org.promptwizard.companion';
 export const COMPANION_VERSION = 1;
 export const API_MODEL_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,119}$/;
+export const API_PROVIDER_IDS = Object.freeze(['openai', 'gemini', 'hicap']);
+
+/** Gemini uses one model resource segment, never a caller-provided URL/path. */
+export function geminiModelId(value) {
+  if (typeof value !== 'string' || value.length > 120) return null;
+  const model = value.startsWith('models/') ? value.slice(7) : value;
+  const match = /^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.exec(model);
+  return match?.[0] === model ? model : null;
+}
+
+export function isApiProviderModel(provider, model) {
+  return API_PROVIDER_IDS.includes(provider) && typeof model === 'string' && API_MODEL_PATTERN.test(model)
+    && (provider !== 'gemini' || geminiModelId(model) !== null);
+}
 
 const MESSAGES = Object.freeze({
   unavailable: 'The API companion is not available. Install it for this extension, then check the connection again.',
@@ -34,16 +48,17 @@ const MESSAGES = Object.freeze({
 });
 
 export function companionError(code = 'unavailable') {
-  const error = new Error(MESSAGES[code] ?? MESSAGES.provider);
-  error.code = Object.hasOwn(MESSAGES, code) ? code : 'provider';
+  const safeCode = typeof code === 'string' && Object.hasOwn(MESSAGES, code) ? code : 'provider';
+  const error = new Error(MESSAGES[safeCode]);
+  error.code = safeCode;
   return error;
 }
 
 function safeStatus(data) {
   if (!data || !Array.isArray(data.connections) || data.connections.length > 8) throw companionError('invalid_response');
   const connections = data.connections.map(item => {
-    if (!item || !/^[a-zA-Z0-9_-]{1,80}$/.test(item.id ?? '') || !['openai', 'hicap'].includes(item.provider)
-      || typeof item.label !== 'string' || !item.label.trim() || item.label.length > 60 || !API_MODEL_PATTERN.test(item.model ?? '')) throw companionError('invalid_response');
+    if (!item || !/^[a-zA-Z0-9_-]{1,80}$/.test(item.id ?? '') || !isApiProviderModel(item.provider, item.model)
+      || typeof item.label !== 'string' || !item.label.trim() || item.label.length > 60) throw companionError('invalid_response');
     return { id: item.id, label: item.label, provider: item.provider, model: item.model };
   });
   if (new Set(connections.map(item => item.id)).size !== connections.length) throw companionError('invalid_response');
@@ -94,7 +109,7 @@ export function createNativeCompanion({ runtime = globalThis.chrome?.runtime, pe
             try {
               if (action !== 'review') return finish(null, safeStatus(reply.data));
               const data = reply.data;
-              if (!data || typeof data.text !== 'string' || data.text.length > 32000 || !['openai', 'hicap'].includes(data.provider)
+              if (!data || typeof data.text !== 'string' || data.text.length > 32000 || !isApiProviderModel(data.provider, data.model)
                 || data.model !== fields.model) return finish(companionError('invalid_response'));
               finish(null, { text: data.text, provider: data.provider, model: data.model, usage: safeUsage(data.usage),
                 servedModel: API_MODEL_PATTERN.test(data.servedModel ?? '') ? data.servedModel : null });

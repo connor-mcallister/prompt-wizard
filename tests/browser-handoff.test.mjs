@@ -6,8 +6,8 @@ import { createBrowserHandoff } from '../extension/ui/browser-handoff.js';
 // In-memory controls exercise the real controller. They do not establish real
 // Chrome focus, clipboard permissions, site loading or installed geometry.
 const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; };
-function fixture({ copy, open } = {}) {
-  const nodes = new Map(), closeEvents = [], copies = [], opens = [], statuses = [];
+function fixture({ copy, open, fill, access } = {}) {
+  const nodes = new Map(), closeEvents = [], copies = [], opens = [], statuses = [], fills = [], grants = [];
   const doc = { activeElement: null };
   class Element {
     constructor(tag = 'div') { this.tagName = tag.toUpperCase(); this.children = []; this.parentElement = null;
@@ -26,15 +26,18 @@ function fixture({ copy, open } = {}) {
   const $ = id => { if (!nodes.has(id)) nodes.set(id, new Element()); return nodes.get(id); };
   doc.getElementById = $; doc.createElement = tag => new Element(tag);
   const dialog = $('handoff-dialog');
-  for (const id of ['handoff-service', 'handoff-copy-open', 'handoff-open-site', 'handoff-close', 'handoff-status', 'handoff-destination', 'handoff-manual']) $(id).parentElement = dialog;
+  for (const id of ['handoff-service', 'handoff-copy-open', 'handoff-autofill', 'handoff-open-site', 'handoff-close', 'handoff-status', 'handoff-destination', 'handoff-manual']) $(id).parentElement = dialog;
   $('handoff-manual-text').parentElement = $('handoff-manual');
   const state = { candidate: {}, text: '  A fictional edited prompt.\nKeep this whitespace.\n', usable: true };
   let clipboard = '';
   const ui = createBrowserHandoff({ document: doc, getPreview: () => state,
     copyText: async text => { copies.push(text); if (copy) await copy(text); clipboard = text; },
     openSite: async id => { opens.push(id); if (open) await open(id); },
+    autofillAvailable: true,
+    requestFillAccess: origin => { grants.push(origin); return access ? access(origin) : Promise.resolve(true); },
+    autofillClient: { fill: async options => { fills.push(options); return fill ? fill(options) : { ok: true, filled: true, opened: true, code: 'FILLED' }; } },
     onStatus: message => statuses.push(message), returnFallback: () => $('revised-prompt') });
-  return { $, doc, state, ui, copies, opens, statuses, clipboard: () => clipboard,
+  return { $, doc, state, ui, copies, opens, statuses, fills, grants, clipboard: () => clipboard,
     choose: async id => { $('handoff-service').value = id; await $('handoff-service').fire('change'); },
     start: async (id = 'chatgpt') => { ui.open($('handoff-open')); $('handoff-service').value = id; await $('handoff-service').fire('change'); },
     flushClose: async () => { while (closeEvents.length) await closeEvents.shift()(); } };
@@ -49,7 +52,7 @@ test('handoff stays behind one named action and the error-only copy field is rea
   assert.match(html, /<textarea id="handoff-manual-text"[^>]*readonly/);
   assert.match(html, /<div id="handoff-manual" hidden>/);
   const f = fixture(); f.ui.open(f.$('handoff-open')); await f.choose('claude');
-  assert.equal(f.$('handoff-service').children.length, 8, 'Seven choices plus a neutral placeholder');
+  assert.equal(f.$('handoff-service').children.length, 9, 'Eight choices plus a neutral placeholder');
   assert.equal(f.copies.length, 0); assert.equal(f.opens.length, 0);
   f.ui.close(); await f.flushClose();
   assert.equal(f.doc.activeElement, f.$('handoff-open'));
@@ -168,4 +171,96 @@ test('Escape cancels the dialog, preserves the preview and restores the opener',
   assert.equal(event.prevented, true); assert.equal(f.$('handoff-dialog').open, false);
   await f.flushClose(); assert.equal(f.doc.activeElement, f.$('handoff-open'));
   assert.deepEqual(f.state, before); assert.equal(f.copies.length, 0); assert.equal(f.opens.length, 0);
+});
+
+test('optional autofill requests only the selected site and uses the exact valid preview without consuming it', async () => {
+  const f = fixture(), before = { ...f.state }; await f.start('grok');
+  assert.equal(await f.ui.fillAndOpen(), true);
+  assert.deepEqual(f.grants, ['https://grok.com/*']); assert.equal(f.fills.length, 1);
+  assert.equal(f.fills[0].text, before.text); assert.equal(f.fills[0].destinationId, 'grok');
+  assert.equal(f.fills[0].isCurrent(), true); assert.equal(f.fills[0].signal.aborted, false);
+  assert.deepEqual(f.state, before); assert.deepEqual(f.opens, []);
+  assert.match(f.statuses.at(-1), /full preview.*Grok.*send it yourself/i);
+  assert.equal(f.statuses.at(-1).includes(before.text), false);
+});
+
+test('normal Copy & open never requests autofill access or calls the filler', async () => {
+  const f = fixture(); await f.start(); assert.equal(await f.ui.copyAndOpen(), true);
+  assert.deepEqual(f.grants, []); assert.deepEqual(f.fills, []);
+});
+
+test('denied site access opens nothing and offers the existing manual path without a second copy', async () => {
+  const f = fixture({ access: async () => false }); await f.start('qwen');
+  assert.equal(await f.ui.fillAndOpen(), false); assert.equal(f.fills.length, 0);
+  assert.deepEqual(f.opens, []); assert.match(f.$('handoff-status').textContent, /Nothing was opened or filled/);
+  assert.equal(await f.ui.openAfterCopy(), true); assert.deepEqual(f.opens, ['qwen']); assert.equal(f.copies.length, 1);
+});
+
+test('clipboard denial can still fill after an explicit autofill choice without claiming a copy', async () => {
+  const f = fixture({ copy: async () => { throw new Error('denied'); } }); await f.start();
+  assert.equal(await f.ui.fillAndOpen(), true); assert.equal(f.fills.length, 1);
+  assert.doesNotMatch(f.$('handoff-status').textContent, /copied|backup/i);
+  assert.equal(f.$('handoff-manual').hidden, true);
+});
+
+test('failed fill and clipboard denial preserve exact manual text without claiming opened or copied success', async () => {
+  const f = fixture({ copy: async () => { throw new Error('denied'); },
+    fill: async () => ({ ok: false, filled: false, opened: true, code: 'NONEMPTY_COMPOSER' }) }); await f.start();
+  assert.equal(await f.ui.fillAndOpen(), false); assert.equal(f.$('handoff-manual-text').value, f.state.text);
+  assert.equal(f.$('handoff-manual').hidden, false); assert.equal(f.$('handoff-open-site').hidden, true);
+  assert.match(f.$('handoff-status').textContent, /existing draft.*left unchanged.*Clipboard access was unavailable/i);
+  assert.doesNotMatch(f.$('handoff-status').textContent, /was copied|full preview is in/i);
+  assert.equal(f.opens.length, 0);
+});
+
+test('autofill refusal and uncertain transport messages give a truthful manual fallback', async () => {
+  for (const [code, opened, expected] of [
+    ['AMBIGUOUS_COMPOSER', true, /More than one/], ['PAGE_CHANGED', true, /sign-in page/],
+    ['NOT_ACCEPTED', true, /did not keep the exact/], ['USER_INTERACTION', true, /focus or input changed/],
+    ['OPEN_FAILED', false, /could not be opened/], ['UNAVAILABLE', false, /may already be open/]
+  ]) {
+    const f = fixture({ fill: async () => ({ ok: false, filled: false, opened, code }) }); await f.start();
+    assert.equal(await f.ui.fillAndOpen(), false); assert.match(f.$('handoff-status').textContent, expected);
+    assert.match(f.$('handoff-status').textContent, /was copied for manual paste/);
+    assert.equal(f.opens.length, 0);
+  }
+});
+
+test('close or changed inputs while site permission waits prevent any autofill job', async () => {
+  for (const change of [f => f.ui.close(), f => { f.state.text += ' changed'; f.ui.sync(); },
+    f => { f.state.candidate = null; f.ui.sync(); }]) {
+    const gate = deferred(), f = fixture({ access: () => gate.promise }); await f.start();
+    const work = f.ui.fillAndOpen(); change(f); gate.resolve(true);
+    assert.equal(await work, false); assert.equal(f.fills.length, 0); assert.equal(f.opens.length, 0);
+  }
+});
+
+test('pending autofill is aborted on close, reset, invalidation or changed service', async () => {
+  for (const change of [f => f.ui.close(), f => f.ui.clear(),
+    f => { f.state.text += ' changed'; f.ui.sync(); }, f => f.choose('grok')]) {
+    const gate = deferred(), f = fixture({ fill: () => gate.promise }); await f.start();
+    const work = f.ui.fillAndOpen();
+    while (!f.fills.length) await new Promise(done => setImmediate(done));
+    const signal = f.fills[0].signal; await change(f); assert.equal(signal.aborted, true);
+    const notice = f.$('handoff-status').textContent; gate.resolve({ ok: true, filled: true, opened: true, code: 'FILLED' });
+    assert.equal(await work, false); assert.equal(f.$('handoff-status').textContent, notice);
+    assert.deepEqual(f.statuses, []);
+  }
+});
+
+test('duplicate autofill and manual launch clicks cannot overlap a pending fill', async () => {
+  const gate = deferred(), f = fixture({ fill: () => gate.promise }); await f.start();
+  const work = f.ui.fillAndOpen();
+  while (!f.fills.length) await new Promise(done => setImmediate(done));
+  assert.equal(await f.ui.fillAndOpen(), false); assert.equal(await f.ui.copyAndOpen(), false);
+  assert.equal(f.grants.length, 1); assert.equal(f.copies.length, 1); assert.equal(f.fills.length, 1);
+  gate.resolve({ ok: true, filled: true, opened: true, code: 'FILLED' }); assert.equal(await work, true);
+});
+
+test('oversized or invalid previews request no permissions, copy, opening or filling', async () => {
+  for (const change of [f => { f.state.text = 'x'.repeat(30001); }, f => { f.state.usable = false; }, f => { f.state.text = ' '; }]) {
+    const f = fixture(); await f.start(); change(f);
+    assert.equal(await f.ui.fillAndOpen(), false);
+    assert.deepEqual(f.grants, []); assert.deepEqual(f.copies, []); assert.deepEqual(f.fills, []); assert.deepEqual(f.opens, []);
+  }
 });

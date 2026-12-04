@@ -32,6 +32,7 @@ export function createModelSetup({
     : Math.round(Math.max(0, Number(value) || 0) / 1048576)} MB`;
 
   function render(entry) {
+    const focused = doc.activeElement;
     const busy = Boolean(entry.operation);
     const downloading = ['downloading', 'verifying', 'cancelling'].includes(entry.status);
     const installed = entry.status === 'installed';
@@ -75,6 +76,9 @@ export function createModelSetup({
       ? 'Local AI helper setup is in progress. Keep this wizard tab open.'
       : count ? `${count} of ${entries.length} local AI helpers available.`
         : 'Local AI helpers can be added whenever you want.');
+    if (dialog.open && [entry.install, entry.cancel, entry.remove].includes(focused) && !visible(focused)) {
+      (visible(entry.cancel) ? entry.cancel : entry.heading).focus();
+    }
   }
 
   function applyStatus(entry, result) {

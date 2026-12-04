@@ -76,10 +76,12 @@ test('opening from a missing writing feature focuses that helper without startin
 test('download is a direct click action; progress and completion do not require reopening or reloading', async () => {
   const gate = deferred(); let options, started = false;
   const f = fixture({ install(id, received) { started = true; options = received; return gate.promise; } });
-  await f.setup.refresh(); const w = f.widgets.classifier;
+  f.setup.open(); await tick(); const w = f.widgets.classifier;
+  w.install.focus();
   w.install.dispatch('click');
   assert.equal(started, true, 'Permission request remains in the original click task');
   assert.equal(w.install.disabled, true); assert.equal(w.cancel.hidden, false);
+  assert.equal(f.doc.activeElement, w.cancel);
   options.onProgress({ status: 'downloading', receivedBytes: 1048576, totalBytes: 2097152 });
   assert.match(w.status.textContent, /1\.0 MB of 2\.0 MB/);
   assert.equal(w.progress.value, 1048576);
@@ -87,6 +89,7 @@ test('download is a direct click action; progress and completion do not require 
   f.states.set('classifier', { status: 'installed', source: 'browser' }); gate.resolve(); await tick();
   assert.match(w.status.textContent, /Downloaded · ready to try/);
   assert.equal(w.progress.hidden, true); assert.equal(w.install.hidden, true); assert.equal(w.remove.hidden, false);
+  assert.equal(f.doc.activeElement, w.title);
   assert.deepEqual(f.installed, ['classifier']); assert.equal(f.prompt.value, 'Keep this unsaved draft.');
 });
 
@@ -100,6 +103,7 @@ test('closing and reopening setup leaves a download running and never starts a d
   assert.equal(installs, 1); assert.equal(f.widgets.classifier.cancel.hidden, false);
   f.states.set('classifier', { status: 'installed', source: 'browser' }); gate.resolve(); await tick();
   assert.deepEqual(f.installed, ['classifier']); assert.equal(f.dialog.open, true);
+  assert.equal(f.doc.activeElement, f.heading);
 });
 
 test('cancel aborts only the requested download and offers retry after cleanup', async () => {

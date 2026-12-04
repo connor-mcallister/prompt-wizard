@@ -1,8 +1,8 @@
 # Optional local task classifier (BERT-family) · setup and limits
 
-Status: **optional local integrations; real-model behavior has not been revalidated for v0.16.5.** Aishwarya's supplied notes report a Chrome classifier trial on November 24, 2026, including a suggestion for "my python script crashes with a keyerror" and a 40-request evaluation. The historical results below use different thresholds from the current code. The test requests and example wordings were written by the same author, so those results are provisional. Current automated checks use simulated embeddings and writing outputs; they do not establish model accuracy or speed.
+Status: **optional local integrations; real-model behavior has not been revalidated for v0.16.8.** Aishwarya's supplied notes report a Chrome classifier trial on November 24, 2026, including a suggestion for "my python script crashes with a keyerror" and a 40-request evaluation. The historical results below use different thresholds from the current code. The test requests and example wordings were written by the same author, so those results are provisional. Current automated checks use simulated embeddings and writing outputs; they do not establish model accuracy or speed.
 
-These downloads are optional. **Open in an AI chat** copies a finished preview and opens a web service without a local model or API key. **Site reminder** adds an opt-in launcher with separate optional chat-site access. Neither feature installs or runs the BERT-family classifier or local writer. See [the main walkthrough](../README.md).
+These downloads are optional. **Open in an AI chat** offers eight web services without a local model or API key. Copy & open keeps paste manual; Fill empty chat box is a separate option requiring selected-site access and a verified empty composer. Sending remains manual. **Site reminder** adds an opt-in launcher with separate optional chat-site access. Neither feature installs or runs the BERT-family classifier or local writer. See [the main walkthrough](../README.md).
 
 ## What it does
 
@@ -46,7 +46,7 @@ All routes place the task-model files in `extension/models/all-MiniLM-L6-v2/` (g
 
 Scripts remain restricted to bundled code and WebAssembly. The manifest declares `unlimitedStorage` at installation so large model files can be kept locally; Chrome does not accept that permission as optional. In-plugin setup requests only optional download access to `https://huggingface.co/*` and `https://*.hf.co/*` after Download. The storage allowance does not trigger downloads or expand website access. The inference loader still refuses remote model requests. See [Chrome storage guidance](https://developer.chrome.com/docs/extensions/develop/concepts/storage-and-cookies).
 
-The seven optional chat origins in v0.16.5 belong to the separate Site reminder setting. Downloading a model does not enable the reminder or request its chat-site grants. Turning the reminder off does not remove model files or Hugging Face download access.
+The seven existing reminder origins also support explicitly requested autofill; Grok has an independent eighth origin for handoff/autofill only. The reminder's existing opt-in remains compatible. Each autofill requests only its selected origin and does not enable the reminder. Downloading a model does not enable the reminder or request its chat-site grants. Turning the reminder off does not remove model files or Hugging Face download access.
 
 ## Measure it before trusting it
 

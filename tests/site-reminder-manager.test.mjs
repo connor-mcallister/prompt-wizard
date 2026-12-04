@@ -39,8 +39,9 @@ function fixture({ enabled = false, granted = REMINDER_ORIGINS, registration = [
 const wizard = { id: 'unit-test', url: 'chrome-extension://unit-test/wizard.html?sourceTabId=4' };
 const webpage = { id: 'unit-test', frameId: 0, url: 'https://chatgpt.com/c/fictional', tab: { id: 4, url: 'https://chatgpt.com/c/fictional' } };
 
-test('reminder origin scope is exactly seven canonical HTTPS hosts without subdomain wildcards', () => {
+test('reminder origin scope preserves its seven canonical HTTPS hosts on upgrade without adding Grok', () => {
   assert.equal(REMINDER_ORIGINS.length, 7); assert.ok(Object.isFrozen(REMINDER_ORIGINS));
+  assert.equal(REMINDER_ORIGINS.includes('https://grok.com/*'), false);
   for (const origin of REMINDER_ORIGINS) { assert.match(origin, /^https:\/\/[^*]+\/\*$/); assert.equal(isReminderUrl(origin.replace('*', 'new')), true); }
   for (const url of ['https://chatgpt.com.attacker.invalid/', 'http://chatgpt.com/', 'https://example.com/', 'chrome-extension://unit-test/wizard.html']) assert.equal(isReminderUrl(url), false);
 });
@@ -145,7 +146,7 @@ test('actual permission-revocation listener retires access immediately without a
   f.api.storage.onChanged = event();
   const source = await readFile(new URL('../extension/background.js', import.meta.url), 'utf8');
   const binding = source.slice(source.indexOf("if (typeof chrome !== 'undefined'"));
-  vm.runInNewContext(binding, { chrome: f.api, createSiteReminderManager: () => f.manager, REMINDER_KEY, REMINDER_ORIGINS,
+  vm.runInNewContext(binding, { chrome: f.api, createSiteReminderManager: () => f.manager, createChatAutofillService: () => ({ attach() {} }), REMINDER_KEY, REMINDER_ORIGINS,
     openWizard() {}, handleCapture() {}, handleSiteReminder });
   await f.manager.setEnabled(true);
   f.api.permissions.onRemoved.emit({ origins: ['https://huggingface.co/*'] });

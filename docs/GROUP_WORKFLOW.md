@@ -42,7 +42,7 @@ Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**
 
 Keep that folder on your computer. Chrome reads the files from it. See the [README walkthrough](../README.md#get-started) for the demo.
 
-The current edition is **v0.16.5**. Check that the sidebar shows that version after updating. Ordinary review and the browser **Open in an AI chat → Copy & open** route need no API key or helper installation. Each group member chooses their own optional model downloads, reminder access and personal API connection on their computer; those settings, permissions and credentials do not travel through Git.
+The current edition is **v0.16.8**. Check that the sidebar shows that version after updating. Ordinary review and the browser **Open in an AI chat → Copy & open** route need no API key or helper installation. Optional **Fill empty chat box** asks for the selected site's access; **Copy & open** keeps working without it. Each group member chooses their own optional model downloads, chat-site access and personal API connection on their computer; those settings, permissions and credentials do not travel through Git.
 
 ## Make a change
 

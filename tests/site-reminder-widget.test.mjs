@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import { CHAT_DESTINATIONS } from '../extension/core/browser-handoff.js';
+import { REMINDER_ORIGINS } from '../extension/core/site-reminder.js';
 
 const source = await readFile(new URL('../extension/site-reminder.js', import.meta.url), 'utf8');
 const KEY = 'promptWizardSiteReminderV1';
@@ -60,8 +60,8 @@ function fixture({ enabled = true, granted = true, host = 'chatgpt.com', protoco
 }
 
 test('all seven opted-in HTTPS sites get one compact static launcher without page reads or focus changes', async () => {
-  for (const destination of CHAT_DESTINATIONS) {
-    const f = fixture({ host: new URL(destination.url).hostname }); await settle();
+  for (const origin of REMINDER_ORIGINS) {
+    const f = fixture({ host: new URL(origin).hostname }); await settle();
     assert.equal(f.widgets().length, 1); assert.deepEqual(f.reads, [KEY]);
     assert.deepEqual(f.messages, [{ type: 'GET_SITE_REMINDER_STATUS' }]);
     const parts = f.parts();
@@ -86,7 +86,7 @@ test('disabled, malformed or ungranted preferences cannot mount a reminder', asy
 });
 
 test('unsupported hosts, HTTP and child frames cause no storage, messaging or DOM work', async () => {
-  for (const options of [{ host: 'example.com' }, { host: 'chatgpt.com.attacker.test' }, { protocol: 'http:' }, { frame: true }]) {
+  for (const options of [{ host: 'example.com' }, { host: 'grok.com' }, { host: 'chatgpt.com.attacker.test' }, { protocol: 'http:' }, { frame: true }]) {
     const f = fixture(options); await settle();
     assert.equal(f.widgets().length, 0); assert.equal(f.reads.length, 0); assert.equal(f.messages.length, 0);
     assert.equal(f.runtimeListeners.length, 0); assert.equal(f.storageListeners.length, 0);

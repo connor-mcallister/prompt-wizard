@@ -1,4 +1,4 @@
-# Local criterion coverage · v0.16.5
+# Local criterion coverage · v0.16.8
 
 The local engine needs to do more than append a generic “add context” instruction. Its job is to identify a concrete missing decision, show the wording that caused concern, ask an answerable question, and carry the person's answer into the next proposed prompt. A request such as “help” leaves the intended task open. A complete short request, such as a clearly specified translation, should not be penalized merely for being short.
 

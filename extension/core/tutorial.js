@@ -14,14 +14,14 @@ export const TUTORIAL_STEPS = Object.freeze([
     selectors: ['#refinement-cards', '.nav-item[href="#review-area"]', '[data-flow-step="refine"]'],
     futureDescription: 'After Review, the Refine step shows one flagged point at a time, with a place to answer. Back and Next help you work through the useful details.' },
   { id: 'preview', title: 'Read it before using it',
-    description: 'Build combines your choices. Read the temporary preview; rebuilding asks before replacing edits. Use changes the draft. Open in an AI chat lets you copy it, then paste and send there.',
+    description: 'Build combines the details you kept. Read or edit the temporary preview. Use changes your draft and Copy takes the wording as shown. The wizard asks before rebuilding over your edits.',
     selectors: ['#revision-preview', '.nav-item[href="#revision-preview"]', '[data-flow-step="preview"]'],
-    futureDescription: 'After refining, choose Build revised prompt. Read the temporary preview; rebuilding asks before replacing edits. Use changes the draft. Open in an AI chat lets you copy, paste and send there.' },
+    futureDescription: 'After refining, choose Build revised prompt. Read or edit the temporary preview, then choose Use or Copy. The wizard asks before rebuilding over your edits.' },
   { id: 'tools', title: 'Keep extras within reach',
     description: 'Optional tools keeps extras out of the main flow. Choose More tools and references if needed, then Review preferences for the optional Site reminder.',
     selectors: ['#optional-tools-button'] },
   { id: 'helpers', title: 'Add AI help when you want it',
-    description: 'Local AI helpers run downloaded models here. Connect AI service uses your API key. Browser chat handoff and the Site reminder need no model download or API key.',
+    description: 'Local AI helpers run downloaded models here. Connect AI service uses your own API account and asks before sending. Open in an AI chat takes your preview to a website where you choose when to send.',
     selectors: ['.model-setup-home', '#model-setup-open'] },
 ]);
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { API_BASIC_RULES, API_STAGES, apiSnapshot, buildApiPreview, createApiSession, isApiPreviewCurrent, parseApiResponse } from '../extension/core/api-review.js';
+import { API_BASIC_RULES, API_STAGES, API_PROVIDERS, apiEndpoint, apiSnapshot, buildApiPreview, createApiSession, isApiPreviewCurrent, parseApiResponse } from '../extension/core/api-review.js';
 
 const connection = { id: 'personal-1', label: 'My personal account', provider: 'openai', model: 'gpt-4.1-mini' };
 const input = () => ({ prompt: 'Explain how this program reads a file.', preview: 'Explain how this program reads a file. Keep the answer under 100 words.',
@@ -11,6 +11,48 @@ const input = () => ({ prompt: 'Explain how this program reads a file.', preview
 const options = (overrides = {}) => ({ input: input(), connection: { ...connection }, stage: 'interpret', findings: [{ id: 'missing-code', title: 'Include the code', explanation: 'No supplied code appears here.', action: 'Paste the smallest relevant code.', criterionRefs: [{ id: 'C1', label: 'Relevant context', application: 'Source material is needed.' }] }], ...overrides });
 const answer = overrides => JSON.stringify({ interpretation: 'You want help understanding the supplied program.', questions: [], suggestions: [], revisedPrompt: '', ...overrides });
 const response = (text, preview) => ({ text, provider: preview.destination.provider, model: preview.destination.model, usage: { used: 1, limit: 20, day: '2026-11-27' } });
+
+test('Gemini preview resolves only a fixed single-model resource and retains the requested model identity', () => {
+  for (const model of ['gemini-fixture', 'models/gemini-fixture']) {
+    const source = options({ connection: { ...connection, provider: 'gemini', model } });
+    const preview = buildApiPreview(source);
+    assert.equal(preview.destination.endpoint, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-fixture:generateContent');
+    assert.equal(preview.destination.provider, 'gemini'); assert.equal(preview.destination.model, model);
+    assert.equal(preview.request.maxOutputTokens, 1600); assert.ok(preview.request.system.startsWith(API_BASIC_RULES));
+    assert.equal(isApiPreviewCurrent(preview, source), true);
+    preview.destination.endpoint = 'https://attacker.invalid/';
+    assert.equal(isApiPreviewCurrent(preview, source), false);
+  }
+  assert.equal(apiEndpoint('hicap', 'family/model'), 'https://api.hicap.ai/v1/chat/completions');
+  assert.equal(apiEndpoint('openai', 'example-model'), 'https://api.openai.com/v1/responses');
+});
+
+test('unsupported provider properties and Gemini path tricks cannot become request destinations', () => {
+  for (const provider of ['__proto__', 'constructor', 'toString', 'other', 'https://attacker.invalid']) {
+    assert.throws(() => buildApiPreview(options({ connection: { ...connection, provider } })), /saved personal API connection/);
+  }
+  for (const model of ['', 'models/', 'models/models/gemini', 'https://attacker.invalid', '../gemini', 'a/b', 'a:b',
+    'gemini?key=secret', 'gemini#fragment', 'gemini\n', 'gemini\r', 'gemini\0', 'gemini\u2028', 'g'.repeat(121), 'models/'+'g'.repeat(114), 123]) {
+    assert.throws(() => buildApiPreview(options({ connection: { ...connection, provider: 'gemini', model } })), /exact model ID/);
+  }
+  assert.ok(Object.isFrozen(API_PROVIDERS));
+  assert.ok(Object.values(API_PROVIDERS).every(Object.isFrozen));
+});
+
+test('Gemini has the same explicit send, source freshness and returned-provider boundary', async () => {
+  const source = options({ connection: { ...connection, provider: 'gemini', model: 'models/gemini-fixture' } });
+  const preview = buildApiPreview(source); let calls = 0;
+  const session = createApiSession({ client: { review: async payload => {
+    calls++; assert.equal(payload.model, 'models/gemini-fixture');
+    assert.equal(payload.connectionId, source.connection.id); assert.equal('apiKey' in payload, false);
+    return { ...response(answer(), preview), servedModel: 'gemini-fixture-001' };
+  } } });
+  assert.equal((await session.send(preview, { current: source })).sent, false); assert.equal(calls, 0);
+  const result = await session.send(preview, { current: source, confirmed: true });
+  assert.equal(result.status, 'suggestion'); assert.equal(result.servedModel, 'gemini-fixture-001'); assert.equal(calls, 1);
+  source.connection.model = 'gemini-other';
+  assert.equal((await session.send(preview, { current: source, confirmed: true })).status, 'stale'); assert.equal(calls, 1);
+});
 
 test('the preview binds all provided composition details and a fixed destination without credentials or unrelated history', () => {
   const source = options(); source.input.apiKey = 'never-copy-a-key'; source.input.history = ['unrelated earlier draft'];

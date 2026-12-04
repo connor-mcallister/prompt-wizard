@@ -155,7 +155,7 @@ function editProblemWording(evidence = activeProblem?.finding?.evidence?.[0]) {
     ...(evidence?.origin === 'goal' ? [$('revision-goal')] : []),
     $('prompt'), $('revision-goal'), $('revision-context'),
     ...document.querySelectorAll('[data-question-id] textarea'),
-    ...document.querySelectorAll('#suggestions textarea, #suggestions-more textarea, #prompt-options-host textarea'),
+    ...document.querySelectorAll('#suggestions textarea, #suggestions-more textarea, #prompt-options-host textarea, #saved-ai-instructions textarea'),
   ].filter(Boolean) : [];
   if (!target) target = candidates.find(field => evidence?.text && field.value?.includes(evidence.text)) ?? $('prompt');
   returnProblemFocus = false; $('problem-dialog').close();
@@ -240,7 +240,8 @@ function updateRevisionState() {
   $('revision-additions-summary').textContent = builtAdditions;
   $('revision-additions-summary').hidden = !builtAdditions;
   const previewState = explainPreviewState(candidate, { stale: outdated });
-  $('revision-stale').hidden = previewState.reason !== 'stale';
+  $('revision-stale').hidden = !outdated;
+  $('back-to-answers').textContent = outdated ? 'Refine and rebuild' : 'Back to answers';
   const usable = !!candidate && revisionSession.canUse(compositionInput());
   $('revision-conflict').hidden = previewState.reason !== 'conflict';
   $('revision-clarification').hidden = previewState.reason !== 'clarification';
@@ -468,7 +469,8 @@ function renderRefinementFlow() {
     for (const instruction of apiSelectedInstructions) {
       const label = node('label'), check = node('input'); check.type = 'checkbox'; check.checked = instruction.selected !== false;
       label.append(check, document.createTextNode(instruction.purpose || 'Optional instruction'));
-      const field = node('textarea'); field.value = instruction.text; field.setAttribute('aria-label', instruction.purpose || 'Saved AI instruction');
+      const field = node('textarea'); field.id = `kept-${instruction.id}`; field.value = instruction.text;
+      field.setAttribute('aria-label', instruction.purpose || 'Saved AI instruction');
       check.addEventListener('change', () => { instruction.selected = check.checked; updateRevisionState(); });
       field.addEventListener('input', () => { instruction.text = field.value; updateRevisionState(); });
       savedAi.append(label, field);
@@ -649,7 +651,7 @@ function promptEdited() {
   $('undo').disabled = !history.length;
 }
 function changePrompt(text, previousState = null) {
-  if (text === $('prompt').value) return;
+  if (text === $('prompt').value && previousState === null) return;
   rememberWizardChange(previousState);
   $('prompt').value = text; promptEdited();
 }
@@ -972,7 +974,10 @@ $('problem-use-length').addEventListener('click', () => { if ($('problem-word-li
 $('problem-dialog').addEventListener('close', () => { if (returnProblemFocus && activeProblem?.opener?.isConnected) activeProblem.opener.focus(); });
 $('open-prompt-builder').addEventListener('click', () => openTools('details', $('open-prompt-builder')));
 $('go-to-help-choice').addEventListener('click', () => { const card = refinementCards.find(item => item.question?.id === 'help-boundary' || item.finding?.id === 'help-boundary-conflict'); if (guidanceLevel === 'beginner' && card) { showProblem(card, 'draft', true); return; } if (card) showPoint(card.id); goTo('review-area', 'help-level'); });
-$('back-to-answers').addEventListener('click', () => { $('refinement-workspace').hidden = false; goTo('review-area', 'review-heading'); showPoint(currentPointId, true); });
+$('back-to-answers').addEventListener('click', () => {
+  if (revisionSession.isStale(compositionInput())) { goTo('review-area', 'generate-revision'); return; }
+  goTo('review-area', 'review-heading'); showPoint(currentPointId, true);
+});
 
 // ---- Optional local "Suggest better wording" (proposal only; nothing applies without a click) ----
 let rewriteController = null, rewriteSource = '';
@@ -1005,7 +1010,7 @@ $('suggest-rewording').addEventListener('click', async () => {
     $('cancel-rewording').hidden = true; $('suggest-rewording').disabled = false; rewriteController = null;
     return;
   }
-  rewriteStatus('Writing… this can take 15–60 seconds. Your draft is not changed.');
+  rewriteStatus('Writing locally… Your draft is not changed.');
   const outcome = await requestRewrite({ generate: loaded.generate, text: source, taskLabel: taskCorrection?.description ?? result?.interpretation?.label, signal: controller.signal });
   if (controller !== rewriteController) return;
   if (!rewriteIsCurrent()) { clearRewrite(); rewriteStatus('Your preview or details changed. Ask for better wording again.'); return; }
@@ -1024,14 +1029,23 @@ $('rewrite-open-setup').addEventListener('click', () => {
 });
 $('use-rewrite').addEventListener('click', () => {
   if (!rewriteIsCurrent() || !$('rewrite-proposal').value.trim()) { clearRewrite(); rewriteStatus('Your preview or details changed since this suggestion was made, so it was not applied. Ask again.'); return; }
+  rememberWizardChange();
   $('revised-prompt').value = $('rewrite-proposal').value;
   $('revised-prompt').dispatchEvent(new Event('input', { bubbles: true }));
-  clearRewrite(); rewriteStatus('Put in the preview. You can still edit it, and nothing has been submitted.');
+  clearRewrite(); rewriteStatus('Put in the preview. You can still edit it or use Undo.');
+  goTo('revision-preview', 'revised-prompt');
 });
 $('copy-rewrite').addEventListener('click', async () => {
   if (!rewriteIsCurrent() || !$('rewrite-proposal').value.trim()) { clearRewrite(); rewriteStatus('Your preview or details changed since this suggestion was made, so it was not copied. Ask again.'); return; }
-  try { await navigator.clipboard.writeText($('rewrite-proposal').value); rewriteStatus('Copied the suggestion. Your preview is unchanged.'); }
-  catch { $('rewrite-proposal').select(); rewriteStatus('Clipboard access was unavailable. The text is selected; use Ctrl+C.'); }
+  const candidate = revisionSession.candidate, field = $('rewrite-proposal'), text = field.value;
+  const current = () => revisionSession.candidate === candidate && field.value === text && !$('rewrite-result').hidden && rewriteIsCurrent();
+  try {
+    await navigator.clipboard.writeText(text);
+    if (current()) rewriteStatus('Copied the suggestion. Your preview is unchanged.');
+  } catch {
+    if (!current()) return;
+    field.focus(); field.select(); rewriteStatus('Clipboard access was unavailable. The suggestion is selected for manual copy.');
+  }
 });
 $('dismiss-rewrite').addEventListener('click', clearRewrite);
 $('revised-prompt').addEventListener('input', () => {
@@ -1043,6 +1057,7 @@ $('use-revision').addEventListener('click', () => {
   try {
     const beforeUse = captureWorkspace();
     const text = revisionSession.consume(compositionInput());
+    apiSelectedInstructions = [];
     changePrompt(text, beforeUse);
     $('revision-goal').value = ''; $('revision-context').value = ''; $('revised-prompt').value = '';
     promptBuilderState = sanitizePromptBuilder();
@@ -1057,9 +1072,15 @@ $('use-revision').addEventListener('click', () => {
 });
 $('copy-revision').addEventListener('click', async () => {
   if (!revisionSession.canUse(compositionInput())) { const validation = revisionSession.candidate?.previewValidation ?? revisionSession.candidate?.record.validation; status(validation?.requiresClarification ? validation.clarificationMessage ?? 'Clarify the intended task before copying this proposal.' : 'The proposal is empty, out of date or has conflicting instructions. Check the explanation beside the preview before copying.', true); return; }
-  const text = $('revised-prompt').value;
-  try { await navigator.clipboard.writeText(text); status('The full edited revision was copied. Your current draft is unchanged; nothing was submitted.'); }
-  catch { $('revised-prompt').focus(); $('revised-prompt').select(); status('Clipboard access was unavailable. The full revision is selected; use Ctrl+C to copy.', true); }
+  const candidate = revisionSession.candidate, field = $('revised-prompt'), text = field.value;
+  const current = () => Boolean(result && revisionSession.candidate === candidate && field.value === text && revisionSession.canUse(compositionInput()));
+  try {
+    await navigator.clipboard.writeText(text);
+    if (current()) status('The full edited revision was copied. Your current draft is unchanged.');
+  } catch {
+    if (!current()) return;
+    field.focus(); field.select(); status('Clipboard access was unavailable. The full revision is selected for manual copy.', true);
+  }
 });
 $('discard-revision').addEventListener('click', () => {
   rememberWizardChange(); revisionSession.candidate = null; $('revised-prompt').value = ''; $('revision-record').textContent = ''; $('revision-notes').replaceChildren(); updateRevisionState(); status('Proposal discarded. Your draft and context remain. Undo can restore the proposal.'); goTo('review-area', 'generate-revision');
@@ -1199,16 +1220,21 @@ apiAssistance = createApiAssistance({
   onKeepDetails: ({ answers, suggestions }) => {
     rememberWizardChange();
     for (const answer of answers) revisionSession.setAnswer(answer.questionId, answer.question, answer.answer, answer.answerRole);
-    apiSelectedInstructions.push(...suggestions);
+    // Match the newline representation of the wizard's editable text fields.
+    apiSelectedInstructions.push(...suggestions.map(item => ({ ...item, text: item.text.replace(/\r\n?/g, '\n') })));
     renderRefinementFlow(); updateRevisionState();
-    status('Your AI feedback choices are kept for this draft. Build the revised prompt to include them.');
+    status(result ? 'Your AI feedback choices are kept for this draft. Build the revised prompt to include them.'
+      : 'Your AI feedback choices are kept for this draft. Review your prompt, then build a revision to include them.');
+    if (!result) return $('review');
+    return $('refinement-workspace').hidden ? $('back-to-answers') : $('generate-revision');
   },
   onRewrite: text => {
-    if (!revisionSession.canUse(compositionInput())) return;
+    if (!revisionSession.canUse(compositionInput())) return false;
     rememberWizardChange(); clearRewrite();
     $('revised-prompt').value = text;
     $('revised-prompt').dispatchEvent(new Event('input', { bubbles: true }));
     status('The AI wording is in your editable preview. Read it before choosing Use or Copy.');
+    return $('revised-prompt');
   },
 });
 

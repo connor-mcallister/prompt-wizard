@@ -18,6 +18,14 @@ async function fixture(t, manifestVersion = '0.13.0') {
     'extension/.DS_Store': 'finder-metadata',
     'extension/core/._main.js': 'resource-metadata',
     'extension/__MACOSX/ignored': 'zip-metadata',
+    'extension/.env': 'fictional-key-must-not-share',
+    'extension/core/.env.local': 'fictional-key-must-not-share',
+    'extension/core/preferences.local.json': '{"provider":"hicap","apiKey":"fictional-private"}',
+    'extension/core/private-settings.json': '{"private":"fictional"}',
+    'extension/core/credentials.json': '{"apiKey":"fictional-private"}',
+    'extension/core/state.json': '{"local":"fictional"}',
+    'extension/provider.key': 'fictional-private',
+    'extension/personal-config.json': '{"personal":"fictional"}',
   };
   for (const [name, content] of Object.entries(files)) {
     await fs.mkdir(path.dirname(path.join(root, name)), { recursive: true });
@@ -41,7 +49,7 @@ function namesInZip(buffer) {
   return names.sort();
 }
 
-test('release includes required data and runtime, leaving optional weights and Mac metadata out', async t => {
+test('release keeps required data and runtime but excludes personal settings, keys, weights and Mac metadata', async t => {
   const root = await fixture(t);
   const result = spawnSync(process.execPath, ['tools/package.mjs'], { cwd: root, encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);

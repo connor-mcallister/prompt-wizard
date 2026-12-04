@@ -39,11 +39,11 @@ function fixture({ classify, loadWriter, rewrite } = {}) {
     if (!fields.has(id)) {
       const handlers = new Map();
       fields.set(id, {
-        value: '', textContent: '', hidden: true, disabled: false, checked: false,
+        value: '', textContent: '', hidden: true, disabled: false, checked: false, focused: false, selected: false,
         addEventListener(event, handler) { const list = handlers.get(event) ?? []; list.push(handler); handlers.set(event, list); },
         async fire(event) { for (const handler of handlers.get(event) ?? []) await handler(new Event(event)); },
         dispatchEvent(event) { for (const handler of handlers.get(event.type) ?? []) handler(event); },
-        replaceChildren() {}, append() {}, select() {},
+        replaceChildren() {}, append() {}, focus() { this.focused = true; }, select() { this.selected = true; },
       });
     }
     return fields.get(id);
@@ -76,13 +76,15 @@ function fixture({ classify, loadWriter, rewrite } = {}) {
     describeNextAdditions: () => ({ text: '' }), describeBuiltAdditions: () => '', explainPreviewState,
     refreshComparisonState() {}, refreshJourney() {}, refreshTechnicalData() {},
     node: () => ({}), renderSection: () => ({}), explainRevision: () => ({}),
+    rememberWizardChange() { scope.history.push(session.capture()); },
+    goTo(section, id) { field(id).focus(); },
   };
   context = vm.createContext(scope);
   const functions = ['classifierStatus', 'hideTaskSuggestion', 'taskModelIsCurrent', 'refreshModelProposals', 'suggestTaskWithModel',
     'rewriteStatus', 'rewriteIsCurrent', 'clearRewrite', 'updateRevisionState', 'stale', 'promptEdited'];
   const listeners = [['use-suggested-task', 'click'], ['use-local-model', 'change'], ['suggest-rewording', 'click'],
     ['rewrite-open-setup', 'click'],
-    ['use-rewrite', 'click'], ['copy-rewrite', 'click'], ['revised-prompt', 'input']];
+    ['use-rewrite', 'click'], ['copy-rewrite', 'click'], ['copy-revision', 'click'], ['revised-prompt', 'input']];
   vm.runInContext([...functions.map(functionSource), ...listeners.map(([id, event]) => listenerSource(id, event))].join('\n'), context);
   return { context, field, session, statuses, copied, setupCalls, counts: () => ({ loadCalls, rewriteCalls, reviews }),
     suggestTask: () => context.suggestTaskWithModel(context.generation, field('prompt').value, context.result.interpretation),
@@ -212,6 +214,8 @@ test('changing the preview during model loading prevents generation', async () =
 test('a current rewrite can be copied or applied without replacing the original draft', async () => {
   const f = fixture();
   const original = f.field('prompt').value;
+  const edited = 'Explain photosynthesis using my example.\n\nPreserve this exact wording.';
+  f.editPreview(edited);
   await f.rewrite();
   const proposal = f.field('rewrite-proposal').value;
   await f.field('copy-rewrite').fire('click');
@@ -221,6 +225,31 @@ test('a current rewrite can be copied or applied without replacing the original 
   assert.equal(f.field('revised-prompt').value, proposal);
   assert.equal(f.session.candidate.text, proposal);
   assert.equal(f.field('prompt').value, original);
+  assert.equal(f.context.history.at(-1).candidate.text, edited);
+  assert.equal(f.field('revised-prompt').focused, true);
+});
+
+test('clipboard failure only offers manual copy for the still-current exact text', async () => {
+  for (const [button, id] of [['copy-revision', 'revised-prompt'], ['copy-rewrite', 'rewrite-proposal']]) {
+    const f = fixture();
+    f.editPreview('Explain photosynthesis.\n\n  Use my exact spacing.  ');
+    await f.rewrite();
+    const field = f.field(id), clipboard = f.context.navigator.clipboard, gate = deferred();
+    const expected = field.value;
+    clipboard.writeText = async text => { f.copied.push(text); await gate.promise; throw new Error('fixture clipboard failure'); };
+    const copy = f.field(button).fire('click');
+    f.editPreview('Explain photosynthesis with a newer example.');
+    const updatedStatus = f.field('rewrite-status').textContent;
+    gate.resolve(); await copy;
+    assert.deepEqual(f.copied, [expected]);
+    assert.equal(field.focused, false); assert.equal(field.selected, false);
+    assert.deepEqual(f.statuses, []); assert.equal(f.field('rewrite-status').textContent, updatedStatus);
+
+    await f.rewrite();
+    await f.field(button).fire('click');
+    assert.equal(field.focused, true); assert.equal(field.selected, true);
+    assert.match(button === 'copy-revision' ? f.statuses.at(-1) : f.field('rewrite-status').textContent, /selected for manual copy/);
+  }
 });
 
 test('an oversized preview is rejected before loading the writing model', async () => {

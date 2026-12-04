@@ -28,13 +28,14 @@ test('snapshot retains runnable source, verifies bytes and excludes local materi
   const { root, source, write } = await fixture(t);
   for (const name of ['.git', '.env', '.env.local', '.npmrc', '.ssh/id_rsa', 'credentials.json', 'private.key', '~$workbook.xlsx', 'node_modules/module/index.js', 'output/local.txt', '__MACOSX/._file', '._README.md', '.DS_Store', 'extension/models/model/weights.onnx', 'data/assessments/personal-private.json', 'snapshot-manifest.json', 'SNAPSHOT_INCOMPLETE.txt']) await write(name);
   await write('.env.example', 'EXAMPLE_ONLY=');
+  for (const name of ['preferences.local.json', 'extension/core/preferences.local.json', 'extension/state.json', 'personal-config.json', 'private-settings.json']) await write(name, 'fictional-personal-data');
   await write('docs/guide.md', 'Keep this guide.');
   const saved = await saveSnapshot({ source, label: 'Before feedback', now: fixedTime });
   assert.equal(path.relative(path.join(root, 'Saved Drafts'), path.dirname(saved.folder)), '');
   assert.ok(path.basename(saved.folder).endsWith('_Before-feedback'));
   assert.equal(saved.fileCount, 5);
   assert.deepEqual(JSON.parse(await fs.readFile(path.join(saved.folder, 'extension/data/reference.json'), 'utf8')), { required: true });
-  for (const name of ['.git', '.env', 'node_modules', 'output', '__MACOSX', 'extension/models']) await assert.rejects(fs.stat(path.join(saved.folder, name)), { code: 'ENOENT' });
+  for (const name of ['.git', '.env', 'node_modules', 'output', '__MACOSX', 'extension/models', 'preferences.local.json', 'extension/core/preferences.local.json', 'extension/state.json', 'personal-config.json', 'private-settings.json']) await assert.rejects(fs.stat(path.join(saved.folder, name)), { code: 'ENOENT' });
   for (const entry of saved.manifest.files) {
     const bytes = await fs.readFile(path.join(saved.folder, entry.path));
     assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), entry.sha256);

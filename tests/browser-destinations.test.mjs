@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { CHAT_DESTINATIONS, chatDestination, openBrowserChat } from '../extension/core/browser-handoff.js';
+import { CHAT_DESTINATIONS, chatDestination, openBrowserChat, isChatDestinationUrl } from '../extension/core/browser-handoff.js';
 
-test('browser destinations remain seven fixed HTTPS addresses without prompt parameters', async () => {
-  const record = JSON.parse(await readFile(new URL('../reviews/v0.16.4/destination-sources.json', import.meta.url), 'utf8'));
-  assert.equal(CHAT_DESTINATIONS.length, 7);
-  assert.equal(new Set(CHAT_DESTINATIONS.map(item => item.id)).size, 7);
+test('browser destinations preserve all seven services and add Grok without prompt parameters', async () => {
+  const record = JSON.parse(await readFile(new URL('../reviews/v0.16.6/destination-sources.json', import.meta.url), 'utf8'));
+  assert.equal(CHAT_DESTINATIONS.length, 8);
+  assert.equal(new Set(CHAT_DESTINATIONS.map(item => item.id)).size, 8);
   assert.deepEqual(CHAT_DESTINATIONS.map(({ id, url }) => ({ id, url })), record.destinations.map(({ id, url }) => ({ id, url })));
   for (const destination of CHAT_DESTINATIONS) {
     const url = new URL(destination.url);
@@ -15,9 +15,33 @@ test('browser destinations remain seven fixed HTTPS addresses without prompt par
     assert.equal(url.username, ''); assert.equal(url.password, '');
     assert.equal(chatDestination(destination.id), destination);
     assert.ok(Object.isFrozen(destination));
+    assert.ok(Object.isFrozen(destination.composerSelectors));
+    assert.ok(Object.isFrozen(destination.paths));
+    assert.equal(destination.origin, `${url.origin}/*`);
+    assert.equal(isChatDestinationUrl(destination.id, destination.url), true);
   }
   assert.ok(Object.isFrozen(CHAT_DESTINATIONS));
   assert.throws(() => { CHAT_DESTINATIONS[0].url += '?prompt=must-not-be-added'; }, TypeError);
+});
+
+test('autofill refuses login, old conversations, query links, unrelated origins and generic selectors', async () => {
+  for (const [id, url] of [
+    ['chatgpt', 'https://chatgpt.com/c/old-thread'], ['chatgpt', 'https://chatgpt.com/auth/login'],
+    ['claude', 'https://claude.ai/chat/old-thread'], ['gemini', 'https://gemini.google.com/app/old-thread'],
+    ['grok', 'https://grok.com/chat/old-thread'], ['deepseek', 'https://chat.deepseek.com/a/chat/s/old'],
+    ['qwen', 'https://chat.qwen.ai/c/old'], ['perplexity', 'https://perplexity.ai/'],
+    ['chatgpt', 'https://chatgpt.com/?q=private'], ['chatgpt', 'https://chatgpt.com/#old'],
+    ['chatgpt', 'https://chatgpt.com.attacker.invalid/'], ['chatgpt', 'http://chatgpt.com/'],
+    ['chatgpt', 'https://name:password@chatgpt.com/'], ['other', 'https://chatgpt.com/']
+  ]) assert.equal(isChatDestinationUrl(id, url), false, url);
+  for (const site of CHAT_DESTINATIONS) {
+    assert.ok(site.composerSelectors.length);
+    for (const selector of site.composerSelectors) assert.equal(['textarea', '[contenteditable="true"]', '[role="textbox"]'].includes(selector), false);
+  }
+  const manifest = JSON.parse(await readFile(new URL('../extension/manifest.json', import.meta.url), 'utf8'));
+  for (const site of CHAT_DESTINATIONS) assert.ok(manifest.optional_host_permissions.includes(site.origin));
+  assert.ok(CHAT_DESTINATIONS.some(site => site.id === 'qwen'));
+  assert.ok(CHAT_DESTINATIONS.some(site => site.id === 'grok'));
 });
 
 test('opening each service creates only its web tab with no prompt or model payload', async () => {

@@ -1,5 +1,6 @@
 import { captureDraft, supportedProduct } from './capture.js';
 import { createSiteReminderManager, isReminderUrl, REMINDER_KEY, REMINDER_ORIGINS } from './core/site-reminder.js';
+import { createChatAutofillService } from './core/chat-autofill.js';
 
 const wizardSender = (sender, api) => sender?.id === api.runtime.id && typeof sender?.url === 'string'
   && sender.url.split(/[?#]/)[0] === api.runtime.getURL('wizard.html');
@@ -70,6 +71,8 @@ export async function handleSiteReminder(message, sender, api = globalThis.chrom
 }
 
 if (typeof chrome !== 'undefined' && chrome.action?.onClicked && chrome.runtime?.onMessage) {
+  const autofill = createChatAutofillService(chrome);
+  chrome.runtime.onConnect?.addListener(port => autofill.attach(port));
   const reminder = createSiteReminderManager(chrome);
   const syncReminder = options => { void reminder.sync(options).catch(() => {}); };
   syncReminder();

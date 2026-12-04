@@ -2,9 +2,9 @@
 
 Use this guide to test whether Prompt Wizard identifies useful refinements, preserves the intended task, builds an accurate editable revision, and lets the person recover from changes. It expands the original debugging example into paired prompt tests, workflow checks, and a repeatable results record.
 
-**Prepared:** November 19, 2026; updated November 30, 2026
+**Prepared:** November 19, 2026; updated December 1, 2026
 
-**Application baseline:** AI Librarian / Prompt Wizard 0.16.5
+**Application baseline:** AI Librarian / Prompt Wizard 0.16.8
 
 **Test cases:** Original 65-case regression library, plus ten current-flow smoke cases below and a focused preview walkthrough
 
@@ -12,7 +12,7 @@ Use this guide to test whether Prompt Wizard identifies useful refinements, pres
 
 ## Start here
 
-1. Confirm the installed wizard shows **PROTOTYPE 0.16.5**, or record a newer build. Record whether Chrome loaded the workspace extension folder or an extracted release ZIP. Reload the extension and open a fresh wizard tab after an update; copy any draft/preview you want to keep before reloading.
+1. Confirm the installed wizard shows **PROTOTYPE 0.16.8**, or record a newer build. Record whether Chrome loaded the workspace extension folder or an extracted release ZIP. Reload the extension and open a fresh wizard tab after an update; copy any draft/preview you want to keep before reloading.
 2. Use fictional prompts and records. Keep the same build, reference snapshot, and settings when comparing a pair of inputs.
 3. Run the short smoke pass below first, then the full applicable case set. Change one parameter at a time.
 4. Record the exact input, current state, expected behavior, actual behavior, and supporting evidence. Treat a successful engine check and a successful installed-browser check as different observations.
@@ -40,20 +40,22 @@ The prototype uses scoped local wording checks and bundled reference data. It ca
 
 The current baseline has 47 scoped local checks across 13 task profiles and accounts for 167 source criteria. Several criteria can explain one finding; these are not 167 independent automated tests or a numerical prompt grade. Software execution results belong to [build status](../docs/BUILD_STATUS.md), separate from these manual cases.
 
-## Current-flow smoke cases · v0.16.5
+## Current-flow smoke cases · v0.16.8
 
 | ID | Procedure | Expected behavior |
 | --- | --- | --- |
 | S01 | Replay **Quick tour**; Skip/Escape, replay and Finish. Browse example categories, reveal/hide a preview, then explicitly load one. | Six explanatory steps; no automatic review, model setup, permission prompt or send. Example guidance stays separate from loaded text. Raw sample preview starts hidden. |
 | S02 | Review the focused Code example. Move Back/Next, answer in the flagged card, and use **Add details**. | Fresh Review starts at the first recommended point. Only added, selected, nonblank details enter Build. Resolved answers retain one editable home under Answers and help. |
-| S03 | Build a preview, edit its wording, then Build again. Keep editing, then try an approved rebuild and Undo. | Cancel preserves exact manual edits. Approval rebuilds only the current proposal from current inputs. Undo restores prior work. Visible notices explain that closing/reloading clears drafts and previews. |
+| S03 | Build a preview, edit its wording, then change an added detail. Choose Refine and rebuild, then Build revised prompt. Keep editing, then try an approved rebuild and Undo. | Cancel preserves exact manual edits. Approval rebuilds from current inputs. Undo restores prior work. Visible notices explain that closing or reloading clears drafts and previews. |
 | S04 | Review **Writing & summaries → Summarize supplied material**, then Build **Design → Describe a guided user flow** without additions. | Quoted debugging text does not replace the summary task or create a coding shortlist. Screen-design output does not gain an unintended request to write a prompt. |
 | S05 | Review a debugging request, then add selected Limits asking for hints only. Inspect comparison, Build, then Review again. | Existing comparison becomes out of date; Build does not rerank or clear that notice. Review refreshes it. Unselected fields and preview-only edits remain separate. |
-| S06 | Edit a valid preview, choose **Open in an AI chat**, select a service and **Copy & open**. | Seven fixed web destinations. Exact preview is copied, a site opens, and the person starts New chat if needed and pastes/sends there. No automatic paste/send, prompt-bearing URL, API key or helper installation. |
+| S06 | Edit a valid preview, choose **Open in an AI chat**, select a service and **Copy & open**. | Eight fixed web destinations, including Grok and Qwen. Exact preview is copied, a site opens, and the person starts New chat if needed and pastes/sends there. No automatic paste/send, prompt-bearing URL, API key or helper installation. |
 | S07 | With a fictional fixture or an observed real failure, deny clipboard or tab opening. Change the preview or close/reset while copying is pending. | Error-only manual copy appears inside the modal when needed. A successful copy is distinguished from a failed opening. Retired copying cannot open stale work or overwrite a later handoff from that controller. Draft and Undo remain intact. |
-| S08 | Open **Optional tools → More tools and references** if needed, then **Review preferences → Site reminder**. Check off by default; Enable, Hide ×, in-page navigation, reload, Turn off and permission withdrawal. | Optional seven-site access only after Enable. Small quiet launcher; no text reads, typing triggers, automatic capture/review or focus theft. × stays hidden for the loaded page. Turn off removes launchers/access; HF model-download access stays separate. Site access withdrawal disables the reminder. |
+| S08 | Open **Optional tools → More tools and references** if needed, then **Review preferences → Site reminder**. Check off by default; Enable, Hide ×, in-page navigation, reload, Turn off and permission withdrawal. | Optional seven-site access only after Enable; existing enabled preferences remain compatible. Grok autofill has its own separate site grant. Small quiet launcher; no text reads, typing triggers, automatic capture/review or focus theft. × stays hidden for the loaded page. Turn off removes launchers/access; HF model-download access stays separate. Site access withdrawal disables the reminder. |
 | S09 | Open local helper setup; inspect missing-writer recovery, explicit Download, progress/cancel and removal using a fictional fixture or deliberate installed check. | Opening setup does not download. Basic review, browser handoff and reminder need no model download. Native model execution/quality is recorded separately from setup UI. |
 | S10 | Use fictional API fixtures for exact Preview/Send, kept task answers, selected instructions and applied wording. Check setup/default/advanced routes without a live send. | No automatic API request. Matching missing-task answers resolve the existing editor and Build once; unrelated background cannot invent intent. Explanations distinguish the initial local Build from later edits/AI wording. Actual keys, costs, credential storage and model output require separate authorized testing. |
+| S11 | Select a service and explicitly choose **Fill empty chat box** using a fictional fixture or a deliberate installed check. Try empty, nonempty, ambiguous, hidden, delayed and changed/redirected composers; compare the complete text. | Only one strictly identified empty composer on an allowed start/new-chat route can receive the exact usable preview. No generic editor fallback, overwrite or Send. Denied access and uncertain acceptance offer manual paste; inserted text is accessible to the service before Send. |
+| S12 | During controlled pending permission, tab, preparation or verification, close/reset/edit the preview and try repeated clicks. Reopen with different text. | Retired work cannot commit an old preview. Duplicate launches are blocked, clipboard writes remain serialized, page guards clean up and already opened tabs remain. Optional grants persist until removed; reminder Turn off can require a later autofill grant on its seven sites, without reenabling reminder. Grok's independent grant remains unchanged. |
 
 Capture remains **ChatGPT/Gemini only**. Opening through the toolbar or optional page reminder does not capture text; choose Capture separately, or paste. These outbound links and reminder sites do not add capture adapters.
 
@@ -137,7 +139,7 @@ These cases evaluate the wizard's wording checks. They do not ask the wizard to 
 | F04 | P0 | Continue F03. Remove the newly added sentence. | The actions become available again without rebuilding solely to validate a preview edit. Repeated edit and recovery cycles do not retain obsolete warnings. |
 | F05 | P0 | Generate a usable proposal. Change the source draft, an answer, goal, help-level choice, or selected addition one at a time. | Material composition changes make the proposal out of date. Rebuild before using it. Distinguish this from editing only the proposal text, which is checked directly. |
 | F06 | P0 | Replace a generated preview with spaces or line breaks. Then add a concrete valid request. | An empty proposal cannot be used or copied. Show an empty-text recovery message, then re-evaluate the new preview. Other blocking conditions still apply. |
-| F07 | P0 | Edit a usable preview to add a distinctive harmless sentence. Copy revision and paste into a local text editor; then use the revision. | Copy and Use operate on the exact edited preview text. Copy preserves the proposal; Use replaces the draft. Building or editing the proposal does not replace the draft before Use. |
+| F07 | P0 | Edit a usable preview to add a distinctive harmless sentence. Copy revision and paste into a local text editor. Choose Use this revision, then Undo. Repeat with a preview identical to the draft. | Copy and Use take the exact edited text. Use clears staged additions, and Undo restores the previous workspace even when the draft text was identical. |
 | F08 | P0 | Add context and answers, build and edit a proposal, use it, then choose Undo last wizard change. Separately test browser Ctrl+Z for typed edits. | Wizard Undo restores the prior draft and relevant workspace state. Browser Undo handles typed text separately. Do not expect wizard Undo to be a keystroke history. |
 
 ## Model evidence and settings
@@ -179,7 +181,7 @@ Run each case separately on each site and record Chrome version, account or page
 | J01 | P0 | Add a draft and refinement work. Go Home. Start over and Cancel; then Start over and confirm. | Home and cancellation preserve work. Confirmed reset clears prompt content, answers, proposals, and Undo history while retaining saved preferences and loading the saved default. |
 | J02 | P0 | Open two wizard tabs with different fictional drafts. Close the source-site tab, then separately reload or close one wizard tab. | Wizard tabs have separate prompt sessions. Closing the source tab does not erase an already captured wizard session. Reloading or closing the wizard clears that page's session content. |
 | J03 | P0 | Use distinctive fictional markers in the draft, context, answers, and preview. Review and revise. Inspect extension local storage with an allowed tool and open a fresh session. | Only approved nonsecret settings, preset metadata, tutorial status, reminder boolean and API destination/model selections persist. Prompt/review content and API keys are absent. Model caches, OS credential store and clipboard are separate stores with separate checks. |
-| J04 | P0 | Edit the draft, select preferences, dismiss assistance and inspect optional API Preview request without choosing Send. If authorized network inspection is available, record observations. | Typing, settings and API preview do not Review, capture or submit prompts. Configured API sends need a separate explicit Send; browser handoff opens a URL without prompt content. Local model downloads and reminder host grants are separate explicit actions. Do not infer absence of traffic from static control inspection. |
+| J04 | P0 | Edit the draft, select preferences, dismiss assistance and inspect optional API Preview request without choosing Send. If authorized network inspection is available, record observations. | Typing, settings and API preview do not Review, capture or submit prompts. Configured API sends need a separate explicit Send; browser handoff opens a URL without prompt content. Copy & open does not insert text; optional Fill empty chat box has its own explicit action/grant and exposes placed text to the site before Send. Local model downloads and reminder host grants are separate explicit actions. Do not infer absence of traffic from static control inspection. |
 
 ## Accessibility and first time use
 
@@ -381,9 +383,11 @@ Do not change application behavior during the baseline pass. Propose fixes after
 Use these when an expectation needs clarification or the application changes:
 
 - [Current behavior and setup](../README.md)
-- [Current revision and reminder check](../docs/REVISION_0.16.5.md)
-- [Browser handoff walkthrough](../docs/REVISION_0.16.4.md)
-- [Five heuristic-review fixes](../docs/REVISION_0.16.3.md)
+- [Current revision: preview and API recovery](../docs/REVISION_0.16.8.md)
+- [Contribution integration and limits](../docs/CONTRIBUTION_INTEGRATION.md)
+- Historical reminder check
+- Browser handoff walkthrough
+- Five heuristic-review fixes
 - [Personal API setup](../docs/API_SETUP.md)
 - [Local method and its limits](../docs/LOCAL_METHOD.md)
 - [Local checks and criterion coverage](../docs/LOCAL_CRITERIA_COVERAGE.md)

@@ -18,7 +18,9 @@ test('Windows companion builds with the OS compiler and runs pure protocol/secur
     assert.equal(build.status, 0, build.stdout + build.stderr);
     const run = spawnSync(binary, ['--self-test'], { encoding: 'utf8', windowsHide: true });
     assert.equal(run.status, 0, run.stdout + run.stderr);
-    assert.match(run.stdout, /PASS 23 native companion checks/);
+    const checks = Number(run.stdout.match(/PASS (\d+) native companion checks/)?.[1]);
+    assert.ok(checks >= 80, `Expected protocol and provider fixtures, received ${checks}`);
+    t.diagnostic(run.stdout.trim());
     assert.equal(run.stderr, '');
     // No native registration/OS key APIs are reached on the self-test path.
     assert.deepEqual((await fs.readdir(output)).sort(), ['PromptWizardCompanion.exe']);
@@ -34,8 +36,12 @@ test('native hosts have fixed provider destinations, bounded requests and separa
   for (const source of [windows, mac]) {
     assert.match(source, /https:\/\/api\.openai\.com\/v1\/responses/);
     assert.match(source, /https:\/\/api\.hicap\.ai\/v1\/chat\/completions/);
+    assert.match(source, /https:\/\/generativelanguage\.googleapis\.com\/v1beta\/models\//);
     assert.match(source, /196608/); assert.match(source, /262144/);
     assert.match(source, /max_output_tokens/); assert.match(source, /max_tokens/);
+    assert.match(source, /x-goog-api-key/); assert.match(source, /systemInstruction/);
+    assert.match(source, /responseMimeType/); assert.match(source, /modelVersion/);
+    assert.match(source, /Google Gemini/); assert.match(source, /thoughtSignature/);
     assert.match(source, /recent/); assert.match(source, /used\+\+|used \+= 1/);
     assert.doesNotMatch(source, /HttpListener|Process\.Start|URLSession\.shared|print\(key|Console\.WriteLine\(key/);
   }
@@ -46,6 +52,22 @@ test('native hosts have fixed provider destinations, bounded requests and separa
   assert.match(mac, /completionHandler\(nil\)/); assert.match(mac, /LOCK_EX \| LOCK_NB/);
   assert.match(mac, /SecItemAdd/); assert.match(mac, /NSSecureTextField/);
   assert.ok(mac.indexOf('state.usage.used += 1;') < mac.indexOf('var result = try send('));
+});
+
+test('Gemini formatting keeps authentication out of URLs and rejects provider changes on an existing key', async () => {
+  const windows = await fs.readFile(path.join(root, 'companion/windows/PromptWizardCompanion.cs'), 'utf8');
+  const mac = await fs.readFile(path.join(root, 'companion/mac/PromptWizardCompanion.swift'), 'utf8');
+  assert.match(windows, /request\.Headers\[plan\.header\] = plan\.prefix \+ key/);
+  assert.match(mac, /request\.setValue\(plan\.prefix \+ key, forHTTPHeaderField: plan\.header\)/);
+  for (const source of [windows, mac]) {
+    assert.doesNotMatch(source, /generativelanguage[^\r\n]*\?key=/);
+    assert.match(source, /BLOCK_REASON_UNSPECIFIED/);
+    assert.match(source, /STOP/);
+    assert.match(source, /validProviderModel|IsProviderModelValid/);
+    assert.match(source, /models\/|models\//);
+  }
+  assert.match(windows, /if \(existing != null\) provider\.Enabled = false/);
+  assert.match(mac, /provider\.isEnabled = previous == nil/);
 });
 
 test('Windows installer binds one explicit extension identity and leaves credentials out of the installer', async () => {

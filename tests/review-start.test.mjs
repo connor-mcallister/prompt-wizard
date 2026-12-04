@@ -29,9 +29,10 @@ function controller(prompt, previousPrompt = null, initialPointId = null) {
   const previous = previousPrompt ? review({ prompt: previousPrompt }, snapshot) : null;
   const fields = new Map();
   const field = id => {
-    if (!fields.has(id)) fields.set(id, { value: '', textContent: '', hidden: false, disabled: false, open: true, isConnected: true,
+    if (!fields.has(id)) fields.set(id, { id, value: '', textContent: '', hidden: false, disabled: false, open: true, isConnected: true,
       selectionStart: 0, selectionEnd: 0, selectionDirection: 'none', replaceChildren() {},
       close() { this.open = false; }, focus() { context.document.activeElement = this; },
+      addEventListener(type, listener) { this[type] = listener; },
       setSelectionRange(start, end, direction) { this.selectionStart = start; this.selectionEnd = end; this.selectionDirection = direction; },
     });
     return fields.get(id);
@@ -294,10 +295,10 @@ test('kept API feedback flows through the actual wizard composer exactly once an
   assert.ok(wiring, 'Actual optional API wiring must be present');
   vm.runInContext(wiring[0], scope);
   await scope.runReview(); fixture.assertNoControllerError();
-  const answer = 'A single guiding question about how the total is calculated.', instruction = 'Pause after each hint and wait for my own attempt.';
+  const answer = 'A single guiding question about how the total is calculated.', instruction = 'Pause after each hint.\nWait for my own attempt.';
   scope.apiAssistance.onKeepDetails({
     answers: [{ questionId: 'api-feedback-1', question: 'What should the first response contain?', answer }],
-    suggestions: [{ id: 'api-suggestion-1', purpose: 'Keep the learner in control', text: instruction }],
+    suggestions: [{ id: 'api-suggestion-1', purpose: 'Keep the learner in control', text: instruction.replace('\n', '\r\n') }],
   });
   assert.equal(scope.history.length, 1, 'Keeping feedback records the actual earlier workspace for Undo');
   assert.equal(scope.revisionSession.getAnswers()[0].answer, answer);
@@ -322,6 +323,73 @@ test('kept API feedback flows through the actual wizard composer exactly once an
   assert.equal(scope.revisionSession.getAnswers().length, 0);
   assert.equal(scope.compositionInput().suggestions.some(item => item.id === 'api-suggestion-1'), false);
   assert.equal(fixture.field('prompt').value, prompt);
+});
+
+test('using the original text as an edited preview still records Undo and consumes all staged details', async () => {
+  const prompt = 'Explain photosynthesis to a beginner.';
+  const fixture = controller(prompt), scope = fixture.context;
+  scope.original = null;
+  scope.promptEdited = () => {};
+  vm.runInContext(['captureWorkspace', 'restoreWorkspace', 'rememberWizardChange', 'changePrompt'].map(functionSource).join('\n'), scope);
+  const binding = source.match(/^\$\('use-revision'\)\.addEventListener\('click', \(\) => \{[^]*?^\}\);/m);
+  assert.ok(binding); vm.runInContext(binding[0], scope);
+  await scope.runReview();
+  const instruction = 'Use one example from a backyard garden.';
+  scope.apiSelectedInstructions.push({ id: 'api-suggestion-1', text: instruction });
+  scope.revisionSession.setAnswer('example', 'What example would help?', 'A seedling.');
+  assert.ok(scope.generateRevision().text.includes(instruction));
+  scope.revisionSession.editCandidate(prompt);
+  fixture.field('revised-prompt').value = prompt;
+
+  const historyLength = scope.history.length;
+  fixture.field('use-revision').click();
+  assert.equal(scope.history.length, historyLength + 1);
+  assert.equal(fixture.field('prompt').value, prompt);
+  assert.equal(scope.revisionSession.candidate, null);
+  assert.equal(scope.revisionSession.getAnswers().length, 0);
+  assert.equal(scope.apiSelectedInstructions.length, 0);
+
+  scope.restoreWorkspace(scope.history.pop());
+  assert.equal(scope.revisionSession.candidate.text, prompt);
+  assert.equal(scope.revisionSession.getAnswers()[0].answer, 'A seedling.');
+  assert.equal(scope.apiSelectedInstructions[0].text, instruction);
+  fixture.field('use-revision').click();
+  assert.doesNotMatch(scope.generateRevision().text, /backyard garden|A seedling/);
+});
+
+test('refining a stale preview goes to Build without replacing manual edits', async () => {
+  const fixture = controller('Explain photosynthesis.'), scope = fixture.context;
+  const routes = [];
+  scope.goTo = (...route) => routes.push(route);
+  await scope.runReview(); scope.generateRevision();
+  const edited = 'Explain photosynthesis using my exact example.';
+  scope.revisionSession.editCandidate(edited);
+  scope.revisionSession.setAnswer('audience', 'Who will read this?', 'First-year students.');
+  const binding = source.match(/^\$\('back-to-answers'\)\.addEventListener\('click', \(\) => \{[^]*?^\}\);/m);
+  assert.ok(binding); vm.runInContext(binding[0], scope);
+  fixture.field('back-to-answers').click();
+  assert.deepEqual(routes.at(-1), ['review-area', 'generate-revision']);
+  assert.equal(scope.revisionSession.candidate.text, edited);
+  assert.equal(fixture.confirmations.length, 0, 'Navigating does not attempt a rebuild');
+});
+
+test('a conflict in kept AI wording sends manual recovery to its own editor', () => {
+  const fixture = controller('Help me debug this Java function. Give hints only.'), scope = fixture.context;
+  const instruction = fixture.field('kept-api-suggestion-1');
+  instruction.value = 'Also provide the corrected code.';
+  scope.apiSelectedInstructions.push({ id: 'api-suggestion-1', text: instruction.value });
+  const finding = analyzePrompt(scope.analysisInput(), snapshot).findings.find(item => item.id === 'help-boundary-conflict');
+  const evidence = finding?.evidence.find(item => item.origin === 'suggestion');
+  assert.ok(evidence);
+  scope.activeProblem = { source: 'draft', finding };
+  scope.document.querySelectorAll = selector => selector.includes('#saved-ai-instructions textarea') ? [instruction] : [];
+  instruction.closest = () => null;
+  const routes = [];
+  scope.goTo = (...route) => routes.push(route);
+  vm.runInContext(functionSource('editProblemWording'), scope);
+  scope.editProblemWording(evidence);
+  assert.deepEqual(routes, [['review-area', instruction.id]]);
+  assert.equal(instruction.value.slice(instruction.selectionStart, instruction.selectionEnd), evidence.text);
 });
 
 test('the actual API callback reuses the required task editor, builds once and Undo restores missing intent', async () => {
