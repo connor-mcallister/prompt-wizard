@@ -1,6 +1,8 @@
 # What works without an AI service
 
-The current prototype does not need an API account or paid AI service. The project's working specifications deliberately choose local rules and bundled reference data for the main flow. A clearer explanation screen also does not require AI: it can describe the actual checks, source records and calculations in ordinary language.
+**Current source: v0.16.8.** Ordinary review does not need an API account, model download or paid service. Local rules and bundled reference data support the main flow. The explanation screen describes the actual checks, source records and calculations; it does not ask AI to invent a reason afterward.
+
+Optional local models and personal-key API assistance are implemented enhancements, with separate setup and verification limits. Browser **Open in an AI chat** needs neither: it offers eight fixed service websites. Copy & open leaves paste manual; separate optional Fill empty chat box uses selected-site access and protected placement. Sending stays with the person. The off-by-default Site reminder is another separate option: a small launcher after optional site access, without reading drafts or running Review. See [the README](../README.md) for these routes.
 
 The extension already has a structured copy of the supplied references. It does not reread every PDF, workbook or specification each time someone reviews a prompt. The development importer prepares the reference records; the review code applies the checks and comparison rules the project has implemented. Adding a document alone does not automatically add new reasoning abilities or new assessment evidence.
 
@@ -17,17 +19,17 @@ The extension already has a structured copy of the supplied references. It does 
 
 These explanations can be produced from the decision record directly. They do not need a language model to invent a reason after the comparison has happened.
 
-## Task-specific local refinement in v0.8
+## Current task-specific refinement
 
-Version 0.8 considers 47 scoped checks: the 21 general checks across clarity, conflicting directions, evidence and relevant risk boundaries, plus ten technical and 16 everyday depth dimensions. Thirteen profiles connect the questions to the expressed task. Debugging can ask for expected versus observed behavior and a reproducing case; research can ask for a bounded question and suitable sources; planning can ask about resources and a first milestone. Writing, summaries, comparisons, ideas, translation, learning, coding, data, design and automation have their own dimensions.
+The engine retains the 47 scoped checks introduced in v0.8: 21 general checks across clarity, conflicting directions, evidence and relevant risk boundaries, plus ten technical and 16 everyday depth dimensions. Thirteen profiles connect questions to the expressed task. Debugging can ask for expected versus observed behavior and a reproducing case; research can ask for a bounded question and sources; planning can ask about resources and a first milestone. Writing, summaries, comparisons, ideas, translation, learning, coding, data, design and automation have their own dimensions.
 
-Task-dependent checks wait for an intended task rather than inventing one. A project description supplies background; a meaningful task/goal answer can supply a requested action or deliverable. Nested topics, quoted/code material and labeled source instructions do not automatically activate a different task. Answers are checked for actual relevant content; an uncertainty reply or placeholder is not a completed clarification. Illustrative answer placeholders are never supplied facts. A specialized question can replace an overlapping generic one while retaining its source links, and at most three primary cards appear before additional points.
+Task-dependent checks wait for an intended task rather than inventing one. A project description supplies background; a meaningful task/goal answer can supply a requested action or deliverable. Nested topics, quoted/code material and labeled source instructions do not automatically activate a different task. Answers are checked for actual relevant content; an uncertainty reply or placeholder is not a completed clarification. Illustrative placeholders are never supplied facts. A specialized question can replace an overlapping generic one while retaining source links. The guided view shows one active point, with Back/Next and a single editor for each answer.
 
 All new depth findings are advisory. Existing missing-task, unresolved-conflict and stale-proposal restrictions keep their recovery behavior, and copying the current draft remains possible. Unrecognized but potentially concrete phrasing is a limitation of the rules rather than proof of absent intent. Complete short requests and later answers have positive and negative regression cases.
 
-**Extra refinements · optional** offers up to eight relevant, editable instruction blocks. The person chooses whether to include one; it is not inserted automatically or treated as a fact. Selected edits survive Build and Undo even if a later catalog no longer offers them. A different source starts fresh. Task-specific guidance can also identify what to check in an actual answer, without claiming that any model has met those checks.
+**Suggested instructions** in Optional tools includes task-specific refinements, with up to eight extra blocks from the local catalog. The person chooses whether to include one; it is not inserted automatically or treated as a fact. Selected edits survive Build and Undo even if a later catalog no longer offers them. Changing selected instructions marks an earlier model comparison out of date. A different source starts fresh. Task-specific guidance can also identify what to check in an actual answer, without claiming that any model has met those checks.
 
-Every supplied criterion has a [coverage policy](LOCAL_CRITERIA_COVERAGE.md): 22 primarily support prompt checks, 32 correspond to wizard controls, and 113 need other evidence. The full set contains 167 definitions, not 167 independent detectors. Current model response quality, provider disclosures, specialist risks and observed usability cannot be established by a draft-text rule. No-cue results therefore do not become passes, scores or current model ratings. The underlying source snapshot, measured values and ranking calculation are unchanged. See [the v0.8 revision notes](REVISION_0.8.0.md) for examples and manual retest tasks.
+Every supplied criterion has a [coverage policy](LOCAL_CRITERIA_COVERAGE.md): 22 primarily support prompt checks, 32 correspond to wizard controls, and 113 need other evidence. The full set contains 167 definitions, not 167 independent detectors. Current model response quality, provider disclosures, specialist risks and observed usability cannot be established by a draft-text rule. No-cue results therefore do not become passes, scores or current model ratings. The underlying source snapshot, measured values and ranking calculation are unchanged. See the v0.8 revision notes for examples and manual retest tasks.
 
 ## What the sources establish
 
@@ -47,17 +49,17 @@ Prompt composition is also bounded. It organizes supplied content and makes narr
 
 The document-based implementation can improve without adding an API: add a clearly scoped check, link it to the relevant criterion, test cases where it should and should not trigger, and have a group member review the interpretation. More coverage needs that deliberate implementation and review work; the presence of more documents is not itself proof of broader capability.
 
-## When optional AI could help
+## Implemented optional AI, with local authority retained
 
-An optional service could help interpret a difficult request, suggest a focused clarification or offer more natural wording. That would be a separate enhancement. The local evidence lookup, filters, numerical comparison and source account should remain inspectable and independent of the service's suggestions.
+Local helpers can suggest a task or wording after their separate downloads. Personal API assistance can propose interpretation, deeper feedback or wording through an installed companion and the person's OpenAI/Gemini/Hicap account. These optional routes do not replace the local evidence lookup, filters, numerical comparison or current-preview safeguards. A model suggestion cannot establish missing benchmark evidence.
 
-Before any remote review, the person should see the named recipient and the exact text/context to be sent, then deliberately choose that action. A failed or cancelled call should leave the local review and original usable. Hicap's protocol and authentication have not been supplied, so this build leaves an integration boundary rather than assuming an endpoint or using personal credits.
+API assistance shows the destination/model and complete included payload in a request preview, with a separate Send action. A failed, cancelled or stale response leaves local work available. Kept feedback enters the existing answer/instruction workflow; a matching required task question reuses the local task editor. API wording enters the preview only after explicit apply. The explanation distinguishes the initial local Build from later changes. Live provider and credential behavior remain unverified by the simulated tests; see [API setup](API_SETUP.md).
 
-No AI service is currently configured. The main flow must continue to work in that state.
+A fresh installation needs no configured AI service. The main flow continues to work with both local models and personal API assistance unavailable. No shared paid key or owner-hosted routing service is supplied.
 
-## Plain-language acceptance walkthrough for the 0.4 polish pass
+## Plain-language acceptance walkthrough
 
-The later [v0.4 heuristic inspection](HEURISTIC_REVIEW_V0.4.md) led to repairs in [v0.5](REVISION_0.5.0.md). The tasks below remain proposed human checks; the inspection does not replace them.
+The v0.4 inspection led to v0.5 repairs; the later v0.16.2 three-reviewer AI inspection led to five v0.16.3 corrections. These source inspections are not human participants. The tasks below remain proposed human checks; software inspection does not replace them.
 
 Status: proposed manual checks, not completed evaluation findings. Use fictional prompts. Ask a group member who has not read the code to try the flow and explain what they understand in their own words.
 
@@ -70,8 +72,10 @@ Status: proposed manual checks, not completed evaluation findings. Use fictional
 | Unsupported writing task | Understand that missing task evidence is not a low score. Continue with available prompt help or keep the existing model. |
 | Revised-prompt explanation | Identify the supplied context and selected additions that entered the proposal. Compare any replaced wording with the original, reject an unwanted change and use Undo/Restore. |
 | No provider configured | Complete a local review and revision. Understand that no service received the prompt and that AI assistance is optional. |
+| Browser handoff | Explain manual Copy & open versus optional Fill empty chat box. Both use the exact preview; autofill refuses nonempty/uncertain fields and requires selected-site access. Inspect and send manually. Recover from refusal, denied access or a blocked clipboard without losing edits. |
+| Site reminder | Find its optional setting, explain the site access request, hide it for the page and turn it off globally. Opening the launcher should not import a draft or start Review. |
 | Reset and a new session | Clear prompt/review content while retaining only deliberately saved preferences. Recognize the active preset and any temporary changes. |
 
-Record observed confusion, the affected screen/state, the relevant heuristic, impact, proposed improvement and reviewer disagreements. Automated checks establish software behavior under their test conditions. The group's heuristic review is still needed to assess whether people understand the explanations. Improved prompts, learning outcomes and lower cognitive load are not established by passing code tests or by adding an AI service.
+Record observed confusion, the build/guidance level, affected screen/state, relevant heuristic, impact, proposed improvement and reviewer disagreements. Automated checks establish behavior under their test conditions. A human walkthrough is still needed to assess whether people understand the explanations. Improved prompts, learning outcomes and lower cognitive load are not established by passing code tests or adding AI.
 
 This method follows the supplied [prototype brief](../START_HERE.md), [interaction specification](../INTERACTION_SPEC.md), [recommendation logic](../RECOMMENDATION_LOGIC.md), [data specification](../DATA_SPEC.md) and [demo/evaluation plan](../DEMO_AND_ACCEPTANCE.md). The files in `extension/core/` implement the local task rules, prompt analysis, prompt composition, comparison and optional-provider boundary described here.

@@ -2,7 +2,7 @@
 
 Implement the accepted course-informed recommendations as small extensions to the current local workflow. Improve how the existing records support decisions, add bounded privacy and evaluation scenarios, and collect evidence of user benefit separately from software correctness.
 
-**Baseline:** Prompt Wizard 0.8.0, as described in the [current README](../../README.md) and [revision notes](../../docs/REVISION_0.8.0.md). Recheck the actual version before coding. These requirements add context; they do not revert newer work to the earlier 0.7.2 testing baseline.
+**Baseline:** Prompt Wizard 0.8.0, as described in the [current README](../../README.md) and revision notes. Recheck the actual version before coding. These requirements add context; they do not revert newer work to the earlier 0.7.2 testing baseline.
 
 ## Implementation requirements
 

@@ -1,95 +1,65 @@
-# AI Librarian interaction specification
+# Interaction specification · Prompt Wizard v0.16.8
 
-**Status:** Revised draft for group review. Version 0.3, revised November 15, 2026. See [START_HERE.md](START_HERE.md) for shared decisions and source roles.
+**Current implementation description · Updated December 1, 2026**
 
-The prototype will be an installable Chrome extension with a manual Review action and direct draft capture on ChatGPT and Gemini. Local rules are the default. The person can ask for additional AI assistance when it is available, but the group version should remain usable without an API account or Hicap. These decisions come from the latest project discussion and supersede the earlier suggestion to monitor a draft while someone types. [S4]
+The Chrome extension supports a manual **Draft → Refine → Preview** workflow. Ordinary review uses local rules and the bundled reference data. Reading a draft, running a review, accepting wording, opening a site and submitting a prompt are separate choices. Start with [the README](README.md) for the user walkthrough.
 
-## Established design intent
+## Main flow
 
-The Librarian works around a task the person is already trying to do. It identifies what it thinks that task is, offers relevant model information and can suggest changes to the prompt. The person can correct its interpretation, keep their existing tool, reject a change or stop the assistance. A recommendation should remain useful even when the person chooses not to follow it. [S2 pp. 1–5]
+1. **Bring a draft.** Paste text or choose **Try an example**. Seven task categories contain focused practice drafts; their purpose, action and observation appear before raw text is revealed with **Show preview**. **Use this example** explicitly loads the draft. Replacing existing work asks first and supports Undo.
+2. **Review deliberately.** **Review my prompt** checks current inputs locally. A fresh Review starts at the first recommended point. Editing, opening tools or selecting a preset does not automatically rerun Review or send anything.
+3. **Work through a point.** A flagged card explains the issue and places the answer field beside it. **Back** and **Next** navigate without pretending a question has been resolved. A bare “help” needs an intended task; skipping does not invent one. Optional details can be left blank when the task is already clear.
+4. **Resolve conflicts with control.** **Show the problem** displays the competing wording. **Edit this part** supports manual correction; **Help me resolve it** offers a narrow supported proposal after an explicit choice. Hints-only and diagnosis-only limits must survive composition. Unknown custom conflicts can require a manual edit.
+5. **Add useful details.** **Add details** opens the same general form available through Optional tools. Its seven categories include goal, background, audience, format, limits, desired result and evidence. Only selected, nonblank additions enter the next Build. Suggested instruction blocks are optional and editable.
+6. **Build and inspect.** **Build revised prompt** rechecks current inputs and creates one editable proposal. It does not replace the source. Rebuilding a changed preview asks whether to keep editing or replace it from current inputs. The choice is bound to that preview; Undo can restore an earlier workspace.
+7. **Continue deliberately.** **Use this revision** replaces the draft inside the wizard. **Copy revision** copies the exact usable preview. **Open in an AI chat** offers **Copy & open** for manual paste, or optional **Fill empty chat box** after selected-site access. Both use the exact usable preview; the person inspects and sends on the site.
 
-The user wants a short ranked list with plain-language fit labels, brief reasons and differences, plus a detailed view for inspecting the evidence. They also want a prompt-refinement loop: clarification, optional changes or add-on text, then another review if needed. Qualitative interaction and responsible-AI findings may influence those suggestions where the available evidence supports them. [S4]
+Use, Copy and browser handoff share the preview's readiness, conflict and freshness checks. A changed draft or added detail can make an existing preview stale. Selected instruction changes also mark the earlier model comparison out of date. Build does not rerank models; Review refreshes that separate result.
 
-## Proposed main flow
+## Guidance without overload
 
-1. **Bring a draft to the wizard.** The person can paste text into the extension. On a supported website, a manual action can copy the current draft into the wizard. Read only that draft when the person asks; do not collect surrounding conversation or continue watching the input field. ChatGPT and Gemini are the selected initial websites; the paste window remains available when direct capture is unavailable. A website may identify the product without identifying its exact model, so allow an unknown value or a user correction.
-2. **Start the review.** Show what will be reviewed, the active preference preset and its editable settings, then let the person press Review. Load the saved default for a new review session; a dropdown lets them choose another preset. Changing settings or selecting a preset does not start a review by itself. Use local rules and the bundled reference data first. The interface should make clear whether it is working locally or using an optional service. Availability of an API must not turn a local review into an undisclosed remote request.
-3. **Check the task interpretation.** Show a short, editable description. Ask a brief question when a missing detail would materially change the advice. Someone asking how code works should be able to correct a debugging interpretation. They can also skip a question or continue with a limited review.
-4. **Offer useful prompt help.** Show possible edits or small blocks of text the person can add, such as an output format or an instruction to distinguish facts from assumptions. Keep the original available. The person chooses which suggestions to use and can edit them before reviewing again. Do not quietly add facts, change the goal or rewrite everything by default.
-5. **Show the ranked shortlist.** A proposed compact view is up to three eligible options, the current tool when relevant, a plain-language fit label and a short explanation of the main differences. Keep numerical calculations in the optional details. Show active preferences and any limitation that affects the ranking. Familiar family names can make the view easier to scan; the backing records retain exact models and settings. Keeping the current tool is a valid outcome.
-6. **Let the person continue.** A proposed first handoff is to copy the chosen prompt and open a destination link. Copying, opening a page and submitting a prompt are separate actions. The person decides when to send it. Another review should happen only when requested, not because the text changed.
+Beginner is the fresh-page default. Intermediate and Experienced reveal more explanation without changing analysis, scores or requested help boundaries. Critical notices and access to deeper evidence remain available at every level. A skippable, replayable six-step **Quick tour** explains the existing controls without loading a sample, editing text, requesting site access, downloading a model or sending an API request.
 
-Prompt advice and model choice can be used independently. Someone may want help with their wording while staying in the same tool, or may already be satisfied with their prompt and only want to compare models. These are routes through the same prototype, rather than separate products.
+**Optional tools** keeps extra details, answers, original/Undo, preferences, model comparison and sources out of the main flow. Beginner view can require **More tools and references** to reach Review preferences. Opening a tool is not consent to run it.
 
-## Proposed recommendation labels
+## Entering and leaving chat sites
 
-The labels describe how well a recommended tool fits the current task and settings. They are not grades for the company or promises about the next response. A proposed set is **Very strong fit**, **Strong fit**, **Moderate fit** and **Limited fit**. The label mapping must be recorded in the ranking profile; thresholds and wording are not calibrated or finalized. A candidate does not automatically receive “Very strong fit” because it ranks first.
+| Control | Direction and scope |
+| --- | --- |
+| Chrome toolbar button | Opens the wizard from the current tab without reading its draft. |
+| Capture draft | Imports the visible unsent composer once from ChatGPT or Gemini, when deliberately requested. No history or exact-model detection. Closed, unsupported, changed or ambiguous sources offer paste recovery. |
+| Open in an AI chat | Opens ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Qwen or Grok through fixed HTTPS addresses. Copy & open does not inject text. Optional Fill empty chat box places the exact preview only in one identified empty composer after access is granted. Model choice and sending happen there. |
+| Site reminder | Optional small launcher on the seven existing canonical sites. Off by default; Enable requests optional access. It opens the wizard without capture or review. No motion, pop-ups or typing detection. |
 
-Keep **Mixed evidence** and **Not enough evidence** as separate status signals. Mixed evidence means applicable findings point in different directions; it is not a middle point on the fit scale. Not enough evidence means the available records cannot support the assessment. A result may have a fit label based on one defined comparison and a visible evidence limitation, but the limitation must not disappear behind the label. If there is no supported basis for a fit label, show the evidence status and a short explanation instead.
+The reminder setting is under **Optional tools → More tools and references** if needed, then **Review preferences → Site reminder**. **×** hides it for the loaded page, including in-page navigation and reinjection, until reload. **Turn off** removes existing launchers, unregisters future injection and removes the seven reminder-site host grants; a later autofill on those sites may request access again. Grok's independent autofill grant is unchanged. Withdrawing required site access also disables it. Toolbar use remains available.
 
-This draft applies the proposed ratings to model recommendations. Individual prompt adjustments should have short descriptions of what they address, such as “clarifies the task” or “adds an output format,” plus their source and test status where relevant. Their usefulness is still something to assess; a strong-sounding grade would not demonstrate that the edit helps.
+Grok is handoff/autofill only. The reminder retains its original seven origins and saved opt-in, so adding Grok does not disable an already enabled reminder. Turn off removes only those seven grants, not Grok's independent autofill access.
 
-## Prompt refinement and user phrasing
+Browser handoff keeps **Copy & open** as the default route. **Fill empty chat box** is a separate, per-launch action, not an automatic post-Use dialog or a remembered typing preference. It requests only the selected site's optional access, opens a fixed destination, prepares one empty composer, and checks the current preview again before committing text. Nonempty, ambiguous, hidden, changed or interacted-with composers refuse placement. Complete accepted text is checked; an uncertain result offers manual paste instead. Closing, resetting, changed previews and duplicate work retire pending attempts; opened site tabs remain. Already placed text cannot be recalled by closing the wizard. The service can observe placed text before Send. Site grants persist until removed; permission denial leaves Copy & open available.
 
-The loop should help make the request more specific without becoming an interview. Useful questions concern details that change the task: what the result is for, what should stay unchanged, or what form the answer should take. Stop when there is enough information for a useful suggestion, and let the person continue despite remaining ambiguity.
-
-The user also wants help with bias introduced by phrasing. A proposed behavior is to flag a leading question or unsupported assumption and offer a more open version. Show what changed and let the person decide whether it fits their intention. Do not label a preference or writing style as bias, silently reverse their position, or claim that a wording change removes all bias from the model's response.
-
-Tool-specific text blocks need a basis in the reference records or a clearly labeled illustrative example. Separate the observed issue, the suggested adjustment and any evidence that the adjustment helped. A prompt cannot supply missing interface controls or change a provider's data-retention practices. [S4; S5]
+Browser handoff handles clipboard failure with a readonly manual-copy field inside its dialog. If copying succeeds but opening fails, the message distinguishes those outcomes. Pending copy/open work is guarded against changed or closed previews and duplicate actions. Opening a site cannot guarantee a blank conversation, account access or a particular model version.
 
 ## Optional AI assistance
 
-For harder cases, a proposed control is “Use AI for this review.” Before sending anything, show which service will receive the request and what text or context will be included. Allow the person to cancel or continue locally. The exact provider and connection details can be configured later; Hicap is an optional personal integration, not a dependency of the group build. [S4]
+**Set up local AI helpers** downloads the task classifier or separate writing helper into Chrome storage. Download, inference and accepting a proposal remain explicit. A missing writing helper offers a direct route to its setup card. Ordinary review does not need either model.
 
-AI output remains a suggestion. It can help interpret a request or propose wording, but the displayed evidence and ranking should still come from the recorded sources and comparison rules. Failure or unavailable credits should leave the local review and original prompt usable.
+**Connect AI service** uses the installed personal-key companion for OpenAI, Google Gemini or Hicap. The user previews the complete request and separately chooses **Send this request**. Interpretation, deeper suggestions and wording stay proposed. One default connection covers all three stages; advanced settings can explicitly choose a connection/model per stage. This is not automatic routing. A matching API task clarification can reuse its existing local editor; unrelated background answers do not supply missing intent.
 
-## Proposed interface states
+The explanation beside a preview distinguishes the initial local Build from later manual or AI wording. Provider feedback does not alter published benchmark evidence or ranking. Cancellation cannot recall text already sent to a provider. See [API setup](docs/API_SETUP.md).
 
-These are proposed behaviors; visual designs and button labels remain open.
+## State, recovery and memory
 
-| State | What the person should understand or be able to do |
-|---|---|
-| Ready | No review is running. Inspect or change the active preset, paste a prompt or deliberately capture a ChatGPT or Gemini draft. |
-| Reviewing locally | The selected snapshot is being checked with local rules; the original remains available. |
-| Clarification needed | Correct an interpretation, answer a short question or skip it. |
-| Optional AI assistance | Inspect what would be sent and choose whether to send it. |
-| Suggestions available | Review edits or text blocks, compare the ranked options and their fit labels, or keep the current approach. |
-| Limited evidence | See what is missing; unsupported options are not assigned invented scores. |
-| Stopped or dismissed | No new reading or review starts until the person asks again. |
-| Error or unsupported website | Keep the draft and offer a practical recovery, including the paste window. |
+| State | Current behavior |
+| --- | --- |
+| Ready | Paste, inspect an example or deliberately capture; nothing reviews automatically. |
+| Clarification needed | The focused field asks for the missing task. Other optional details do not substitute for intent. |
+| Preview current | Read, edit, Use, Copy or open a chat through the current validation boundary. |
+| Preview stale/conflicted | Explain the blocker and offer the relevant editor/rebuild route. Old results do not silently become current. |
+| Optional setup unavailable | Keep ordinary review usable and provide a deliberate retry/setup action. |
+| Replacing/resetting work | Ask before consequential replacement or clearing. Undo restores wizard changes; native browser Undo handles typing. |
 
-## Detailed evidence view
+Drafts, context, answers, previews and up to twenty wizard Undo states live in the page's memory. Closing, reloading or navigating away clears that prompt session. Home preserves it. Saved presets, tour status, the reminder boolean, nonsecret API selections and optional model downloads have separate device-local lifecycles. No prompt history, continuous typing monitor or automatic export is added. Autofill uses temporary input/interaction guards only during its bounded attempt.
 
-Show the actual information used: interpreted task, user corrections, active constraints, candidate records, source dates, configuration matches, weights and applied comparison rules. If a model was excluded, show the relevant filter. If a score was transformed, show the transformation. Keep evidence coverage and missing information visible. This is a record of how the result was produced, rather than an AI-written justification added afterward. [S4; S5]
+## Verification and provenance
 
-Keep performance evidence, interaction observations and responsible-AI findings distinguishable. A framework describes what we want to inspect; it does not itself establish that a particular tool has a weakness. A high-level rating should summarize only the evidence actually used. The methods and missing-data rules belong in [RECOMMENDATION_LOGIC.md](RECOMMENDATION_LOGIC.md).
-
-## Reading, memory and interruption
-
-**Selected scope:** Manual review, local preferences and session-only prompt/review content by default. There is no continuous prompt capture, keystroke monitoring or automatic review when typing pauses. The user can supply additional context deliberately if that feature is added. [S4]
-
-The user has selected an explicit “Remember this preference” control and a library of preference presets. A dropdown should load a named preset into visible, editable settings, with one saved default for new review sessions. Small support preferences might include “offer output-format suggestions” or “show suggestions before rewriting.” The initial preset names and settings remain proposed. [S4]
-
-A proposed save flow distinguishes temporary changes from “Save changes” and “Save as new preset.” Switching presets should not silently overwrite the saved version or discard unsaved edits; give the person a clear way to keep or discard those changes. Let them choose the default, inspect the settings, and edit or remove saved preferences. Keep the active preset visible, and mark existing results for another manual review if a relevant setting changes.
-
-Presets contain settings, not full prompts or hidden profiles inferred from drafts. Selecting one does not authorize remote review, enable background capture or change the session-only prompt policy. See [DATA_SPEC.md](DATA_SPEC.md) for the proposed records and retention rules.
-
-For this prototype, the extension's ordinary availability is enough of a reminder. Additional reminders can remain a later option; they should not depend on reading unsubmitted text, repeatedly interrupt someone or revive assistance they dismissed. This follows the project's intended application of the Horvitz and HAX criteria. [S4; S5]
-
-Stopping a review prevents further processing requests. If a remote request has already been sent, the interface must not claim that stopping recalled or deleted it. Late results should not overwrite a changed draft or reopen a dismissed panel. A copied result should always come from the version the person actually selected.
-
-## Implementation details
-
-- **D01:** ChatGPT and Gemini are selected. Verify direct capture separately on each site and retain the paste fallback.
-- **D02:** The optional API connection can be chosen when that route is implemented. Local operation does not depend on it.
-- **D05:** Explicit saving, selectable presets and a saved default are selected. Initial preset names, settings and save controls are proposed implementation details.
-- **D07:** Plain-language recommendation labels are selected as the presentation direction. The exact vocabulary and mapping to the recorded comparison remain proposed.
-
-Panel layout, exact button labels and copy/open handoff behavior remain implementation proposals. The separate group assessment workflow supplies reviewed reference records; it is not something an ordinary user has to run before reviewing a prompt.
-
-## Source notes
-
-- **S1:** INFO-693 Project Proposal, INFO 693 - A2C2 Project Idea Brainstorm-2.pdf, pp. 2–5.
-- **S2:** INFO-693 Conceptual Design, INFO 693 - A2C2 Project Idea Brainstorm.pdf, pp. 1–5.
-- **S4:** Subsequent project discussion, including the eight prototype-scope answers incorporated November 14 and the November 15 choices of ChatGPT and Gemini capture, explicit preference saving, selectable presets with a default, and plain-language recommendation labels.
-- **S5:** The three reference workbooks compiled November 14, 2026; proposed checks remain distinct from collected evidence.
+The current [build status](docs/BUILD_STATUS.md), [technical guide](docs/TECHNICAL_GUIDE.md) and [demo checks](DEMO_AND_ACCEPTANCE.md) distinguish software fixtures from installed observation. Actual layout, keyboard/focus, screen-reader behavior, permissions, live Capture, inference and authenticated API success remain to be checked. The source rubric and older design/evaluation documents retain their original scope; see [START_HERE](START_HERE.md) and the [source register](codex/librarian-reference/SOURCE_REGISTER.md).

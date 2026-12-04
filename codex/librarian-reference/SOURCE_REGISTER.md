@@ -12,7 +12,7 @@ Source identifiers R01 through R10 are documentation references. They do not ext
 
 **Course location:** `Week 02/Horvitz 1999-1.pdf`  
 **Relevant pages:** 1-2  
-**Read the source:** [Horvitz course PDF](../../output/course_reference_review_2026-11-19/sources/014_Week_02_Horvitz_1999_1.pdf)
+**Read the source:** Horvitz course PDF
 
 **Supporting idea:** Automation should add value, consider uncertainty and interaction costs, use efficient dialogue, permit invocation and termination, and make collaboration and correction practical.
 
@@ -26,7 +26,7 @@ Source identifiers R01 through R10 are documentation references. They do not ext
 
 **Course location:** `Week 03/Amershi-2019.pdf`  
 **Relevant page:** 3, Table 1  
-**Read the source:** [Amershi course PDF](../../output/course_reference_review_2026-11-19/sources/016_Week_03_Amershi_2019.pdf)
+**Read the source:** Amershi course PDF
 
 **Supporting idea:** Make capability and performance limits clear; support efficient dismissal, correction and explanation; scope service when uncertain; communicate the consequences of controls and updates.
 
@@ -40,7 +40,7 @@ Source identifiers R01 through R10 are documentation references. They do not ext
 
 **Course location:** `Week 06/Liao 2020.pdf`  
 **Relevant pages:** 6 and 8; page 6 includes the XAI question bank  
-**Read the source:** [Liao course PDF](../../output/course_reference_review_2026-11-19/sources/030_Week_06_Liao_2020.pdf)
+**Read the source:** Liao course PDF
 
 **Supporting idea:** Appropriate trust differs from simply increasing trust. Explanations should support the user's task, including understanding limitations and taking a useful next action. User questions can include why, why not, and what if.
 
@@ -54,7 +54,7 @@ Source identifiers R01 through R10 are documentation references. They do not ext
 
 **Course location:** `Week 06/Miller 2023.pdf`  
 **Relevant pages:** 6-7 and 9  
-**Read the source:** [Miller course PDF](../../output/course_reference_review_2026-11-19/sources/031_Week_06_Miller_2023.pdf)
+**Read the source:** Miller course PDF
 
 **Supporting idea:** A conceptual model of evaluative AI lets people explore hypotheses and evidence for and against alternatives. Supporting judgement differs from persuading people to follow one recommendation. Additional engagement can impose effort.
 
@@ -68,7 +68,7 @@ Source identifiers R01 through R10 are documentation references. They do not ext
 
 **Course location:** `extras/Gender Shades_Intersectional Accuracy Disparities in.pdf`  
 **Relevant pages:** 11-12  
-**Read the source:** [Gender Shades course PDF](../../output/course_reference_review_2026-11-19/sources/006_extras_Gender_Shades_Intersectional_Accuracy_Disparities_in.pdf)
+**Read the source:** Gender Shades course PDF
 
 **Supporting idea:** Aggregate performance can conceal uneven errors. Disaggregated evaluation and representative conditions matter when assessing a system's limitations.
 
@@ -82,7 +82,7 @@ Source identifiers R01 through R10 are documentation references. They do not ext
 
 **Course location:** `Week 08/Lee 2024.pdf`  
 **Relevant pages:** 12-15  
-**Read the source:** [Lee course PDF](../../output/course_reference_review_2026-11-19/sources/037_Week_08_Lee_2024.pdf)
+**Read the source:** Lee course PDF
 
 **Supporting idea:** AI privacy risks extend beyond exposing explicit identifiers. The taxonomy covers aggregation, inferences about personal characteristics, secondary use, and exclusion from notice or control.
 
@@ -96,7 +96,7 @@ Source identifiers R01 through R10 are documentation references. They do not ext
 
 **Course location:** `Week 05/Varanasi 2023.pdf`  
 **Relevant pages:** 13-14  
-**Read the source:** [Varanasi and Goyal course PDF](../../output/course_reference_review_2026-11-19/sources/027_Week_05_Varanasi_2023.pdf)
+**Read the source:** Varanasi and Goyal course PDF
 
 **Supporting idea:** Stakeholders interpret and prioritize values differently. Available computational benchmarks can displace contextually important concerns; explicit deliberation and participation can expose otherwise hidden conflicts.
 
@@ -110,7 +110,7 @@ Source identifiers R01 through R10 are documentation references. They do not ext
 
 **Course location:** `Week 04/UX Prototyping for AI. Six ways to prototype AI experiences _ by Owen Schoppe _ Salesforce Designer _ Medium.pdf`  
 **Relevant pages:** 2-8  
-**Read the source:** [Schoppe course PDF](../../output/course_reference_review_2026-11-19/sources/022_Week_04_UX_Prototyping_for_AI_Six_ways_to_prototype_AI_experiences_by_Owen_Schoppe_Salesforce_Designer_Medium.pdf)
+**Read the source:** Schoppe course PDF
 
 **Supporting idea:** Value prototypes and interaction prototypes address different questions. Heuristic systems and constrained scenarios can test plausible experiences before a full model exists; prototype outputs should remain representative of what the intended system can do.
 
@@ -124,7 +124,7 @@ Source identifiers R01 through R10 are documentation references. They do not ext
 
 **Course location:** `Week 04/Yang2020.pdf`  
 **Relevant pages:** 6-7  
-**Read the source:** [Yang course PDF](../../output/course_reference_review_2026-11-19/sources/023_Week_04_Yang2020.pdf)
+**Read the source:** Yang course PDF
 
 **Supporting idea:** Capability uncertainty and output complexity affect how human-AI interactions can be designed and prototyped. Situated performance and possible failures need attention beyond a broad capability description.
 
@@ -138,7 +138,7 @@ Source identifiers R01 through R10 are documentation references. They do not ext
 
 **Course location:** `Week 06/Kim 2023.pdf`  
 **Relevant pages:** 8 and 12-13  
-**Read the source:** [Kim course PDF](../../output/course_reference_review_2026-11-19/sources/028_Week_06_Kim_2023.pdf)
+**Read the source:** Kim course PDF
 
 **Supporting idea:** Participants wanted practically useful explanations for collaboration, supplying better inputs, learning task skills, and calibrating trust. Evaluation should consider both the explanation method and the use-case goal.
 

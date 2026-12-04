@@ -1,0 +1,9 @@
+# Consistent text across Windows and Mac, including executable shell helpers.
+* text=auto eol=lf
+*.command text eol=lf
+*.cmd text eol=crlf
+*.xlsx -text
+*.pdf -text
+*.zip -text
+*.wasm -text
+*.onnx -text

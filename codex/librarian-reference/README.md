@@ -1,5 +1,7 @@
 # Librarian Course Reference Implementation Context
 
+**Historical research context:** This package was prepared against v0.8.0 on November 19. Its requirements, source identifiers and evaluation proposals are retained for traceability; baseline descriptions below do not describe the latest UI or prove a proposal was implemented. For current v0.16.5 operation, use the [user README](../../README.md), [technical guide](../../docs/TECHNICAL_GUIDE.md), [testing guide](../PROMPT_WIZARD_TESTING_GUIDE.md) and [build status](../../docs/BUILD_STATUS.md). Research definitions and their evidence limits are unchanged.
+
 Use this package to implement and evaluate the course-informed additions to AI Librarian / Prompt Wizard. The work concentrates on useful assistance, understandable explanations, appropriate reliance, privacy reasoning, inclusive evaluation, and explicit stakeholder tradeoffs.
 
 **Prepared:** November 19, 2026  
@@ -21,7 +23,7 @@ Use this package to implement and evaluate the course-informed additions to AI L
 
 The user's accepted recommendations establish the direction of this package. Each document turns that direction into a concrete implementation or evaluation proposal. Exact wording, layouts, fixture sizes, and study procedures remain implementation choices unless an acceptance criterion requires a specific behavior.
 
-Use the current application and [project brief](../../START_HERE.md), [interaction specification](../../INTERACTION_SPEC.md), [data specification](../../DATA_SPEC.md), and [acceptance plan](../../DEMO_AND_ACCEPTANCE.md) for the established scope. The [current README](../../README.md) and [0.8.0 revision notes](../../docs/REVISION_0.8.0.md) describe the newer implemented baseline where older working specifications differ. Actual behavior still needs the appropriate verification method.
+Use the current application and [project brief](../../START_HERE.md), [interaction specification](../../INTERACTION_SPEC.md), [data specification](../../DATA_SPEC.md), and [acceptance plan](../../DEMO_AND_ACCEPTANCE.md) for the established scope. The [current README](../../README.md) and 0.8.0 revision notes describe the newer implemented baseline where older working specifications differ. Actual behavior still needs the appropriate verification method.
 
 The [earlier testing guide](../PROMPT_WIZARD_TESTING_GUIDE.md) provides 65 cases based on 0.7.2. Retain its cases as useful regression scenarios, but use 0.8.0 when assessing task-depth questions and optional Extra refinements. Do not treat the older guide's check count or narrower baseline as a reason to remove newer capabilities.
 

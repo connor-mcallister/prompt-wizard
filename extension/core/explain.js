@@ -382,12 +382,13 @@ export function explainRevision(value = {}, currentText) {
   const input = record.inputRecord ?? {};
   const validation = value.previewValidation ?? record.currentPreviewValidation ?? record.validation ?? {};
   const validationKnown = typeof validation.requiresResolution === 'boolean';
-  const result = section('How this proposed prompt was built', {
+  const result = section('How the initial preview was built', {
     paragraphs: [
-      'The wizard arranged the information you supplied into an editable prompt using local rules. It did not call an AI service or look up new facts.',
+      'The initial Build arranged the supplied information using local rules. That step did not call an AI service or look up new facts.',
+      'Later manual edits or optional AI wording can replace that text. The recorded inputs and changes below describe the initial build and may differ from the current preview.',
       'The original stays available. Generating or editing this proposal does not replace the draft until you choose Use this revision.',
     ],
-    facts: [fact('Chosen help level', helpName(input.resolution?.helpLevel ?? validation.resolution?.helpLevel)), fact('Clarification answers included', number(list(input.answers).length)), fact('Optional additions included', number(list(input.suggestions).length)), fact('Edited after generation', typeof record.text !== 'string' ? 'Not recorded' : preview !== record.text ? 'Yes; the current preview contains your edits' : 'No'), fact('Conflicting help instructions', !validationKnown ? 'No check result recorded' : validation.requiresResolution ? 'Still present; resolve them before Use or Copy' : 'None found by the available rules')],
+    facts: [fact('Chosen help level', helpName(input.resolution?.helpLevel ?? validation.resolution?.helpLevel)), fact('Clarification answers included', number(list(input.answers).length)), fact('Optional additions included', number(list(input.suggestions).length)), fact('Changed after the initial build', typeof record.text !== 'string' ? 'Not recorded' : preview !== record.text ? 'Yes; the current preview differs from the initial build' : 'No'), fact('Conflicting help instructions', !validationKnown ? 'No check result recorded' : validation.requiresResolution ? 'Still present; resolve them before Use or Copy' : 'None found by the available rules')],
     sections: [],
   });
   if (record.sourcePrompt) result.sections.push(section('The starting draft', { paragraphs: [record.sourcePrompt] }));

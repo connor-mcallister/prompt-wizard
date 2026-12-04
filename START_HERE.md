@@ -1,114 +1,60 @@
-# AI Librarian prototype brief and reading guide
+# Start here · AI Librarian / Prompt Wizard
 
-**Status:** Revised working draft for group review. Version 0.3, November 15, 2026. The build direction below incorporates the user's answers. Details labeled proposed still need to be tried or reviewed; no feature is being reported as implemented.
+**Lean working draft · v0.16.8 · December 4, 2026**
 
-## What we are making
+Follow [README](README.md) to load the included `extension` folder in Chrome. The [one-page project brief](docs/PROJECT_BRIEF.pdf) covers setup, a short demo, and what was verified. [VERSION_HISTORY.txt](VERSION_HISTORY.txt) records all 27 releases. Ordinary review works locally without a model download, API key or companion.
 
-The Librarian/Operator will be an installable browser extension, with Chrome as the first test browser. Direct draft capture will initially support ChatGPT and Gemini; a paste window remains available for other tools or when capture fails. Somebody can bring a prompt into the tool, ask for a review, and work through changes that make the request clearer. The tool can offer small blocks of text to add, help reconsider leading or unsupported phrasing, or suggest a different model for the task. The person keeps control over their wording and which tool they use. [S2; S4]
+## What is available now
 
-The prototype uses a manual Review button. It does not monitor typing or collect prompts in the background. Local rules are the default, with optional AI assistance when a request needs more interpretation. The group version should work without an API account, personal credits, or Hicap. A separate optional provider connection could support the user's personal Hicap access later. [S4]
-
-Recommendations should be a short ranked list with plain-language fit labels, a brief explanation of the differences, and optional detail about how the result was reached. The main view should use words rather than letter grades or prominent numeric scores. The under-the-hood view shows the actual task interpretation, evidence records, filters, weights, and limits used. It should help somebody inspect the process without requiring them to do the whole comparison themselves. [S4]
-
-## Read the package in this order
-
-| File | What it contributes |
+| Part | Current behavior |
 | --- | --- |
-| [START_HERE.md](START_HERE.md) | Project purpose, settled choices, scope, and remaining questions. |
-| [INTERACTION_SPEC.md](INTERACTION_SPEC.md) | Manual review, the prompt wizard, user controls, interface states, and reading boundaries. |
-| [RECOMMENDATION_LOGIC.md](RECOMMENDATION_LOGIC.md) | Local rules, optional AI assistance, weighted recommendations, prompt advice, and assessment logic. |
-| [DATA_SPEC.md](DATA_SPEC.md) | Source records, model identities, imports, local preferences, support memory, and assessment records. |
-| [DEMO_AND_ACCEPTANCE.md](DEMO_AND_ACCEPTANCE.md) | Example walkthroughs, observable checks, implementation status, and the heuristic review plan. |
+| Draft → Refine → Preview | Paste a request or choose a practice example, press Review, work through one point at a time, then build an editable revision. |
+| Guidance and tour | Beginner, Intermediate and Experienced change explanation depth. A skippable six-step Quick tour can be replayed. Critical checks remain available at every level. |
+| Prompt checks | Forty-seven local checks across thirteen task profiles flag missing details, conflicts and other cues. Their reference links are explanations, not numerical prompt grades or guarantees of completeness. |
+| Preview control | Manual edits are protected before rebuilding. Use replaces the draft with Undo; Copy leaves the draft unchanged. Drafts, previews and Undo are temporary tab work. |
+| Browser handoff | Open in an AI chat offers eight service websites. Copy & open preserves manual paste; optional Fill empty chat box requests selected-site access and refuses nonempty or uncertain fields. Sending stays manual. No API setup. |
+| Capture | A separate deliberate action imports an unsent visible draft from ChatGPT or Gemini only. Opening the wizard does not capture text. Paste remains the fallback. |
+| Site reminder | An off-by-default, dismissible Librarian launcher can appear on the seven existing canonical chat sites after optional access is granted. It opens the wizard without reading drafts or starting Review. |
+| Optional AI help | Local task/writing models can be downloaded separately. Personal OpenAI, Google Gemini or Hicap API assistance uses an installed native companion, exact request preview and explicit Send. |
+| Model evidence | Optional comparison uses a fixed published benchmark proxy with provisional fit bands, exact-version records and evidence limits. It does not select the model served by a chat website. |
 
-Keep the three reference workbooks beside these documents, or record their actual paths in the project folder. The workbooks retain the source detail. These five files tell Codex how that information should influence the prototype.
+The shared release starts without personal API connections. Each person installs the companion when needed and chooses their own supported provider, exact available model ID and key in its native window. Hicap can be your local default without becoming a team default; advanced model choices remain optional. Direct Anthropic/Claude API keys are not supported in this edition. Claude through Hicap depends on account availability; the Claude browser link is separate.
 
-## How to read the status labels
+The eight browser destinations are ChatGPT, Claude, Gemini, Microsoft Copilot, Perplexity, DeepSeek, Qwen and Grok. These links do not expand Capture support or guarantee a particular model, account entitlement or blank thread.
 
-- **Established intent:** Chosen in the proposals or clarified in the later discussion. It describes what the group wants, not proof that it works.
-- **Proposed implementation:** A concrete starting point that the group can change. This includes exact scoring rules, interface layout, and support-memory controls.
-- **Open decision:** A choice that still affects the build. The decision IDs below keep related questions together.
-- **Evidence status:** Published data, a proposed check, an illustrative example, and a completed observation are different kinds of information. Preserve those distinctions in the data and interface.
+For the reminder, open **Optional tools**, choose **More tools and references** if needed, then **Review preferences → Site reminder → Enable**. **×** hides it for the loaded page, including in-page navigation; **Turn off** removes it across sites and withdraws the seven reminder-site grants; autofill on those sites can ask for access again later.
 
-The latest project instructions take precedence over older proposals. In particular, the earlier live monitoring idea is superseded by manual review. Research criteria can guide design and assessment without turning every criterion into a separate feature.
+The reminder remains on its original seven sites and keeps existing opt-in settings on upgrade. Grok is the eighth handoff/autofill choice only. Reminder Turn off removes the seven reminder grants, not Grok's independent grant.
 
-## Settled direction and proposed implementation
+## Read next
 
-| ID | Settled direction from the latest answers | Detail still proposed or unresolved |
-| --- | --- | --- |
-| D01 | Build an installable Chrome extension with manual direct capture on ChatGPT and Gemini. JavaScript is the proposed starting point. | Implement and check both site adapters; keep the paste fallback. Panel layout remains an implementation choice. |
-| D02 | Run local rules by default; allow optional AI help for harder decisions. The group version must not need Hicap or the user's credits. | The provider adapter and remote-call setup are not chosen. Proposed default: explicitly request each remote review and show what it will send. |
-| D03 | Support prompt clarification, optional add-on blocks, review of leading phrasing, and model recommendations. | The walkthroughs are suggested test examples. They do not limit the product to two or three kinds of task. |
-| D04 | Review starts with a manual action. No continuous prompt capture. | Proposed inputs: paste a prompt, or deliberately capture the draft from a supported site. Additional context must be deliberately included. |
-| D05 | Use an explicit “Remember this preference” action, a dropdown of saved preference presets, and one saved default. Keep settings local and prompt/review content within the session. | Proposed controls: select a preset to fill visible settings, edit temporarily, then explicitly Save or Save as. Initial preset names and fields can be chosen during the build. |
-| D06 | An illustrative prototype is acceptable, grounded in actual analysis where available. Add a way for the group to automate part of the assessment work. | Begin with imports and validation; optional test execution can follow. Human review is needed before drafted assessments become recommendation evidence. |
-| D07 | Use a weighted shortlist with brief differences and plain-language fit labels in the main view. | Exact label wording and band rules remain proposed. Keep evidence disagreement and insufficient evidence separate from the fit scale. Weight profiles and evidence blending remain the documented methodology proposal. |
-| D08 | Evaluate through a group heuristic review. External/client research is not required for this submission. | Assign reviewers and record observations when the prototype is available. Reviewer count and session timing can be settled then. |
+| File | Purpose |
+| --- | --- |
+| [README](README.md) | Friendly setup, focused examples and the short demo. |
+| [Interaction specification](INTERACTION_SPEC.md) | Current controls, transitions, recovery and consent boundaries. |
+| [Recommendation logic](RECOMMENDATION_LOGIC.md) | What local checks, composition and model comparison actually do. |
+| [Data specification](DATA_SPEC.md) | Source records, provenance, session content and saved-setting boundaries. |
+| [Demo and acceptance](DEMO_AND_ACCEPTANCE.md) | Rehearsal paths and checks to record on the demo computer. |
+| [Technical guide](docs/TECHNICAL_GUIDE.md) | Loading, development commands, evidence and verification limits. |
+| [Current release notes](docs/REVISION_0.16.8.md) | Oversight findings, preview and API fixes, and verification. |
+| [Build status](docs/BUILD_STATUS.md) | Versioned execution results and links to the underlying records. |
 
-The original eight answers and the three November 15 follow-ups are reflected here. The remaining details should not reopen those decisions. [S4]
+[Local-model setup](docs/LOCAL_CLASSIFIER_SETUP.md), [personal API setup](docs/API_SETUP.md) and [saving drafts](docs/SAVING_DRAFTS.md) cover the optional paths. Keep API credentials and downloaded weights out of shared source copies.
 
-## Two related workflows
+## What the evidence supports
 
-### Using the extension
+The imported reference snapshot is `ai-librarian-reference-2026-11-15-v1`. It retains the source workbooks' identities, dates and limits. LiveBench supplies the fixed October 25 performance data used for ranking; Arena is separate evidence. Artificial Analysis has no collected model scores. Horvitz, HAX and Nielsen provide interaction criteria. NIST, TrustLLM and FMTI retain their framework, historical-method and developer-disclosure roles. Having a rubric is not evidence that a model or interface passed it.
 
-A person opens the prompt wizard, pastes a draft or deliberately captures it from ChatGPT or Gemini, and asks for a review. The extension shows what it thinks the task is, offers relevant questions or changes, and allows another review after the person makes adjustments. It can also show a ranked shortlist when enough relevant evidence exists. Keeping the current model and keeping the original wording are both valid outcomes. [S4]
+The three independent AI inspections of v0.16.2 produced five consolidated recommendations. v0.16.3 implemented those corrections; v0.16.4 added browser handoff and v0.16.5 added the reminder. v0.16.6 selectively adapts the group contribution's browser-prefill idea with current-work protections and adds Grok. v0.16.7 adds direct Google Gemini personal-key assistance alongside OpenAI and Hicap. These are source/semantic inspections and software checks, not three human participants or a measured improvement in prompt quality.
 
-The selected default preference preset fills the settings for a new review. A dropdown lets the person switch to another saved set, inspect its settings, and adjust them. Temporary edits do not silently change the saved preset. Examples such as “Writing help” or “Coding help” are possible starting names, not fixed task categories. [S4]
+Installed layout, real permission prompts, keyboard/screen-reader behavior, live Capture, real model inference and authenticated API use still need hands-on checks. Mac companion compilation remains unverified. See the current build records rather than treating historical test totals as the latest result.
 
-A proposed low-interruption starting point is a toolbar entry and help inside the opened wizard. Any later reminder should be optional and should not depend on reading drafts in the background. Prompt changes remain suggestions: the user chooses what to use and submits the final prompt themselves. [S1; S2; S4]
+## Scope and provenance
 
-### Preparing assessments for the extension
+Optional autofill uses a bounded check for an empty composer, with temporary interaction guards; it does not capture conversations or monitor typing outside that attempt. Text placed in a service page is accessible to that service before Send. Selected-site access persists until removed in Chrome. Cancelling cannot recall text already placed; opened destination tabs remain. See [integration boundaries](docs/CONTRIBUTION_INTEGRATION.md).
 
-The group also wants a development utility that can work from the spreadsheets and rubric. The first useful version would import source records, check model/configuration matches, flag missing information, and prepare an assessment queue. Where access and time allow, it could run shared test prompts and keep their outputs for review. [S4]
+Automatic model routing, owner-funded shared API testing, continuous background typing capture and automatic prompt submission are not implemented. The browser user chooses when to review, apply, copy, open and send. Other feature expansion remains on hold while the group tests these paths.
 
-An AI assistant may help organize evidence or draft a criterion-linked observation, but a person reviews the supporting record and the target before publishing it into the reference data. Qualitative judgments about an interface, a model response, and a provider's disclosures need to stay separate. The everyday extension can read a small reviewed snapshot; it does not need to run benchmarks for each user.
+This guide describes the current implementation. The proposal PDFs and earlier release archives are held with the full project record. [VERSION_HISTORY.txt](VERSION_HISTORY.txt) summarizes the versions included in that record.
 
-## Proposed technical starting point
-
-Use JavaScript, HTML, and CSS for the extension, with a Manifest V3 package and a bundled reference-data snapshot. Chrome documents those web technologies as its extension building blocks. No particular UI framework or general AI provider is required by this specification. [S6a]
-
-For deliberate site capture, investigate temporary `activeTab` access with a programmatically invoked content script. Chrome grants this access following user invocation; it is not itself a one-shot-read guarantee. The implementation must still restrict capture to the requested draft and avoid listeners that keep reading afterward. Keep paste input usable when a site adapter cannot find the draft. [S6b]
-
-Use extension-local storage for saved preferences. Keep prompt/review content in memory or session storage with an explicit clear action and a defined expiry. Chrome's session storage can outlive an individual popup, so closing that popup must not be described as deleting everything unless the implementation actually does so. [S6c]
-
-An optional AI adapter should be separate from task mapping, evidence retrieval, and ranking. Provider setup can be added without making the local workflow dependent on it. Hicap's endpoint, authentication, and supported API format have not been supplied; do not assume them or include personal credentials in shared files.
-
-## Evidence currently available
-
-| Reference file | What is populated | Limit to retain |
-| --- | --- | --- |
-| `01_Performance_Benchmarks.xlsx` | October 25 LiveBench snapshot with 20 models in 8 display families; November 11 Arena data; Artificial Analysis definitions and acquisition guidance. | No imported AA model scores. Exact versions, configurations, dates, and scales need separate treatment. |
-| `02_Interaction_Quality.xlsx` | Horvitz, HAX, and Nielsen criteria, proposed checks, source links, scenarios, and overlap mappings. | These are not current-product ratings. Proposed checks are not completed observations. |
-| `03_Responsible_AI.xlsx` | NIST framework, TrustLLM methods and historical scope, and December 2025 FMTI disclosure data. | FMTI describes assessed disclosures, not current model safety or proof that a prompt adjustment helps. |
-
-The optional `AI_Librarian_LiveBench_Reference.json` is another representation of the same LiveBench snapshot, not another independent source. [S5]
-
-The intended three-by-three structure remains useful for organizing analysis. It does not mean nine comparable numeric grades already exist. The proposed first evidence-based ranking uses relevant measured performance, with other supported findings shown alongside it. Broader weighted calculations can be demonstrated in an explicitly illustrative mode. The logic document explains how to avoid treating unknown values as zero or comparing candidates on different scoring bases. [S4; S5]
-
-## Assignment and scope
-
-The supplied Concrete Design brief asks for a UI prototype, an AI proof of concept, evaluation, recommended changes, and a formal report of about eight pages. It permits rule lists and decision trees for the AI component, as well as Wizard-of-Oz methods. UI/AI integration is a plus; implementing every change found during evaluation is optional. A functioning local rule system therefore fits the permitted proof-of-concept approach. Its recommendation quality still needs evaluation. [S3]
-
-This build concentrates on manual prompt help, a ranked shortlist, an inspectable process, local preferences, and a small assessment workflow. The earlier router, CLI, automatic model switching, and prompt splitter remain background ideas. Broad website coverage, automated benchmark refresh, and unreviewed personalized learning are later possibilities. [S1; S2; S4]
-
-The working package is not the assignment report. Record what the group actually builds, which examples are illustrative, what reviewers find, and how AI assistance was used. These documents do not report implementation or evaluation as complete. [S2, p. 6; S3]
-
-## Ready for the prototype build
-
-The selected sites, explicit memory controls, preset library, and plain-language recommendation display are now part of the working scope. There is enough direction to begin the local prototype. Optional provider setup can wait until that connection is implemented.
-
-The proposed fit labels are **Very strong fit**, **Strong fit**, **Moderate fit**, and **Limited fit**. They describe suitability for the current task and settings. **Mixed evidence** describes disagreement; **Not enough evidence** describes a gap. Neither belongs on the strength scale. The logic document records how labels should relate to the actual comparison and how an unset or illustrative label rule should be handled.
-
-These labels are currently interpreted as ratings of model recommendations. Individual prompt adjustments can be labeled by what they address, such as “Clarify the task” or “Add missing context,” with their evidence and test status available. Their expected benefit remains a proposal unless it has been tested.
-
-Specific weights, label rules, initial preset contents, and panel layout remain ordinary implementation proposals. The latest answers settle the recommendation presentation; they do not establish a new numerical blend of all nine sources. Keep evidence-based and illustrative results distinguishable as described in the logic and data documents.
-
-## Source register
-
-- **S1 — Exploratory proposal:** `INFO 693 - A2C2 Project Idea Brainstorm-2.pdf`, titled INFO-693 Project Proposal. Eight pages; original problem, interaction intentions, and earlier testing ideas.
-- **S2 — Conceptual design:** `INFO 693 - A2C2 Project Idea Brainstorm.pdf`, titled INFO-693 Conceptual Design. Six pages; selected extension concept and use of published benchmarks.
-- **S3 — Assignment brief:** `Concrete Design.pdf`. Supplied page covering the UI prototype, AI proof of concept, evaluation, and report.
-- **S4 — Later project discussion:** Includes the eight scope answers incorporated November 14, 2026, plus the November 15 follow-ups selecting ChatGPT and Gemini capture, explicit saved preferences with selectable presets and a default, and plain-language recommendation labels. Earlier choices include local rules with optional AI, manual review, a prompt wizard, assessment assistance, weighted shortlists, and heuristic evaluation.
-- **S5 — Reference package:** The three workbooks above, compiled November 14, 2026. Their source registers, snapshot dates, and interpretation limits remain attached to imported records.
-- **S6 — Chrome implementation references:** Official documentation checked November 14, 2026: [S6a: Getting started](https://developer.chrome.com/docs/extensions/get-started), [S6b: activeTab](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab), and [S6c: extension storage](https://developer.chrome.com/docs/extensions/reference/api/storage). These support the proposed technical approach, not a claim that the prototype has been built or tested.
-
-The original proposals have not been edited. This package records their current direction and the proposed details needed for the prototype.
+The supplied project sources were the exploratory **INFO-693 Project Proposal** (`INFO 693 - A2C2 Project Idea Brainstorm-2.pdf`), **INFO-693 Conceptual Design** (`INFO 693 - A2C2 Project Idea Brainstorm.pdf`), **Concrete Design.pdf**, later group/user decisions, and the three reference workbooks. The assignment brief permits a rule-based AI proof of concept and asks for a prototype, evaluation, recommended changes and report. The working repository is not itself the assignment report. Preserve what was actually built, observed, simulated and not tested when describing it in class. Source roles and locators are retained in the [reference source register](codex/librarian-reference/SOURCE_REGISTER.md).

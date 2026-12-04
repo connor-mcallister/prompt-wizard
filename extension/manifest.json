@@ -2,12 +2,14 @@
   "manifest_version": 3,
   "name": "AI Librarian · Prompt Wizard",
   "description": "A manual, local prompt review with inspectable model evidence. INFO 693 prototype.",
-  "version": "0.12.0",
+  "version": "0.16.8",
   "minimum_chrome_version": "102",
-  "permissions": ["activeTab", "scripting", "storage"],
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage"],
+  "optional_permissions": ["nativeMessaging"],
+  "optional_host_permissions": ["https://huggingface.co/*", "https://*.hf.co/*", "https://chatgpt.com/*", "https://claude.ai/*", "https://gemini.google.com/*", "https://copilot.com/*", "https://www.perplexity.ai/*", "https://chat.deepseek.com/*", "https://chat.qwen.ai/*", "https://grok.com/*"],
   "action": { "default_title": "Open AI Librarian" },
   "background": { "service_worker": "background.js", "type": "module" },
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self'"
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self' https://huggingface.co https://*.hf.co"
   }
 }

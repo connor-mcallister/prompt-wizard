@@ -1,5 +1,6 @@
-/** Optional assistance boundary. No provider, endpoint, credentials or protocol is assumed. */
+/** Generic adapter boundary retained for tests/embedders. Native API UI uses api-review.js. */
 import { sanitizePreferences } from './review.js';
+import { apiSnapshot } from './api-review.js';
 
 export function getProviderStatus(provider = null) {
   return provider && typeof provider.review === 'function' && provider.id && provider.name
@@ -11,9 +12,10 @@ export function getProviderStatus(provider = null) {
 export function buildRemotePreview(input = {}, provider = null) {
   const service = getProviderStatus(provider);
   const payload = {
+    ...apiSnapshot(input, input.findings ?? [], input.guidanceLevel),
     prompt: String(input.prompt || ''),
     task: String(input.taskId || input.taskOverride || 'general'),
-    additionalContext: typeof input.context === 'string' ? input.context : '',
+    additionalContext: Array.isArray(input.context) ? input.context.map(String) : typeof input.context === 'string' ? input.context : '',
     preferences: sanitizePreferences(input.preferences),
   };
   return {
@@ -34,6 +36,6 @@ export async function requestRemoteReview(preview, { provider = null, confirmed 
     if (signal?.aborted) return { status: 'stopped', sent: true, message: 'Stopped displaying assistance. This does not recall a request already sent.' };
     return { status: 'suggestion', sent: true, service: service.name, value, notice: 'Optional AI suggestion; not recommendation evidence.' };
   } catch (error) {
-    return { status: signal?.aborted ? 'stopped' : 'failed', sent: true, message: String(error?.message || error), notice: 'The local review and original draft remain available. A sent request cannot be recalled by local reset.' };
+    return { status: signal?.aborted ? 'stopped' : 'failed', sent: true, message: signal?.aborted ? 'Stopped. A sent request cannot be recalled.' : 'The optional AI service could not complete this request. Your draft is unchanged.', notice: 'The local review and original draft remain available. A sent request cannot be recalled by local reset.' };
   }
 }

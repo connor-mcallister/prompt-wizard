@@ -2,10 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { comparisonSignature, newDraftWorkspace, hasSessionWork } from '../extension/core/workflow.js';
 import { RevisionSession } from '../extension/core/revision-session.js';
+import { readFile } from 'node:fs/promises';
+import { review } from '../extension/core/review.js';
+import { buildPromptDetails } from '../extension/core/prompt-builder.js';
 
 test('a new source clears unrelated context, answers, selections, model and proposal without altering the prior workspace', () => {
   const previous = { prompt: 'Old task', context: 'Old class context', goal: 'Old goal', helpLevel: 'hints_only', product: 'ChatGPT', currentModel: 'Old version', taskCorrection: { id: 'debugging' }, capturedContext: { product: 'ChatGPT' }, revision: { answers: [{ questionId: 'context', answer: 'Old context' }], candidate: { text: 'Old proposal' } }, suggestions: [{ id: 'context', text: 'Old addition', selected: true }], reviewResult: { ranking: ['Old result'] }, analysis: { signature: 'old' }, reviewedAnalysisInput: { prompt: 'Old task' }, reviewedComparison: 'old' };
   const saved = structuredClone(previous);
+  previous.apiSelectedInstructions = [{ id: 'ai-old', purpose: 'Old feedback', text: 'Unrelated instruction.' }];
+  saved.apiSelectedInstructions = structuredClone(previous.apiSelectedInstructions);
   previous.currentPointId = 'question-old'; previous.skippedQuestionIds = ['old']; previous.questionIds = ['old']; previous.questionDefinitions = [{ id: 'old' }];
   Object.assign(saved, { currentPointId: 'question-old', skippedQuestionIds: ['old'], questionIds: ['old'], questionDefinitions: [{ id: 'old' }] });
   previous.promptBuilder = { selected: ['audience'], values: { audience: 'My old class group.' } };
@@ -15,6 +20,7 @@ test('a new source clears unrelated context, answers, selections, model and prop
   assert.equal(fresh.prompt, 'New independent draft'); assert.equal(fresh.context, ''); assert.equal(fresh.goal, '');
   assert.equal(fresh.helpLevel, 'unspecified'); assert.equal(fresh.currentModel, ''); assert.equal(fresh.taskCorrection, null);
   assert.deepEqual(fresh.revision, { answers: [], candidate: null }); assert.deepEqual(fresh.suggestions, []);
+  assert.deepEqual(fresh.apiSelectedInstructions, []);
   assert.equal(fresh.currentPointId, null); assert.deepEqual(fresh.skippedQuestionIds, []); assert.deepEqual(fresh.questionIds, []); assert.deepEqual(fresh.questionDefinitions, []);
   assert.deepEqual(fresh.promptBuilder, { selected: [], values: {} });
   for (const field of ['reviewResult', 'analysis', 'reviewedAnalysisInput', 'reviewedComparison']) assert.equal(fresh[field], null);
@@ -34,6 +40,54 @@ test('session clearing is consequential only when draft or composition work exis
   for (const state of [{ prompt: 'draft' }, { originalPrompt: 'first draft' }, { hasHistory: true }, { context: 'background' }, { goal: 'result' }, { helpLevel: 'hints_only' }, { revision: { answers: [{ answer: 'context' }] } }, { revision: { candidate: { text: '' } } }]) assert.equal(hasSessionWork(state), true);
   assert.equal(hasSessionWork({ promptBuilder: { selected: [], values: { audience: 'A reader description entered before Review.' } } }), true, 'Closing optional tools does not discard unsent detail work before the first review');
   assert.equal(hasSessionWork({ promptBuilder: { selected: ['audience'], values: { audience: '  ' } } }), false);
+  assert.equal(hasSessionWork({ apiSelectedInstructions: [{ id: 'ai-kept', text: 'A selected instruction.' }] }), true);
+});
+
+test('selected builder, suggested and API instruction changes invalidate the earlier comparison', () => {
+  const input = { prompt: 'Help me debug this function.\n```js\nfunction total(items) { return items.length; }\n```' };
+  const builder = buildPromptDetails({ selected: ['constraints'], values: { constraints: 'Give hints only. Let me find my own solution.' } });
+  const blocks = [...builder.suggestions, { id: 'suggested-context', text: 'Use only the supplied material.', selected: true }, { id: 'api-kept', text: 'Give one hint, then wait for my attempt.' }];
+  assert.ok(builder.suggestions.length);
+  for (const block of blocks) {
+    const selected = { ...input, suggestions: [block] };
+    assert.notEqual(comparisonSignature(input), comparisonSignature(selected));
+    assert.notEqual(comparisonSignature(selected), comparisonSignature({ ...input, suggestions: [{ ...block, text: block.text + ' Pause here.' }] }));
+    assert.notEqual(comparisonSignature(selected), comparisonSignature({ ...input, suggestions: [{ ...block, selected: false }] }));
+  }
+});
+
+test('unfinished or unchecked instructions and preview-only edits do not stale a comparison', () => {
+  const input = { prompt: 'Explain photosynthesis.', suggestions: [{ id: 'kept', text: 'Use one analogy.', selected: true }] };
+  const unchanged = { ...input, candidateText: 'An independently edited preview.', promptBuilder: { selected: [], values: { audience: 'Unselected reader notes.' } },
+    suggestions: [{ id: 'renamed', purpose: 'Different label only', text: 'Use one analogy.' }, { id: 'blank', text: '  ', selected: true }, { id: 'unchecked', text: 'An unfinished alternative.', selected: false }] };
+  assert.equal(comparisonSignature(input), comparisonSignature(unchanged));
+  assert.equal(comparisonSignature({ prompt: input.prompt }), comparisonSignature({ prompt: input.prompt, suggestions: [null, { text: '' }, { text: '   ' }, { text: 123 }] }));
+});
+
+test('the actual comparison notice stays stale through Build and clears only after a new Review', async () => {
+  const snapshot = JSON.parse(await readFile(new URL('../extension/data/reference.json', import.meta.url), 'utf8'));
+  const wizardSource = await readFile(new URL('../extension/wizard.js', import.meta.url), 'utf8');
+  const refreshSource = wizardSource.match(/function refreshComparisonState\(\) \{[\s\S]*?\n\}/)?.[0];
+  assert.ok(refreshSource, 'Exercise the existing wizard notice implementation');
+  const notices = Object.fromEntries(['stale', 'models-stale', 'evidence-stale'].map(id => [id, { hidden: true }]));
+  const input = { prompt: 'Help me debug this function.\n```js\nfunction total(items) { return items.length; }\n```', suggestions: [] };
+  let result = review({ prompt: input.prompt, analysisInput: input }, snapshot);
+  let reviewed = comparisonSignature(input);
+  const refresh = () => new Function('comparisonSignature', 'comparisonInputs', '$', 'result', 'reviewedComparison', `${refreshSource}; refreshComparisonState();`)
+    (comparisonSignature, () => input, id => notices[id], result, reviewed);
+  refresh(); assert.ok(Object.values(notices).every(notice => notice.hidden));
+  input.suggestions = buildPromptDetails({ selected: ['constraints'], values: { constraints: 'Give hints only. Let me find my own solution.' } }).suggestions;
+  const oldResult = result;
+  refresh(); assert.ok(Object.values(notices).every(notice => !notice.hidden));
+  const session = new RevisionSession(); session.generate(input);
+  refresh(); assert.ok(Object.values(notices).every(notice => !notice.hidden));
+  assert.equal(result, oldResult, 'Build leaves the earlier comparison intact');
+  result = review({ prompt: input.prompt, analysisInput: input }, snapshot);
+  assert.equal(result.analysis.learningIntent.helpMode, 'hints_only');
+  assert.match(JSON.stringify(result), /tutoring-quality|hints-compliance/);
+  assert.notEqual(oldResult.analysis.learningIntent.helpMode, 'hints_only');
+  reviewed = comparisonSignature(input); refresh();
+  assert.ok(Object.values(notices).every(notice => notice.hidden));
 });
 
 test('wizard undo can restore consumed answers and an edited proposal without saving them externally', () => {

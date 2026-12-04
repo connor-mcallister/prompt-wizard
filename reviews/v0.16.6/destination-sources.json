@@ -1,0 +1,72 @@
+{
+  "build": "0.16.6",
+  "checkedDate": "2026-12-01",
+  "method": "Seven destinations preserved from v0.16.4 research; Grok added from contributor URL. Public fetch of Grok returned 403; no bypass or signed-in interaction attempted. Composer selectors are conservative adapters, not live compatibility evidence.",
+  "destinations": [
+    {
+      "id": "chatgpt",
+      "label": "ChatGPT",
+      "url": "https://chatgpt.com/",
+      "source": "https://chatgpt.com/",
+      "observation": "Public chat page with new-chat and sign-in controls."
+    },
+    {
+      "id": "claude",
+      "label": "Claude",
+      "url": "https://claude.ai/new",
+      "source": "https://claude.ai/new",
+      "observation": "Public app route responded with a cookie screen; authenticated new-chat behavior not observed."
+    },
+    {
+      "id": "gemini",
+      "label": "Gemini",
+      "url": "https://gemini.google.com/app",
+      "source": "https://gemini.google.com/app",
+      "observation": "Public app route returned a sign-in screen."
+    },
+    {
+      "id": "copilot",
+      "label": "Microsoft Copilot",
+      "url": "https://copilot.com/",
+      "source": "https://copilot.microsoft.com/",
+      "observation": "Official Microsoft address redirects to copilot.com; public sign-in page observed."
+    },
+    {
+      "id": "perplexity",
+      "label": "Perplexity",
+      "url": "https://www.perplexity.ai/",
+      "source": "https://www.perplexity.ai/",
+      "observation": "Public app shell; authenticated interaction not observed."
+    },
+    {
+      "id": "deepseek",
+      "label": "DeepSeek",
+      "url": "https://chat.deepseek.com/",
+      "source": "https://www.deepseek.com/",
+      "observation": "Official homepage links directly to the chat address. Chat fetch returned 403; no bypass or authenticated inspection attempted."
+    },
+    {
+      "id": "qwen",
+      "label": "Qwen",
+      "url": "https://chat.qwen.ai/",
+      "source": "https://chat.qwen.ai/",
+      "observation": "Public Qwen chat page with input and sign-in controls; exact model choices not verified."
+    },
+    {
+      "id": "grok",
+      "label": "Grok",
+      "url": "https://grok.com/",
+      "source": "https://grok.com/",
+      "observation": "Public fetch returned 403. Link and adapted site-specific selectors are not a verified signed-in flow."
+    }
+  ],
+  "chromeApiSource": "https://developer.chrome.com/docs/extensions/reference/api/tabs",
+  "limits": [
+    "A fixed website link cannot guarantee a blank conversation, a successful login or a particular model",
+    "No prompt-bearing query parameters or custom desktop-app protocols",
+    "Capture remains limited to ChatGPT and Gemini; these links do not add capture adapters",
+    "No provider message, API request or model call was made during research",
+    "Optional autofill is a separate per-launch choice, requires site access and only attempts an empty unique composer on allowlisted new-chat routes.",
+    "No live signed-in autofill compatibility claim; protected local fixtures and mocked Chrome lifecycle tests are separate from actual service checks."
+  ]
+}

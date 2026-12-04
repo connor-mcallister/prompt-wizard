@@ -4,6 +4,7 @@
  * text contained in the prompt. The caller must preview before replacing a draft.
  */
 import { inspectHelpIntent, analyzePrompt } from './analyze.js';
+import { requestsPromptDeliverable } from './task-intent.js';
 
 export const COMPOSER_VERSION = 'local-composer-1.4';
 
@@ -80,12 +81,6 @@ function normalizeRequest(request) {
     if (revised.endsWith('?') && !revised.slice(0, -1).includes('?')) revised = `${revised.slice(0, -1)}.`;
   }
   return revised + carriage + suffix;
-}
-
-function isPromptDrafting(request) {
-  const firstParagraph = request.split(/\r?\n\s*\r?\n/)[0];
-  return /\b(?:draft|write|create|generate|give\s+me|provide(?:\s+me\s+with)?)\b[^\n]{0,80}\bprompt\b/i.test(firstParagraph)
-    && !/\b(?:do\s+not|don['’]t|without)\s+(?:draft|write|create|generate)\b/i.test(firstParagraph);
 }
 
 function hasConcretePromptPurpose(request, goals, answers) {
@@ -279,7 +274,7 @@ export function composePrompt(input = {}) {
   if (clarifications.length) sections.Clarifications = clarifications.join('\n\n');
   if (instructions.length) sections['Selected instructions'] = instructions.join('\n\n');
   if (previous?.['Help boundary']) sections['Help boundary'] = previous['Help boundary'];
-  const drafting = isPromptDrafting(request);
+  const drafting = requestsPromptDeliverable(request);
   if (previous?.Output && !(drafting && GENERATED_DRAFTING_OUTPUTS.includes(previous.Output))) sections.Output = previous.Output;
   else if (drafting) {
     const purposeMissing = !hasConcretePromptPurpose(request, goals, answers);

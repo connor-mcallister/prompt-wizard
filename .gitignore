@@ -9,8 +9,29 @@ output/
 ~$*
 Thumbs.db
 .DS_Store
+__MACOSX/
+._*
 
 # Local credentials/configuration; safe examples can be committed explicitly
 .env
 .env.*
 !.env.example
+*.local.json
+private-settings.json
+personal-config.json
+credentials.json
+secrets.json
+state.json
+credentials/
+.aws/
+.ssh/
+.netrc
+.npmrc
+.pypirc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Optional local model assets (installed by npm run setup:model)
+extension/models/

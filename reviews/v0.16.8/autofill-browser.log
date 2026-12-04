@@ -1,0 +1,26 @@
+PASS textarea preserves full text and whitespace, input event, no submission and no retained operation
+PASS rich editor preserves multi-line prompt without submitting
+PASS nonempty textarea, whitespace and rich draft are never overwritten
+PASS multiple matching composers are refused; overlapping selectors do not create false ambiguity
+PASS unrelated editable fields are not generic fallback targets
+PASS hidden, transparent, inert, disabled, readonly and noneditable targets are refused
+PASS late composer can be prepared without changing an unrelated box
+PASS cancellation promptly ends a pending wait and prevents commit
+PASS cancel-before-prepare tombstone prevents out-of-order injection
+PASS user typing or focus during prepare wins and leaves the user draft intact
+PASS restored text after prepare is preserved at commit
+PASS focus handler restoring a draft is checked before any write
+PASS rich editor fallback preserves an attachment restored during insertion
+PASS replaced or newly ambiguous composer fails closed
+PASS full-text validation rejects truncation and delayed framework reset
+PASS cancellation during settled verification does not erase inserted text or return FILLED
+PASS navigation retires prepared operation; oversized input and changed selectors do not write
+PASS ChatGPT adapter recognizes its explicit composer shapes and ignores unrelated editable fields
+PASS Claude adapter recognizes its explicit composer shapes and ignores unrelated editable fields
+PASS Gemini adapter recognizes its explicit composer shapes and ignores unrelated editable fields
+PASS Microsoft Copilot adapter recognizes its explicit composer shapes and ignores unrelated editable fields
+PASS Perplexity adapter recognizes its explicit composer shapes and ignores unrelated editable fields
+PASS DeepSeek adapter recognizes its explicit composer shapes and ignores unrelated editable fields
+PASS Qwen adapter recognizes its explicit composer shapes and ignores unrelated editable fields
+PASS Grok adapter recognizes its explicit composer shapes and ignores unrelated editable fields
+Completed 25 protected autofill fixture checks. No live chat sites or model/API services used.

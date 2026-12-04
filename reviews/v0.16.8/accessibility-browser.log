@@ -1,0 +1,28 @@
+Default model ID
+PASS 320px home reflow, real Tab order and focus outline
+PASS 320px tour keyboard entry, in-dialog Tab, reflow and Escape return
+PASS 320px local setup keyboard entry, in-dialog Tab, reflow and Escape return
+PASS 320px preview label and handoff keyboard entry, in-dialog Tab, reflow and Escape return
+PASS 320px mock API approval and result-card keyboard focus, reflow, Back and Escape
+PASS 320px fixture recorded zero page errors and attempted external requests
+PASS 430px home reflow, real Tab order and focus outline
+PASS 430px tour keyboard entry, in-dialog Tab, reflow and Escape return
+PASS 430px local setup keyboard entry, in-dialog Tab, reflow and Escape return
+PASS 430px preview label and handoff keyboard entry, in-dialog Tab, reflow and Escape return
+PASS 430px mock API approval and result-card keyboard focus, reflow, Back and Escape
+PASS 430px fixture recorded zero page errors and attempted external requests
+Completed 12 isolated Chrome accessibility checks.
+120-character model ID
+PASS 320px home reflow, real Tab order and focus outline
+PASS 320px tour keyboard entry, in-dialog Tab, reflow and Escape return
+PASS 320px local setup keyboard entry, in-dialog Tab, reflow and Escape return
+PASS 320px preview label and handoff keyboard entry, in-dialog Tab, reflow and Escape return
+PASS 320px mock API approval and result-card keyboard focus, reflow, Back and Escape
+PASS 320px fixture recorded zero page errors and attempted external requests
+PASS 430px home reflow, real Tab order and focus outline
+PASS 430px tour keyboard entry, in-dialog Tab, reflow and Escape return
+PASS 430px local setup keyboard entry, in-dialog Tab, reflow and Escape return
+PASS 430px preview label and handoff keyboard entry, in-dialog Tab, reflow and Escape return
+PASS 430px mock API approval and result-card keyboard focus, reflow, Back and Escape
+PASS 430px fixture recorded zero page errors and attempted external requests
+Completed 12 isolated Chrome accessibility checks.

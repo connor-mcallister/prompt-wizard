@@ -4,6 +4,16 @@ Each person keeps a copy on their own computer. GitHub stores the shared version
 
 [Run the extension](../README.md#get-started) · [First upload](#owner-first-upload-only) · [Make a change](#make-a-change) · [Receive updates](#receive-updates)
 
+## Working Draft on this computer
+
+The development folder **Working Draft** is connected to the existing repository on the separate **working-draft** branch. The original GitHub clone remains on **main**. These are two working folders with shared Git history, not two online repositories. **First Draft** and **Aishwarya Edit** are preserved source copies.
+
+In GitHub Desktop, select `prompt-wizard`, then use the **Worktree** dropdown to select Working Draft. If the dropdown has not appeared, focus the Desktop window again. Check that the branch says **working-draft** before sharing changes. GitHub documents [switching between connected working folders](https://docs.github.com/en/desktop/making-changes-in-a-branch/managing-worktrees-in-github-desktop).
+
+The branch stays local until you choose **Publish branch**. Publishing sends its saved commits to the existing repository; a pull request can then propose them into main. Ordinary main-branch instructions below apply to the original clone or teammates' own clones. Avoid switching the same branch into two folders simultaneously.
+
+Use [Save a dated draft](SAVING_DRAFTS.md) for extra manual copies. It removes the Git link from the saved copy, while Working Draft retains the connection for future edits.
+
 ## Set up once
 
 1. Install [GitHub Desktop](https://desktop.github.com/) and sign in with your own GitHub account.
@@ -32,6 +42,8 @@ Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**
 
 Keep that folder on your computer. Chrome reads the files from it. See the [README walkthrough](../README.md#get-started) for the demo.
 
+The current edition is **v0.16.8**. Check that the sidebar shows that version after updating. Ordinary review and the browser **Open in an AI chat → Copy & open** route need no API key or helper installation. Optional **Fill empty chat box** asks for the selected site's access; **Copy & open** keeps working without it. Each group member chooses their own optional model downloads, chat-site access and personal API connection on their computer; those settings, permissions and credentials do not travel through Git.
+
 ## Make a change
 
 For group work, give each change its own **branch**: a named set of changes that can be reviewed before joining the shared version.
@@ -49,6 +61,8 @@ Small, focused changes are easier to combine. If two people need to edit the sam
 In Desktop, select **main**, click **Fetch origin**, then **Pull origin** if updates are available. This downloads changes already merged into main. It does not automatically update a separate branch you are still working on. See [GitHub's sync guide](https://docs.github.com/en/desktop/working-with-your-remote-repository-on-github-or-github-enterprise/syncing-your-branch-in-github-desktop).
 
 To try updated extension files, copy any prompt work you want to keep, click **Reload** on the extension's card at `chrome://extensions`, then open a fresh wizard tab. If Chrome is still loading an old downloaded folder, load the clone's `extension` folder instead.
+
+Record the exact build when sharing feedback. For the reminder, open Optional tools, **More tools and references** if needed, then **Review preferences → Site reminder**. It starts off and requires optional site access. Its button opens the wizard without capturing text; **×** hides it for the page and **Turn off** removes reminder access. Do not share API keys or assume another member's browser/model setup is already available.
 
 ## Which files belong together?
 

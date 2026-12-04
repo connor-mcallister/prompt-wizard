@@ -1,6 +1,12 @@
 # Heuristic inspection and proposed group walkthroughs
 
-The [v0.4 heuristic inspection](HEURISTIC_REVIEW_V0.4.md) is complete. It found 14 issues: three severity 3, ten severity 2 and one severity 1. Version 0.5 implements changes for all 14; see [the revision and retest notes](REVISION_0.5.0.md). The baseline archive `dist/ai-librarian-0.4.0.zip` remains unchanged, with 15 extension files and its historical 103 Node checks.
+For current v0.16.8 use and group rehearsal, start with the [user README](../README.md), [current testing guide](../codex/PROMPT_WIZARD_TESTING_GUIDE.md) and [build status](BUILD_STATUS.md). The reports below inspect their pinned historical versions. Browser handoff, optional composer autofill and the optional site reminder were added afterward and are not covered by the v0.16.2 heuristic findings or a completed human/browser study.
+
+**Latest review:** the v0.16.2 three-reviewer evaluation records six independently raised findings consolidated into five recommendations: none at 3/3, one at 2/3 and four at 1/3. It is an AI source/semantic inspection, with no product fixes applied. The v0.4 baseline and proposed human walkthroughs below remain historical records.
+
+**Subsequent implementation:** v0.16.3 implements those five recommendations, with separate regression and release verification. The original evaluation remains unchanged and is not a new installed-browser or human retest.
+
+The v0.4 heuristic inspection is complete. It found 14 issues: three severity 3, ten severity 2 and one severity 1. Version 0.5 implements changes for all 14; see the revision and retest notes. The baseline archive `dist/ai-librarian-0.4.0.zip` remains unchanged, with 15 extension files and its historical 103 Node checks.
 
 The method was AI-assisted expert inspection of code, rendered-content models and supplied reference records, including three independent agent perspectives. These are not three human reviewers or research participants. Pure-function execution and static interface checks support the findings; no installed-browser walkthrough or participant study was completed. The connected Chrome policy blocks extension-page inspection, and no alternate browser was used. Browser layout, keyboard, screen-reader and live capture behavior remain to be observed.
 
@@ -11,7 +17,7 @@ All 167 supplied criterion definitions have an applicability/evidence record. Th
 | Interaction (40) | 11 | 21 | 7 | 1 |
 | Responsible AI (127) | 3 | 6 | 6 | 112 |
 
-The machine-readable records are in [interaction coverage](../reviews/v0.4/interaction-coverage.json), [responsible-AI coverage](../reviews/v0.4/responsible-ai-coverage.json) and the [baseline manifest](../reviews/v0.4/baseline.json). The main report explains issue consolidation, source scope, changes and retest limits. Passing an automated regression does not turn an outstanding browser observation into inspection support.
+The full project archive retains the machine-readable historical inspection records. [VERSION_HISTORY.txt](../VERSION_HISTORY.txt) summarizes their resulting release changes. An automated regression leaves installed-browser observation as a separate check.
 
 The human group walkthroughs below remain **proposed**. No human group review, reviewer disagreement, recommendation-quality improvement or learning benefit is claimed. Use fictional drafts and the same pinned build/data for comparisons. The software checks in [BUILD_STATUS](BUILD_STATUS.md) are development verification, separate from participant or group evidence.
 
